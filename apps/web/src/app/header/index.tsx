@@ -3,14 +3,14 @@
  *
  * Input:    なし（現在地から導出）
  * Output:   AppHeader component
- * Position: Top bar — brand wordmark (left), desktop new-bookmark CTA + account icon (right)
+ * Position: Top bar — brand wordmark (left), desktop new-bookmark / bulk-import CTA + account icon (right)
  *
  * SYNC: When modified, update these files to stay in sync:
  * - ../layout.tsx (composition)
  * - ../../features/app-shell/styles.ts (topbar / wordmark recipes)
  */
-import { Link, useMatchRoute } from "@tanstack/react-router";
-import { Package, Plus, UserRound } from "lucide-react";
+import { Link, useMatchRoute, useSearch } from "@tanstack/react-router";
+import { Package, Plus, Upload, UserRound } from "lucide-react";
 
 import {
   desktopOnlyWrap,
@@ -26,6 +26,11 @@ import { button } from "../../shared/components/styled-button/styles";
 export const AppHeader = () => {
   const matchRoute = useMatchRoute();
   const isSettingPageActive = !!matchRoute({ to: "/settings" });
+  // 一覧の絞り込みを一括登録へ引き継ぐ（戻ったときに消えないように）。
+  const listSearch = useSearch({
+    from: "/_protected/bookmarks/",
+    shouldThrow: false,
+  });
 
   return (
     <header className={topbar}>
@@ -37,6 +42,16 @@ export const AppHeader = () => {
       </Link>
 
       <div className={topbarActions}>
+        <Link
+          aria-label="一括登録"
+          className={iconButton({ size: "lg" })}
+          search={listSearch ?? defaultBookmarkSearch}
+          title="URLをまとめて登録"
+          to="/bookmarks/import"
+        >
+          <Upload aria-hidden size={18} />
+        </Link>
+
         <div className={desktopOnlyWrap}>
           <Link
             className={button({ size: "sm", visual: "accent" })}
