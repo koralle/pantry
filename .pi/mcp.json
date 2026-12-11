@@ -12,7 +12,7 @@
       "command": "pnpm",
       "args": [
         "dlx",
-        "chrome-devtools-mcp@1.13.0",
+        "chrome-devtools-mcp@1.16.0",
         "--no-usage-statistics",
         "--allowed-url-pattern=http://localhost:*/*",
         "--allowed-url-pattern=http://127.0.0.1:*/*",
