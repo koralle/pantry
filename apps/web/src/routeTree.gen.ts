@@ -19,6 +19,7 @@ import { Route as ProtectedTagsIndexRouteImport } from './routes/_protected/tags
 import { Route as ApiRpcSplatRouteImport } from './routes/api/rpc/$'
 import { Route as ProtectedBookmarksIdIndexRouteImport } from './routes/_protected/bookmarks/$id/index'
 import { Route as ProtectedBookmarksIdEditRouteImport } from './routes/_protected/bookmarks/$id/edit'
+import { Route as ProtectedBookmarksImportIndexRouteImport } from './routes/_protected/bookmarks/import/index'
 import { Route as ProtectedBookmarksNewIndexRouteImport } from './routes/_protected/bookmarks/new/index'
 import { Route as ProtectedBookmarksQuickIndexRouteImport } from './routes/_protected/bookmarks/quick/index'
 
@@ -73,6 +74,12 @@ const ProtectedBookmarksIdEditRoute =
     path: '/bookmarks/$id/edit',
     getParentRoute: () => ProtectedRoute,
   } as any)
+const ProtectedBookmarksImportIndexRoute =
+  ProtectedBookmarksImportIndexRouteImport.update({
+    id: '/bookmarks/import/',
+    path: '/bookmarks/import/',
+    getParentRoute: () => ProtectedRoute,
+  } as any)
 const ProtectedBookmarksNewIndexRoute =
   ProtectedBookmarksNewIndexRouteImport.update({
     id: '/bookmarks/new/',
@@ -96,6 +103,7 @@ export interface FileRoutesByFullPath {
   '/tags/': typeof ProtectedTagsIndexRoute
   '/bookmarks/$id/edit': typeof ProtectedBookmarksIdEditRoute
   '/bookmarks/$id/': typeof ProtectedBookmarksIdIndexRoute
+  '/bookmarks/import/': typeof ProtectedBookmarksImportIndexRoute
   '/bookmarks/new/': typeof ProtectedBookmarksNewIndexRoute
   '/bookmarks/quick/': typeof ProtectedBookmarksQuickIndexRoute
 }
@@ -109,6 +117,7 @@ export interface FileRoutesByTo {
   '/tags': typeof ProtectedTagsIndexRoute
   '/bookmarks/$id/edit': typeof ProtectedBookmarksIdEditRoute
   '/bookmarks/$id': typeof ProtectedBookmarksIdIndexRoute
+  '/bookmarks/import': typeof ProtectedBookmarksImportIndexRoute
   '/bookmarks/new': typeof ProtectedBookmarksNewIndexRoute
   '/bookmarks/quick': typeof ProtectedBookmarksQuickIndexRoute
 }
@@ -124,6 +133,7 @@ export interface FileRoutesById {
   '/_protected/tags/': typeof ProtectedTagsIndexRoute
   '/_protected/bookmarks/$id/edit': typeof ProtectedBookmarksIdEditRoute
   '/_protected/bookmarks/$id/': typeof ProtectedBookmarksIdIndexRoute
+  '/_protected/bookmarks/import/': typeof ProtectedBookmarksImportIndexRoute
   '/_protected/bookmarks/new/': typeof ProtectedBookmarksNewIndexRoute
   '/_protected/bookmarks/quick/': typeof ProtectedBookmarksQuickIndexRoute
 }
@@ -139,6 +149,7 @@ export interface FileRouteTypes {
     | '/tags/'
     | '/bookmarks/$id/edit'
     | '/bookmarks/$id/'
+    | '/bookmarks/import/'
     | '/bookmarks/new/'
     | '/bookmarks/quick/'
   fileRoutesByTo: FileRoutesByTo
@@ -152,6 +163,7 @@ export interface FileRouteTypes {
     | '/tags'
     | '/bookmarks/$id/edit'
     | '/bookmarks/$id'
+    | '/bookmarks/import'
     | '/bookmarks/new'
     | '/bookmarks/quick'
   id:
@@ -166,6 +178,7 @@ export interface FileRouteTypes {
     | '/_protected/tags/'
     | '/_protected/bookmarks/$id/edit'
     | '/_protected/bookmarks/$id/'
+    | '/_protected/bookmarks/import/'
     | '/_protected/bookmarks/new/'
     | '/_protected/bookmarks/quick/'
   fileRoutesById: FileRoutesById
@@ -248,6 +261,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedBookmarksIdEditRouteImport
       parentRoute: typeof ProtectedRoute
     }
+    '/_protected/bookmarks/import/': {
+      id: '/_protected/bookmarks/import/'
+      path: '/bookmarks/import'
+      fullPath: '/bookmarks/import/'
+      preLoaderRoute: typeof ProtectedBookmarksImportIndexRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
     '/_protected/bookmarks/new/': {
       id: '/_protected/bookmarks/new/'
       path: '/bookmarks/new'
@@ -273,6 +293,7 @@ interface ProtectedRouteChildren {
   ProtectedTagsIndexRoute: typeof ProtectedTagsIndexRoute
   ProtectedBookmarksIdEditRoute: typeof ProtectedBookmarksIdEditRoute
   ProtectedBookmarksIdIndexRoute: typeof ProtectedBookmarksIdIndexRoute
+  ProtectedBookmarksImportIndexRoute: typeof ProtectedBookmarksImportIndexRoute
   ProtectedBookmarksNewIndexRoute: typeof ProtectedBookmarksNewIndexRoute
   ProtectedBookmarksQuickIndexRoute: typeof ProtectedBookmarksQuickIndexRoute
 }
@@ -285,6 +306,7 @@ const ProtectedRouteChildren: ProtectedRouteChildren = {
   ProtectedTagsIndexRoute: ProtectedTagsIndexRoute,
   ProtectedBookmarksIdEditRoute: ProtectedBookmarksIdEditRoute,
   ProtectedBookmarksIdIndexRoute: ProtectedBookmarksIdIndexRoute,
+  ProtectedBookmarksImportIndexRoute: ProtectedBookmarksImportIndexRoute,
   ProtectedBookmarksNewIndexRoute: ProtectedBookmarksNewIndexRoute,
   ProtectedBookmarksQuickIndexRoute: ProtectedBookmarksQuickIndexRoute,
 }
