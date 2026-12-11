@@ -1,8 +1,11 @@
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { defineConfig } from "vite";
 
-const { dirname } = import.meta;
+// Knip が設定ファイルを読み込むときは `import.meta.dirname` が undefined になる。
+// oxlint-disable-next-line unicorn/prefer-import-meta-properties -- Knip から読めるようにする
+const dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /**
  * Minimal Vite config for Storybook.

@@ -1,4 +1,7 @@
-import { getResponseHeaders } from "@tanstack/react-start/server";
+import {
+  appendResponseHeader,
+  getResponseHeaders,
+} from "@tanstack/react-start/server";
 
 /**
  * pantry-api の Set-Cookie を、いま処理中のリクエストのレスポンスへ追加する。
@@ -9,12 +12,11 @@ import { getResponseHeaders } from "@tanstack/react-start/server";
  * ストリーミングが始まった後の追加は届かないが、session は beforeLoad で先に引く。
  */
 export const forwardSetCookie = (cookies: readonly string[]): void => {
-  const headers = getResponseHeaders();
-  const existing = new Set(headers.getSetCookie());
+  const existing = new Set(getResponseHeaders().getSetCookie());
 
   for (const cookie of cookies) {
     if (!existing.has(cookie)) {
-      headers.append("set-cookie", cookie);
+      appendResponseHeader("set-cookie", cookie);
       existing.add(cookie);
     }
   }

@@ -122,7 +122,7 @@ describe("tags（本番 migration を適用した libSQL）", () => {
     );
 
     test("DB の想定外の失敗は 500 にし、内部の message を返さない", async () => {
-      const brokenDb = new Proxy({} as AppDb, {
+      const brokenDb = new Proxy(Object.create(null) as AppDb, {
         get: () => {
           throw new Error("secret db failure");
         },
