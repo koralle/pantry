@@ -7,6 +7,9 @@ const mocks = vi.hoisted(() => ({ responseHeaders: new Headers() }));
 // 処理中リクエストのレスポンスヘッダーを差し替える。
 vi.mock("@tanstack/react-start/server", () => ({
   getResponseHeaders: () => mocks.responseHeaders,
+  appendResponseHeader: (name: string, value: string) => {
+    mocks.responseHeaders.append(name, value);
+  },
 }));
 
 const SESSION =

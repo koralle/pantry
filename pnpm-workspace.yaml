@@ -44,14 +44,17 @@ catalogs:
   format:
     oxfmt: 0.81.0
   framework:
-    "@tanstack/react-query": 5.108.4
+    # 5.108 で queryClient.ensureQueryData / prefetchQuery が deprecated になり、
+    # 置き換え API（queryClient.query）への移行は別 PR で行う。
+    "@tanstack/react-query": 5.101.4
     "@tanstack/react-router": 1.170.46
-    "@tanstack/react-router-ssr-query": 1.167.3
+    "@tanstack/react-router-ssr-query": 1.167.1
     "@tanstack/react-start": 1.170.0
   githooks:
     lefthook: 2.2.4
   lint:
-    "@interfere/landmines": 0.4.0
+    # 0.2 以降は plugin のサブパス export を廃止しており、ultracite 8.3.2 の landmines プリセットが読めない
+    "@interfere/landmines": 0.1.1
     "@markuplint/jsx-parser": 4.18.4
     "@markuplint/react-spec": 4.18.4
     eslint-plugin-storybook: 10.6.10
@@ -63,10 +66,10 @@ catalogs:
     tsrs: 7.1.0-beta.tsrs9
     ultracite: 8.3.2
   react:
-    "@types/react": 19.3.0
+    "@types/react": 19.3.3
     "@types/react-dom": 19.3.0
-    react: 19.3.0
-    react-dom: 19.3.0
+    react: 19.3.1
+    react-dom: 19.3.1
   runtime:
     "@types/node": 25.9.12
     wrangler: 4.170.0
@@ -132,10 +135,14 @@ minimumReleaseAgeExclude:
 overrides:
   "@babel/core>semver": 7.8.0
   "@babel/helper-compilation-targets>semver": 7.8.0
-  "@tanstack/query-core": 5.100.11
   chokidar: 5.0.0
+  "@tanstack/query-core": 5.101.4
   kysely: 0.28.17
   esbuild: 0.28.1
+  # drizzle-orm の自動インストール peer が project ごとに違う版を掴むと drizzle-orm が
+  # 二重化し、`AppDb` の型が一致しなくなる。同じ peer 集合に揃えて 1 つに固定する。
+  zod: 4.6.6
+  "@tursodatabase/database": 0.8.4
 
 saveExact: true
 
