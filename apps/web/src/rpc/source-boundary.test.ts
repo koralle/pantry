@@ -63,7 +63,7 @@ describe("shelf query ownership", () => {
   test("/_protected.loader が tags.shelf を staleTime 5 秒で prefetch する", async () => {
     const source = await readSource("routes/_protected.tsx");
 
-    expect(source).toContain("ensureQueryData");
+    expect(source).toContain("queryClient.query");
     expect(source).toContain("tags.shelf");
     expect(source).toContain("5000");
   });

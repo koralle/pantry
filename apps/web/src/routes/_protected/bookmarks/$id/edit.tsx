@@ -94,17 +94,21 @@ export const Route = createFileRoute("/_protected/bookmarks/$id/edit")({
     // SSR と hydration で選択中タグの名前が食い違う。親の /_protected loader と同じ query
     // なので待っても取得は増えない。棚の失敗は picker 側が扱うので、ここでは画面を止めない。
     const shelfReady = context.queryClient
-      .ensureQueryData(queries.tags.shelf.queryOptions({ staleTime: 5000 }))
+      .query({
+        ...queries.tags.shelf.queryOptions({ staleTime: 5000 }),
+        staleTime: "static",
+      })
       .catch(() => null);
     try {
       // Loader が cache を埋め、component は同じ query key を読む。
       // Server では request headers 付き direct client、browser では rpcClient が使われる。
-      await context.queryClient.ensureQueryData(
-        queries.bookmarks.editor.queryOptions({
+      await context.queryClient.query({
+        ...queries.bookmarks.editor.queryOptions({
           input: { id: params.id },
           staleTime: editorStaleTime,
-        })
-      );
+        }),
+        staleTime: "static",
+      });
     } catch (error: unknown) {
       if (isBookmarkNotFound(error)) {
         return { kind: "not-found" as const };
@@ -180,7 +184,7 @@ function RouteComponent() {
     );
   }
 
-  // Loader の ensureQueryData が成功しているため、cache は原則ここで埋まっている。
+  // Loader の query が成功しているため、cache は原則ここで埋まっている。
   if (!editorQuery.data) {
     return (
       <Layout

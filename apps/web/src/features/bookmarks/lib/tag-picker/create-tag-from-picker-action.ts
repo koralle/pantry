@@ -16,7 +16,7 @@ export const createTagFromPickerAction =
     const result = await executeCreateTagFromPicker({
       createTag: async (tagName) => await client.tags.create({ name: tagName }),
       loadTags: async () => {
-        const tags = await deps.queryClient.fetchQuery(
+        const tags = await deps.queryClient.query(
           orpc.tags.shelf.queryOptions({ staleTime: 0 })
         );
         return tags.map((tag) => ({ id: tag.id, name: tag.name }));
