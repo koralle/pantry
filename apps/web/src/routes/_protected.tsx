@@ -37,19 +37,23 @@ export const Route = createFileRoute("/_protected")({
     const orpc = createTanstackQueryUtils(client);
     // レールのデータは先に温めるだけ。待ち合わせは useSuspenseQuery 側の
     // Suspense 境界に任せ、ページ本体をブロックしない。
-    const shelfTagsPromise = context.queryClient.ensureQueryData(
-      orpc.tags.shelf.queryOptions({ staleTime: 5000 })
-    );
+    const shelfTagsPromise = context.queryClient.query({
+      ...orpc.tags.shelf.queryOptions({ staleTime: 5000 }),
+      staleTime: "static",
+    });
     const countsPromise = Promise.all([
-      context.queryClient.ensureQueryData(
-        orpc.bookmarks.counts.recent.queryOptions({ staleTime: 5000 })
-      ),
-      context.queryClient.ensureQueryData(
-        orpc.bookmarks.counts.inbox.queryOptions({ staleTime: 5000 })
-      ),
-      context.queryClient.ensureQueryData(
-        orpc.bookmarks.counts.favorites.queryOptions({ staleTime: 5000 })
-      ),
+      context.queryClient.query({
+        ...orpc.bookmarks.counts.recent.queryOptions({ staleTime: 5000 }),
+        staleTime: "static",
+      }),
+      context.queryClient.query({
+        ...orpc.bookmarks.counts.inbox.queryOptions({ staleTime: 5000 }),
+        staleTime: "static",
+      }),
+      context.queryClient.query({
+        ...orpc.bookmarks.counts.favorites.queryOptions({ staleTime: 5000 }),
+        staleTime: "static",
+      }),
     ]);
 
     return { countsPromise, shelfTagsPromise };

@@ -1,3 +1,4 @@
+import { noop } from "@tanstack/react-query";
 import type { ErrorComponentProps } from "@tanstack/react-router";
 import { createFileRoute, ErrorComponent } from "@tanstack/react-router";
 
@@ -15,9 +16,9 @@ export const Route = createFileRoute("/_protected/bookmarks/")({
   validateSearch: validateBookmarkSearch,
   loaderDeps: ({ search }) => search,
   loader: ({ deps, context }) => {
-    void context.queryClient.prefetchInfiniteQuery(
-      bookmarkListQueryOptions(deps)
-    );
+    void context.queryClient
+      .infiniteQuery(bookmarkListQueryOptions(deps))
+      .catch(noop);
   },
   component: RouteComponent,
   errorComponent: BookmarkPageFallbackComponent,

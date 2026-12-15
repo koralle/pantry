@@ -1,4 +1,5 @@
 import { ORPCError } from "@orpc/client";
+import { noop } from "@tanstack/react-query";
 import {
   createFileRoute,
   useRouter,
@@ -72,9 +73,9 @@ export const Route = createFileRoute("/_protected/bookmarks/$id/")({
   validateSearch: bookmarkDetailSearchSchema,
   loader: async ({ params, context }) => {
     // Route component と同じ query options を先に温める。
-    void context.queryClient.prefetchQuery(
-      bookmarkDetailQueryOptions(params.id)
-    );
+    void context.queryClient
+      .query(bookmarkDetailQueryOptions(params.id))
+      .catch(noop);
 
     return {};
   },
