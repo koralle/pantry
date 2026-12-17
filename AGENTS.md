@@ -1,3 +1,17 @@
+<!-- intent-skills:start -->
+
+## Skill Loading
+
+Use the repository’s installed Intent. If it is unavailable, report the missing dependency instead of downloading a replacement. Before editing files for a substantial task:
+
+- Run `pnpm exec intent list` from the workspace root to see available local skills.
+- If a listed skill matches the task, run `pnpm exec intent load <package>#<skill>` before changing files.
+- Use the loaded `SKILL.md` guidance while making the change.
+- Monorepos: when working across packages, run the skill check from the workspace root and prefer the local skill for the package being changed.
+- Multiple matches: prefer the most specific local skill for the package or concern you are changing; load additional skills only when the task spans multiple packages or concerns.
+
+<!-- intent-skills:end -->
+
 # AGENTS.md
 
 ## プロジェクト概要
@@ -36,7 +50,7 @@
 - `packages/forge/` - `@pantry/forge`。ツールチェインの共通設定を持つ。`tsconfig/base.json` / `tsconfig/node.json`（各 `tsconfig.json` が `extends`）、`@pantry/forge/oxlint`（Ultracite の core の拡張、共通ルール、共通 ignorePatterns。react / tanstack は `apps/web/oxlint.config.ts` が持つ）、`@pantry/forge/oxfmt`（Ultracite の Oxfmt 設定、共通 ignorePatterns）、`@pantry/forge/react-doctor`（React Doctor の除外リストの正本。oxlint と CLI が同じものを読む）を export する。各 `oxlint.config.ts` は `createOxlintConfig()` を呼び、差分だけを渡す（`extends` と共通 `ignorePatterns` は factory が付与）
   - Oxlint はファイルごとに最も近い設定だけを使い、親設定とはマージしない。`apps/web/oxlint.config.ts` を置いた時点で apps/web 配下はルート設定の対象外になるため、全パッケージに効かせたい設定は各 `oxlint.config.ts` ではなく `packages/forge` に置く
 - `docs/` - 設計・方針ドキュメント
-- `.agents/` - エージェント向けルールとスキル。`skills/` は `apm.yml` を正本とし（`ref` は commit SHA で固定）、`apm install`（apm 0.35.0 以上）で取得する。更新は `apm update` で明示的に行う。手元で書いたスキルは置かない
+- `.agents/` - エージェント向けルールとスキル。`rules/` と `references/` は手で管理し、`skills/` は Skills CLI（`skills add`）で取得する（`ref` は commit SHA で固定し、`skills-lock.json` を正本として `pnpm run skills:install` で復元する）。npm パッケージが同梱するスキルは TanStack Intent（ルート `package.json` の `intent.skills`）が担当し、`.agents/skills/` には置かない。手元で書いたスキルは置かない
 
 ## 開発コマンド
 
@@ -63,6 +77,7 @@
 | `pnpm run check` | Ultracite（Oxlint + Oxfmt）の検査 |
 | `pnpm run fix` | Ultracite の自動修正 |
 | `pnpm run lint:markup` | HTML/JSX のアクセシビリティ・マークアップ検査（markuplint） |
+| `pnpm run skills:install` | `skills-lock.json` から `.agents/skills/` を復元する（Skills CLI） |
 
 ## 設計方針
 

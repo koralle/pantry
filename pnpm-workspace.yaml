@@ -14,6 +14,9 @@ allowBuilds:
 catalogMode: strict
 
 catalogs:
+  agents:
+    "@tanstack/intent": 0.5.7
+    skills: 1.11.0
   authentication:
     "@better-auth/drizzle-adapter": 1.7.29
     "@better-auth/passkey": 1.7.29

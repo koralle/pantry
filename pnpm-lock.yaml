@@ -106,6 +106,13 @@ settings:
   excludeLinksFromLockfile: false
 
 catalogs:
+  agents:
+    '@tanstack/intent':
+      specifier: 0.5.7
+      version: 0.5.7
+    skills:
+      specifier: 1.11.0
+      version: 1.11.0
   authentication:
     '@better-auth/drizzle-adapter':
       specifier: 1.7.29
@@ -361,6 +368,9 @@ importers:
       '@pantry/forge':
         specifier: workspace:*
         version: link:packages/forge
+      '@tanstack/intent':
+        specifier: catalog:agents
+        version: 0.5.7
       knip:
         specifier: catalog:lint
         version: 6.51.0(@clack/prompts@1.9.0)
@@ -372,7 +382,7 @@ importers:
         version: 4.18.5(supports-color@10.2.2)(typescript@7.0.2)
       node:
         specifier: runtime:>=24.15.0
-        version: runtime:27.0.0-alpha.0.3.0
+        version: runtime:27.0.0-alpha.0.4.0
       oxfmt:
         specifier: catalog:format
         version: 0.81.0
@@ -382,6 +392,9 @@ importers:
       react-doctor:
         specifier: catalog:lint
         version: 0.9.23(@opentelemetry/core@2.10.0(@opentelemetry/api@1.9.1))(eslint@10.8.0(jiti@2.7.0)(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2)
+      skills:
+        specifier: catalog:agents
+        version: 1.11.0
       tsrs:
         specifier: catalog:lint
         version: 7.1.0-beta.tsrs9
@@ -3621,6 +3634,11 @@ packages:
     resolution: {integrity: sha512-w1+YvwmTkwt5n8yUqEH3IWZ9DsmorCZW/EQ3KYHnqEgIkOZpH54NvW6/Epq3Dzb8H0ifIeYX8PExvrNLIH5FIA==}
     engines: {node: '>=20.19'}
 
+  '@tanstack/intent@0.5.7':
+    resolution: {integrity: sha512-d20Ra+ejIe7VH4hYmxtPKpsODHVi96102spYwf87zVA5VxfVj9tFMik4EN6e5IJQNaQyLHRo+LBNxQa4BYt2Mw==}
+    engines: {node: '>=20.12.0'}
+    hasBin: true
+
   '@tanstack/match-sorter-utils@9.2.6':
     resolution: {integrity: sha512-DIpUSOhPfQ7u/qfUi/Wgm0wBO56MyBYXGvnlI0NcauDRPqdBUlAZZjW2Dxm92m+k1UWVhKw8YJ4f47+75Aujyw==}
     engines: {node: '>=20'}
@@ -6268,7 +6286,7 @@ packages:
     resolution: {integrity: sha512-lZJDB8ekFEoJtlzAyNZnUXcMYT+bXeLvC4IwVJf4J1rCUfDlMPphEVPzj9b7ysEJqIglwP5qS92CXFqDCg5VxA==}
     engines: {node: '>=18'}
 
-  node@runtime:27.0.0-alpha.0.3.0:
+  node@runtime:27.0.0-alpha.0.4.0:
     resolution:
       type: variations
       variants:
@@ -6276,9 +6294,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-mGvqyfd0jjO3q0C7p2TqO52eONPiU31sQyFl2g9r9bQ=
+            integrity: sha256-Sf5k/94ILE5cv9vIl7MxxYYHpzc/IvNQSJsQjefH5KU=
             type: binary
-            url: https://nodejs.org/download/release/v27.0.0-alpha.0.3.0/node-v27.0.0-alpha.0.3.0-aix-ppc64.tar.gz
+            url: https://nodejs.org/download/release/v27.0.0-alpha.0.4.0/node-v27.0.0-alpha.0.4.0-aix-ppc64.tar.gz
           targets:
             - cpu: ppc64
               os: aix
@@ -6286,9 +6304,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-+vcg1/P4Ad3P5gQY1lNMJfrf2Pyrj8S1+E4rOQiwNbw=
+            integrity: sha256-XrOAcXK4oud32E5z4zKb3OhU6MP/NGu4z7coeQw5QcE=
             type: binary
-            url: https://nodejs.org/download/release/v27.0.0-alpha.0.3.0/node-v27.0.0-alpha.0.3.0-darwin-arm64.tar.gz
+            url: https://nodejs.org/download/release/v27.0.0-alpha.0.4.0/node-v27.0.0-alpha.0.4.0-darwin-arm64.tar.gz
           targets:
             - cpu: arm64
               os: darwin
@@ -6296,9 +6314,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-nBGTgf4Iu4+1fR7yUo8Rj5uP2QiQYpfJbJ2qozzWPDo=
+            integrity: sha256-SzTqOrY5QbNHTiGF7DPj+mUgrpXtKSDwLgHl9sCuLEw=
             type: binary
-            url: https://nodejs.org/download/release/v27.0.0-alpha.0.3.0/node-v27.0.0-alpha.0.3.0-linux-arm64.tar.gz
+            url: https://nodejs.org/download/release/v27.0.0-alpha.0.4.0/node-v27.0.0-alpha.0.4.0-linux-arm64.tar.gz
           targets:
             - cpu: arm64
               os: linux
@@ -6306,9 +6324,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-h0YloyoKUefx9umgPLAm/fV4bKLMzyD354MAe7aBhYs=
+            integrity: sha256-h5rNqBEXJjlens6TsQ3sC+lVrTmT3RrEgiOOdEYZ+a4=
             type: binary
-            url: https://nodejs.org/download/release/v27.0.0-alpha.0.3.0/node-v27.0.0-alpha.0.3.0-linux-ppc64le.tar.gz
+            url: https://nodejs.org/download/release/v27.0.0-alpha.0.4.0/node-v27.0.0-alpha.0.4.0-linux-ppc64le.tar.gz
           targets:
             - cpu: ppc64le
               os: linux
@@ -6316,9 +6334,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-IHCTZ+vorO8MBTqpDXj1Vg6HmjxhLFNNusRNPvziqpc=
+            integrity: sha256-IDXQDl6NuS/Ro5k/yv2YyLcBpT/Q7CxKK63LnU1eyLA=
             type: binary
-            url: https://nodejs.org/download/release/v27.0.0-alpha.0.3.0/node-v27.0.0-alpha.0.3.0-linux-s390x.tar.gz
+            url: https://nodejs.org/download/release/v27.0.0-alpha.0.4.0/node-v27.0.0-alpha.0.4.0-linux-s390x.tar.gz
           targets:
             - cpu: s390x
               os: linux
@@ -6326,9 +6344,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-q6Vd8wZFAScALYZF6tA1Xsp78zVBaa9BfH1GIsA7ico=
+            integrity: sha256-8sQyT+Vtnqtz7he5CHZN/MC7pjuCwd1sMK0qcwKA8/s=
             type: binary
-            url: https://nodejs.org/download/release/v27.0.0-alpha.0.3.0/node-v27.0.0-alpha.0.3.0-linux-x64-musl.tar.gz
+            url: https://nodejs.org/download/release/v27.0.0-alpha.0.4.0/node-v27.0.0-alpha.0.4.0-linux-x64-musl.tar.gz
           targets:
             - cpu: x64
               os: linux
@@ -6337,9 +6355,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-Lqsdn5OzYzHfLkarFS0E0SXMN36Tale6ble1XUanAR0=
+            integrity: sha256-6EA+TQDq378ZVR+EaotyA24CWoTdoy/z5Gu9ifo2t/g=
             type: binary
-            url: https://nodejs.org/download/release/v27.0.0-alpha.0.3.0/node-v27.0.0-alpha.0.3.0-linux-x64.tar.gz
+            url: https://nodejs.org/download/release/v27.0.0-alpha.0.4.0/node-v27.0.0-alpha.0.4.0-linux-x64.tar.gz
           targets:
             - cpu: x64
               os: linux
@@ -6347,10 +6365,10 @@ packages:
             archive: zip
             bin:
               node: node.exe
-            integrity: sha256-zkZBK2uR1YiB/Y+niiWOMvTEEh2MRsbFoEU3Zor27Ig=
-            prefix: node-v27.0.0-alpha.0.3.0-win-arm64
+            integrity: sha256-BA/LfPLxKji61zgUgy7NR1MClE7IwS5CbM745jEMn1E=
+            prefix: node-v27.0.0-alpha.0.4.0-win-arm64
             type: binary
-            url: https://nodejs.org/download/release/v27.0.0-alpha.0.3.0/node-v27.0.0-alpha.0.3.0-win-arm64.zip
+            url: https://nodejs.org/download/release/v27.0.0-alpha.0.4.0/node-v27.0.0-alpha.0.4.0-win-arm64.zip
           targets:
             - cpu: arm64
               os: win32
@@ -6358,19 +6376,22 @@ packages:
             archive: zip
             bin:
               node: node.exe
-            integrity: sha256-RGElPxIuEF65UrdXPJlzcqTRJxPKyoBy1ImSUzrcjng=
-            prefix: node-v27.0.0-alpha.0.3.0-win-x64
+            integrity: sha256-tpDcn4IGNL1ZXsKS3J2HERnnGZQE5B7wyrimg9g/4LA=
+            prefix: node-v27.0.0-alpha.0.4.0-win-x64
             type: binary
-            url: https://nodejs.org/download/release/v27.0.0-alpha.0.3.0/node-v27.0.0-alpha.0.3.0-win-x64.zip
+            url: https://nodejs.org/download/release/v27.0.0-alpha.0.4.0/node-v27.0.0-alpha.0.4.0-win-x64.zip
           targets:
             - cpu: x64
               os: win32
-    version: 27.0.0-alpha.0.3.0
+    version: 27.0.0-alpha.0.4.0
     hasBin: true
 
   normalize-path@3.0.0:
     resolution: {integrity: sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA==}
     engines: {node: '>=0.10.0'}
+
+  nostics@1.4.0:
+    resolution: {integrity: sha512-WjXHOuNuzY3MPKOoCT2zL1Sa3cS2mOUe4o8F94JvBOH2cGfyNItbQmCb2pNHIxoodd5O+vtmmHq7PoSZVGgCHA==}
 
   npm-run-path@6.0.0:
     resolution: {integrity: sha512-9qny7Z9DsQU8Ou39ERsPU4OZQlSTP47ShQzuKZ6PRXpYLtIFgl/DEBYEXKlvcEa+9tHVcK8CF81Y2V72qaZhWA==}
@@ -7065,6 +7086,11 @@ packages:
     resolution: {integrity: sha512-2WCqLdt12eN6ehLI50S2/ZxoowXU3DD1KVPRyVP0WEsFahrGZZmCdq1K59qjJljMRIDTwx1D9YaRK+hDneBUMg==}
     engines: {node: '>=20'}
 
+  skills@1.11.0:
+    resolution: {integrity: sha512-vR7f/MGsM35UERuDF+puDh/7I4YtJEouYMnw1VplAeyvPLu9+sec4Cph6xsZbP0kUpQUEzczb1J5k1SUMFrfrw==}
+    engines: {node: '>=22.20.0'}
+    hasBin: true
+
   slice-ansi@4.0.0:
     resolution: {integrity: sha512-qMCMfhY040cVHT43K9BFygqYbUPFZKHOg7K73mtTWJRb8pyP3fzf4Ixd5SzdEJQ6MRUg/WBnOLxghZtKKurENQ==}
     engines: {node: '>=10'}
@@ -7250,6 +7276,10 @@ packages:
 
   tar-stream@3.2.1:
     resolution: {integrity: sha512-nqsEO8zLZJvrOMdEwkA0QdCLFbetHMn95Zqu4fKwX+hkaTWJPZZOrxx/PwtxoK0MMGQmBQNRW3CPs8IFYQz4cQ==}
+
+  tar@8.1.9:
+    resolution: {integrity: sha512-Plyss5boVYRxjz6MJKWsEvXdCsIHqIheY/E/ZqbNIbsPhh0IBIvfumnSHzjeZT3tNV3k5+37+YR5sGoFi9ZIBg==}
+    engines: {node: '>=22'}
 
   teex@1.0.1:
     resolution: {integrity: sha512-eYE6iEI62Ni1H8oIa7KlDU6uQBtqr4Eajni3wX7rpfXD8ysFx8z0+dri+KWEPWpBsxXfxu58x/0jvTVT1ekOSg==}
@@ -10398,6 +10428,8 @@ snapshots:
 
   '@tanstack/history@1.162.5': {}
 
+  '@tanstack/intent@0.5.7': {}
+
   '@tanstack/match-sorter-utils@9.2.6':
     dependencies:
       remove-accents: 0.5.0
@@ -13087,9 +13119,11 @@ snapshots:
 
   node-releases@2.0.68: {}
 
-  node@runtime:27.0.0-alpha.0.3.0: {}
+  node@runtime:27.0.0-alpha.0.4.0: {}
 
   normalize-path@3.0.0: {}
+
+  nostics@1.4.0: {}
 
   npm-run-path@6.0.0:
     dependencies:
@@ -14020,6 +14054,12 @@ snapshots:
 
   sisteransi@2.0.0: {}
 
+  skills@1.11.0:
+    dependencies:
+      nostics: 1.4.0
+      tar: 8.1.9
+      yaml: 2.9.1
+
   slice-ansi@4.0.0:
     dependencies:
       ansi-styles: 4.3.0
@@ -14245,6 +14285,8 @@ snapshots:
       - bare-abort-controller
       - bare-buffer
       - react-native-b4a
+
+  tar@8.1.9: {}
 
   teex@1.0.1:
     dependencies:

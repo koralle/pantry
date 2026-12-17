@@ -22,6 +22,7 @@
     "panda:mcp": "pnpm --filter @pantry/web run panda:mcp",
     "preview": "pnpm --filter @pantry/web run preview",
     "storybook": "pnpm --filter @pantry/web run storybook",
+    "skills:install": "skills install -a universal",
     "studio:dev": "pnpm --filter @pantry/db run studio:dev",
     "test": "pnpm -r run test",
     "test:browser": "pnpm --filter @pantry/web run test:browser",
@@ -32,12 +33,14 @@
     "@markuplint/jsx-parser": "catalog:lint",
     "@markuplint/react-spec": "catalog:lint",
     "@pantry/forge": "workspace:*",
+    "@tanstack/intent": "catalog:agents",
     "knip": "catalog:lint",
     "lefthook": "catalog:githooks",
     "markuplint": "catalog:lint",
     "oxfmt": "catalog:format",
     "oxlint": "catalog:lint",
     "react-doctor": "catalog:lint",
+    "skills": "catalog:agents",
     "tsrs": "catalog:lint",
     "typescript": "catalog:typescript",
     "ultracite": "catalog:lint"
@@ -49,5 +52,10 @@
       "onFail": "download"
     }
   },
-  "packageManager": "pnpm@12.3.4"
+  "packageManager": "pnpm@12.3.4",
+  "intent": {
+    "skills": [
+      "@tanstack/*"
+    ]
+  }
 }
