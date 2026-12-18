@@ -14,7 +14,7 @@
     "doctor": "react-doctor",
     "fix": "vp check --fix --no-error-on-unmatched-pattern",
     "knip": "knip",
-    "lint:markup": "markuplint \"**/*.{tsx,jsx}\"",
+    "lint:markup": "markuplint \"**/*.{tsx,jsx}\" --no-allow-warnings",
     "migrate:dev": "pnpm --filter @pantry/db run migrate:dev",
     "migrate:prod": "pnpm --filter @pantry/db run migrate:prod",
     "panda:codegen": "pnpm --filter @pantry/web run panda:codegen",
@@ -32,6 +32,7 @@
   "devDependencies": {
     "@interfere/landmines": "catalog:lint",
     "@markuplint/jsx-parser": "catalog:lint",
+    "@markuplint/ml-config": "catalog:lint",
     "@markuplint/react-spec": "catalog:lint",
     "@pantry/forge": "workspace:*",
     "@tanstack/intent": "catalog:agents",

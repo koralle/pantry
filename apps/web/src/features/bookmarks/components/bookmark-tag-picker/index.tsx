@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import {
   Button,
   Dialog,
@@ -63,6 +63,8 @@ export const BookmarkTagPicker = ({
 }: BookmarkTagPickerProps) => {
   const [query, setQuery] = useState("");
   const [pickerOpen, setPickerOpen] = useState(false);
+  const creatingId = useId();
+  const errorId = useId();
 
   const closePicker = () => {
     setPickerOpen(false);
@@ -84,9 +86,9 @@ export const BookmarkTagPicker = ({
 
   const fieldErrorMessage = serverError ?? createError;
   const describedBy = [
-    isCreatingTag ? "bookmark-tag-creating" : null,
+    isCreatingTag ? creatingId : null,
     fieldErrorMessage !== null && fieldErrorMessage !== undefined
-      ? "bookmark-tag-error"
+      ? errorId
       : null,
   ]
     .filter((id): id is string => id !== null)
@@ -155,14 +157,14 @@ export const BookmarkTagPicker = ({
         </DialogTrigger>
       </div>
       {isCreatingTag ? (
-        <output id="bookmark-tag-creating" className={statusMessage}>
+        <output id={creatingId} className={statusMessage}>
           タグを作成中です。完了するまで保存を開始できません。
         </output>
       ) : null}
       {fieldErrorMessage !== undefined &&
       fieldErrorMessage !== null &&
       fieldErrorMessage !== "" ? (
-        <p id="bookmark-tag-error" className={fieldErr} role="alert">
+        <p id={errorId} className={fieldErr} role="alert">
           {fieldErrorMessage}
         </p>
       ) : null}

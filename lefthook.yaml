@@ -33,7 +33,7 @@ pre-commit:
             glob:
               - "**/*.{tsx,jsx}"
             run: |
-              pnpm markuplint {staged_files} --allow-warnings
+              pnpm markuplint {staged_files}
 
           - name: Typecheck
             glob:

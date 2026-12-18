@@ -94,9 +94,7 @@ export const CopyButton = ({
       >
         {ICONS[status]}
       </button>
-      <output aria-live="polite" className={visuallyHidden()}>
-        {liveMessage}
-      </output>
+      <output className={visuallyHidden()}>{liveMessage}</output>
     </span>
   );
 };

@@ -24,7 +24,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { useState, useTransition } from "react";
+import { useId, useState, useTransition } from "react";
 import type { SyntheticEvent } from "react";
 import {
   Dialog,
@@ -338,6 +338,8 @@ const TagNameForm = ({
   const [draft, setDraft] = useState(initialName);
   const [error, setError] = useState<string | null>(null);
   const [isSaving, startSaveTransition] = useTransition();
+  const inputId = useId();
+  const errorId = useId();
 
   const submit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -361,13 +363,13 @@ const TagNameForm = ({
   return (
     <form noValidate onSubmit={submit}>
       <div className={dialogField}>
-        <label className={tagDialogLabel} htmlFor="tag-name-input">
+        <label className={tagDialogLabel} htmlFor={inputId}>
           タグ名
         </label>
         <StyledInput
-          aria-describedby={error === null ? undefined : "tag-name-error"}
+          aria-describedby={error === null ? undefined : errorId}
           aria-invalid={error !== null}
-          id="tag-name-input"
+          id={inputId}
           onChange={(event) => {
             setDraft(event.target.value);
             if (error !== null) {
@@ -378,7 +380,7 @@ const TagNameForm = ({
         />
       </div>
       {error ? (
-        <p className={dialogError} id="tag-name-error" role="alert">
+        <p className={dialogError} id={errorId} role="alert">
           <CircleAlert aria-hidden size={12} /> {error}
         </p>
       ) : null}

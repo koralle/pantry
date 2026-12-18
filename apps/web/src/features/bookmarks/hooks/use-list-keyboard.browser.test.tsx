@@ -39,7 +39,7 @@ const Harness = ({
   return (
     <div>
       <output data-testid="selected">{selectedId ?? "none"}</output>
-      <input aria-label="検索" type="text" />
+      <input aria-label="検索" />
       {withDialog ? (
         <div aria-label="モーダル" role="alertdialog">
           modal

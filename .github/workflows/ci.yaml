@@ -49,7 +49,7 @@ jobs:
       - name: Lint markup with markuplint
         shell: bash
         run: |
-          pnpm markuplint "**/*.{tsx,jsx}" --format=github
+          pnpm run lint:markup --format=github
 
   typecheck:
     runs-on: ubuntu-24.04
