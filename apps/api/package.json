@@ -5,12 +5,12 @@
   "scripts": {
     "build": "cf build",
     "cf-typegen": "cf workers types",
-    "db:create-user": "tsx scripts/create-user.ts",
-    "db:seed": "tsx scripts/seed.ts",
+    "db:create-user": "vpx scripts/create-user.ts",
+    "db:seed": "vpx scripts/seed.ts",
     "dev": "cf dev -- --port 8787",
-    "preview": "pnpm run build && vite preview",
-    "test": "vitest run --project workers --project node",
-    "test:db": "vitest run --project db",
+    "preview": "pnpm run build && vp preview",
+    "test": "vp test run --project workers --project node",
+    "test:db": "vp test run --project db",
     "typecheck": "cf workers types && tsrs"
   },
   "dependencies": {
@@ -28,7 +28,6 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "catalog:build",
     "@cloudflare/vitest-plugin": "catalog:test",
-    "@interfere/landmines": "catalog:lint",
     "@libsql/client": "catalog:database",
     "@orpc/client": "catalog:rpc",
     "@orpc/contract": "catalog:rpc",
@@ -38,10 +37,10 @@
     "@types/node": "catalog:runtime",
     "cf": "catalog:build",
     "drizzle-seed": "catalog:database",
-    "tsx": "catalog:script",
     "typescript": "catalog:typescript",
     "uuidv7": "catalog:uuid",
     "vite": "catalog:build",
+    "vite-plus": "catalog:build",
     "vitest": "catalog:test"
   }
 }

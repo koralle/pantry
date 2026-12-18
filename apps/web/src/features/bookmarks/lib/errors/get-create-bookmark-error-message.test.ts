@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/client";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "vite-plus/test";
 
 import {
   getCreateBookmarkErrorMessage,

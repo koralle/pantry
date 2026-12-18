@@ -1,7 +1,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { defineConfig } from "vite";
+import { defineConfig } from "vite-plus";
 
 // Knip が設定ファイルを読み込むときは `import.meta.dirname` が undefined になる。
 // oxlint-disable-next-line unicorn/prefer-import-meta-properties -- Knip から読めるようにする

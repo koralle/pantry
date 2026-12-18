@@ -13,7 +13,7 @@ import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/libsql";
 import { uuidv7 } from "uuidv7";
 import * as v from "valibot";
-import { afterAll, beforeAll, beforeEach, inject } from "vitest";
+import { afterAll, beforeAll, beforeEach, inject } from "vite-plus/test";
 
 import { userIdSchema } from "../../domain/user-id";
 import type { UserId } from "../../domain/user-id";

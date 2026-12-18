@@ -31,7 +31,7 @@ jobs:
       - name: Setup
         uses: ./.github/composite-actions/cache-and-install
 
-      - name: Check with Ultracite
+      - name: Check with Vite+
         shell: bash
         run: |
           pnpm run check

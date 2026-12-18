@@ -1,13 +1,13 @@
-import { defineConfig } from "oxfmt";
 import ultracite from "ultracite/oxfmt";
+import type { OxfmtConfig } from "vite-plus/fmt";
 
-export const oxfmtConfig = defineConfig({
+export const oxfmtConfig = {
   ...ultracite,
   ignorePatterns: [
     ...(ultracite.ignorePatterns ?? []),
-    // リポジトリ固有のパスはここに置かない（各リポジトリの oxfmt.config.ts 側で足す）。
+    // リポジトリ固有のパス
     "**/.agents/**",
     // apm が生成する lockfile
     "apm.lock.yaml",
   ],
-});
+} satisfies OxfmtConfig;

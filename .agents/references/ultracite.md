@@ -4,8 +4,9 @@ This project uses Ultracite with Oxlint and Oxfmt for automated linting and form
 
 ## Commands
 
-- Fix code: `pnpm fix`
-- Check for issues: `pnpm check`
-- Diagnose the setup: `pnpm exec ultracite doctor`
+- Fix code: `pnpm run fix`（`vp check --fix`）
+- Check for issues: `pnpm run check`（`vp check`）
+- Lint only: `pnpm exec vp lint`
+- Format only: `pnpm exec vp fmt`
 
-Run `pnpm fix` before committing and `pnpm check` before completing code changes.
+Run `pnpm run fix` before committing and `pnpm run check` before completing code changes.

@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "vite-plus/test";
 
 import { sortTagsForNav } from "./tag-shelf";
 import type { ShelfTag } from "./tag-shelf";

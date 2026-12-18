@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/client";
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vite-plus/test";
 
 import { executeCreateTagFromPicker } from "./execute-create-tag-from-picker";
 

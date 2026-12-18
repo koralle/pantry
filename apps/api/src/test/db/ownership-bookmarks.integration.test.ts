@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "vite-plus/test";
 
 import { getBookmarkDetail } from "../../features/bookmarks/db/get-bookmark-detail";
 import { listBookmarks } from "../../features/bookmarks/db/list-bookmarks";

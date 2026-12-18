@@ -25,7 +25,7 @@ Use the repository’s installed Intent. If it is unavailable, report the missin
 - Issueの仕様策定・更新を行う場合: `.agents/rules/issue-specification.md`
 - GitHub Issueを起点に実装する場合: `.agents/rules/issue-driven-development.md`
 - コードを変更・レビューする前に: `.agents/rules/ultracite.md`
-- Ultracite のコマンド: `.agents/references/ultracite.md`
+- Ultracite のルールと Vite+ のコマンド: `.agents/references/ultracite.md`
 - コード変更を完了する前に `pnpm check` を実行する
 
 `.agents/rules/` 配下を規範的なルールの正本とする。この `AGENTS.md` にはルール本文を重複して記載しない。
@@ -47,8 +47,8 @@ Use the repository’s installed Intent. If it is unavailable, report the missin
 - `packages/env/` - `@pantry/env`。開発用の値ファイル（`.env.development` / `.env.development.local`）と、それを `process.env` へ読む `loadDevEnv()` / Worker 用の `workerVars()`、worktree 用スクリプトを置く。スキーマは持たない
 - `packages/utils/` - `@pantry/utils`。アプリ横断で使うプリミティブを持つ。`@pantry/utils/result`（`Result` / `ok` / `err`）、`@pantry/utils/date`（ja-JP / Asia-Tokyo 固定の日付整形。`DateFormatter` のみ）、`@pantry/utils/relative-time`（相対時刻。暦加算のため `ZonedDateTime` を使う）、`@pantry/utils/url`（`domainOf`）。ランタイム依存は `@internationalized/date` だけに留める
 - `packages/test-support/` - `@pantry/test-support`。テスト用に libSQL server の image と Testcontainers の起動設定を `@pantry/test-support/libsql` として共有する
-- `packages/forge/` - `@pantry/forge`。ツールチェインの共通設定を持つ。`tsconfig/base.json` / `tsconfig/node.json`（各 `tsconfig.json` が `extends`）、`@pantry/forge/oxlint`（Ultracite の core の拡張、共通ルール、共通 ignorePatterns。react / tanstack は `apps/web/oxlint.config.ts` が持つ）、`@pantry/forge/oxfmt`（Ultracite の Oxfmt 設定、共通 ignorePatterns）、`@pantry/forge/react-doctor`（React Doctor の除外リストの正本。oxlint と CLI が同じものを読む）を export する。各 `oxlint.config.ts` は `createOxlintConfig()` を呼び、差分だけを渡す（`extends` と共通 `ignorePatterns` は factory が付与）
-  - Oxlint はファイルごとに最も近い設定だけを使い、親設定とはマージしない。`apps/web/oxlint.config.ts` を置いた時点で apps/web 配下はルート設定の対象外になるため、全パッケージに効かせたい設定は各 `oxlint.config.ts` ではなく `packages/forge` に置く
+- `packages/forge/` - `@pantry/forge`。ツールチェインの共通設定を持つ。`tsconfig/base.json` / `tsconfig/node.json`（各 `tsconfig.json` が `extends`）、`@pantry/forge/oxlint`（Oxlint の全設定 `lintConfig`。Ultracite の core / react / tanstack / landmines / vitest プリセットを平坦化し、リポジトリのルールと共通 ignorePatterns を持つ）、`@pantry/forge/oxfmt`（Ultracite の Oxfmt 設定、共通 ignorePatterns）、`@pantry/forge/react-doctor`（React Doctor の除外リストの正本。oxlint と CLI が同じものを読む）を export する。Lint と format の設定はルート `vite.config.ts` の `lint` / `fmt` ブロックに置き、`@pantry/forge` がその中身を提供する
+  - パッケージ別・ファイル別のルールは `@pantry/forge/oxlint` の `overrides` にルートからの相対 glob で書く。`vp lint` / `vp fmt` はパッケージのディレクトリから実行してもルートの `lint` / `fmt` ブロックを使うため、パッケージごとの `oxlint.config.ts` / `oxfmt.config.ts` は置かない
 - `docs/` - 設計・方針ドキュメント
 - `.agents/` - エージェント向けルールとスキル。`rules/` と `references/` は手で管理し、`skills/` は Skills CLI（`skills add`）で取得する（`ref` は commit SHA で固定し、`skills-lock.json` を正本として `pnpm run skills:install` で復元する）。npm パッケージが同梱するスキルは TanStack Intent（ルート `package.json` の `intent.skills`）が担当し、`.agents/skills/` には置かない。手元で書いたスキルは置かない
 
@@ -58,14 +58,14 @@ Use the repository’s installed Intent. If it is unavailable, report the missin
 
 | コマンド | 説明 |
 | --- | --- |
-| `pnpm run dev` | 開発サーバー起動（Vite + workerd。`@pantry/web`。`pantry-api` も auxiliary worker として同時に起動する） |
+| `pnpm run dev` | 開発サーバー起動（Vite+ の `vp dev`。`@pantry/web`。`pantry-api` も auxiliary worker として同時に起動する） |
 | `pnpm run dev:api` | API Worker の開発サーバー起動（`@pantry/api`、`http://localhost:8787`） |
 | `pnpm run build` | プロダクションビルド（全アプリ） |
-| `pnpm run preview` | ビルド成果物を preview（`@pantry/web`） |
+| `pnpm run preview` | ビルド成果物を preview（Vite+ の `vp preview`。`@pantry/web`） |
 | `pnpm run deploy` | Cloudflare Workers にデプロイ（`@pantry/web`） |
-| `pnpm run test` | テスト実行（Vitest。Docker 不要） |
-| `pnpm run test:browser` | ブラウザテスト実行（Vitest Browser Mode + Chromium） |
-| `pnpm run test:db` | DB Integration test（Testcontainers + 実 libSQL） |
+| `pnpm run test` | テスト実行（Vite+ の `vp test`。Docker 不要） |
+| `pnpm run test:browser` | ブラウザテスト実行（`vp test` + Vitest Browser Mode + Chromium） |
+| `pnpm run test:db` | DB Integration test（`vp test` + Testcontainers + 実 libSQL） |
 | `pnpm run typecheck` | ルート設定とアプリの型検査 |
 | `pnpm run cf-typegen` | Worker バインディングの型生成（全アプリ。`.cloudflare/types/index.d.ts`。`cf dev` / `cf build` でも生成される） |
 | `pnpm run migrate:dev` | Turso開発DBへDrizzleマイグレーション適用（`@pantry/db`） |
@@ -73,8 +73,8 @@ Use the repository’s installed Intent. If it is unavailable, report the missin
 | `pnpm run studio:dev` | Drizzle Studio を起動（`@pantry/db`） |
 | `pnpm run db:seed` | Turso開発DBへテスト／開発データを投入 |
 | `pnpm run doctor` | React Doctor（React 専用の静的診断。`apps/web` を走査する） |
-| `pnpm run check` | Ultracite（Oxlint + Oxfmt）の検査 |
-| `pnpm run fix` | Ultracite の自動修正 |
+| `pnpm run check` | Vite+ の `vp check`（Oxfmt による整形 + Oxlint + tsrs による型検査） |
+| `pnpm run fix` | Vite+ の `vp check --fix`（整形と lint の自動修正） |
 | `pnpm run lint:markup` | HTML/JSX のアクセシビリティ・マークアップ検査（markuplint） |
 | `pnpm run skills:install` | `skills-lock.json` から `.agents/skills/` を復元する（Skills CLI） |
 

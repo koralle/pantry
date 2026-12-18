@@ -1,7 +1,7 @@
 import { implement, ORPCError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
 import { contract } from "@pantry/api-contract";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "vite-plus/test";
 
 import { getSessionUser } from "../features/auth/server/get-session-user.server";
 import { createApiServerClient } from "./client.server";
@@ -159,7 +159,9 @@ describe(getSessionUser, () => {
   test("UNAUTHORIZED は null にする", async () => {
     const client = createApiServerClient(
       withCookie("better-auth.session_token=expired"),
-      { apiFetch: createFakeApi([]) }
+      {
+        apiFetch: createFakeApi([]),
+      }
     );
 
     await expect(getSessionUser(client)).resolves.toBeNull();

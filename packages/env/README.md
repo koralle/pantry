@@ -37,7 +37,7 @@ post-checkout フックが `packages/env/scripts/symlink-env-for-worktree.ts` �
 main checkout に値ファイルが無い場合は `Source ... not found. Skipping ...` と表示される。手動で実行する場合:
 
 ```bash
-pnpm --filter @pantry/env exec tsx scripts/symlink-env-for-worktree.ts
+pnpm --filter @pantry/env exec vpx scripts/symlink-env-for-worktree.ts
 ```
 
 以前は値ファイルを `apps/web/` に置いていた。main checkout に `apps/web/.env` / `apps/web/.env.development` が残っていると、スクリプトが警告するので `packages/env/` の同じ名前へ移す。

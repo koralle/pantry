@@ -7,7 +7,7 @@ import {
   user as usersTable,
 } from "@pantry/db/schema/auth-schema";
 import { eq } from "drizzle-orm";
-import { beforeAll, describe, expect, test } from "vitest";
+import { beforeAll, describe, expect, test } from "vite-plus/test";
 
 import { createApp } from "../app";
 import { withTestDb } from "../test/db/migrated-db";
@@ -202,7 +202,10 @@ describe(createAuth, () => {
     });
 
     await expect(createRpcClient(app, targetCookie).me()).rejects.toMatchObject(
-      { code: "UNAUTHORIZED", status: 401 }
+      {
+        code: "UNAUTHORIZED",
+        status: 401,
+      }
     );
     // ban は対象の session だけを失効させ、admin の session は残る。
     await expect(createRpcClient(app, adminCookie).me()).resolves.toMatchObject(

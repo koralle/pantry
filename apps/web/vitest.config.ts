@@ -2,8 +2,8 @@ import path from "node:path";
 
 import { cloudflareTest } from "@cloudflare/vitest-plugin";
 import viteReact from "@vitejs/plugin-react";
-import { playwright } from "@vitest/browser-playwright";
-import { defineConfig } from "vitest/config";
+import { defineConfig } from "vite-plus";
+import { playwright } from "vite-plus/test/browser-playwright";
 
 const tanstackEntryStub = path.resolve(
   import.meta.dirname,
@@ -30,8 +30,8 @@ const pathnameOf = (url: string): string => {
 const anyIntegrationTests = "src/**/*.integration.test.ts";
 const anyBrowserTests = "src/**/*.browser.test.{ts,tsx}";
 const nodeTests = [
-  // oxlint の設定を読むので workerd ではなく Node で動かす。
-  "oxlint.config.test.ts",
+  // oxlint の設定（@pantry/forge/oxlint）を読むので workerd ではなく Node で動かす。
+  "react-doctor-rules.test.ts",
   "src/routes/_protected/tags/index.test.ts",
   "src/features/tags/hooks/use-touch-tag-last-used.test.ts",
   "src/rpc/source-boundary.test.ts",

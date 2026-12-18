@@ -1,5 +1,5 @@
 import * as v from "valibot";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "vite-plus/test";
 
 import { offsetPaginationQuerySchema } from "./schemas/pagination";
 import { updateTagInputSchema } from "./schemas/tag-procedures";
@@ -80,7 +80,10 @@ describe("offsetPaginationQuerySchema", () => {
     });
     expect(
       v.parse(offsetPaginationQuerySchema, { limit: "10", offset: "5" })
-    ).toStrictEqual({ limit: 10, offset: 5 });
+    ).toStrictEqual({
+      limit: 10,
+      offset: 5,
+    });
   });
 
   test("50 を超える limit を拒否する", () => {

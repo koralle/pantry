@@ -6,7 +6,14 @@ import {
 } from "@tanstack/react-router";
 import { renderToString } from "react-dom/server";
 import { parse } from "valibot";
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  test,
+  vi,
+} from "vite-plus/test";
 
 import type { authClient } from "../lib/auth-client";
 import { SignInError } from "../lib/sign-in-error";
@@ -119,7 +126,10 @@ describe(useEmailSignIn, () => {
 
     await expect(
       signInWithEmailAndPassword(credentials)
-    ).resolves.toStrictEqual({ ok: true, value: undefined });
+    ).resolves.toStrictEqual({
+      ok: true,
+      value: undefined,
+    });
     expect(mocks.email).toHaveBeenCalledExactlyOnceWith(credentials);
     expect(navigate).toHaveBeenCalledExactlyOnceWith({ to: destination });
   });
@@ -130,7 +140,10 @@ describe(useEmailSignIn, () => {
 
     await expect(
       signInWithEmailAndPassword(credentials)
-    ).resolves.toStrictEqual({ ok: true, value: undefined });
+    ).resolves.toStrictEqual({
+      ok: true,
+      value: undefined,
+    });
     expect(navigate).toHaveBeenCalledExactlyOnceWith({ to: "/bookmarks" });
   });
 

@@ -5,7 +5,7 @@ import { bookmarkTable } from "@pantry/db/schema/bookmark";
 import { bookmarkTagsTable } from "@pantry/db/schema/bookmark-tag";
 import { tagsTable } from "@pantry/db/schema/tag";
 import { eq } from "drizzle-orm";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "vite-plus/test";
 
 import { seedBookmark, seedTag } from "../test/db/migrated-db";
 import {
@@ -278,7 +278,9 @@ describe("tags（本番 migration を適用した libSQL）", () => {
 
       await expect(
         createTestClient(getDb(), actor).tags.delete({ id })
-      ).resolves.toStrictEqual({ id });
+      ).resolves.toStrictEqual({
+        id,
+      });
       await expect(tagRow(getDb(), id)).resolves.toBeUndefined();
       await expect(
         getDb()
@@ -312,7 +314,10 @@ describe("tags（本番 migration を適用した libSQL）", () => {
     test("不正な id は 400 BAD_REQUEST", async () => {
       await expect(
         createTestClient(getDb(), actor).tags.delete({ id: 0 })
-      ).rejects.toMatchObject({ code: "BAD_REQUEST", status: 400 });
+      ).rejects.toMatchObject({
+        code: "BAD_REQUEST",
+        status: 400,
+      });
     });
   });
 
@@ -322,7 +327,9 @@ describe("tags（本番 migration を適用した libSQL）", () => {
 
       await expect(
         createTestClient(getDb(), actor).tags.touch({ id })
-      ).resolves.toStrictEqual({ ok: true });
+      ).resolves.toStrictEqual({
+        ok: true,
+      });
       expect((await tagRow(getDb(), id))?.lastUsedAt).toBeInstanceOf(Date);
     });
 
@@ -376,7 +383,10 @@ describe("tags（本番 migration を適用した libSQL）", () => {
     test("不正な id は 400 BAD_REQUEST", async () => {
       await expect(
         createTestClient(getDb(), actor).tags.byId({ id: 1.5 })
-      ).rejects.toMatchObject({ code: "BAD_REQUEST", status: 400 });
+      ).rejects.toMatchObject({
+        code: "BAD_REQUEST",
+        status: 400,
+      });
     });
   });
 

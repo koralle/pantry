@@ -1,8 +1,15 @@
 import "../../../index.css";
 import { useNavigate } from "@tanstack/react-router";
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  test,
+  vi,
+} from "vite-plus/test";
+import { page, userEvent } from "vite-plus/test/browser";
 import { render } from "vitest-browser-react";
-import { page, userEvent } from "vitest/browser";
 
 import { cardGrid } from "../styles";
 import { useListKeyboard } from "./use-list-keyboard";

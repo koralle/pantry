@@ -1,6 +1,6 @@
 import { tagsTable } from "@pantry/db/schema/tag";
 import { eq, sql } from "drizzle-orm";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "vite-plus/test";
 
 import {
   parseTagId,

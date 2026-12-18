@@ -1,6 +1,6 @@
 import { bookmarkIdSchema } from "@pantry/api-contract/schemas/bookmark-values";
 import * as v from "valibot";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "vite-plus/test";
 
 import {
   attachTag,

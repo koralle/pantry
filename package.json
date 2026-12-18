@@ -6,13 +6,13 @@
     "build": "pnpm -r run build",
     "build-storybook": "pnpm --filter @pantry/web run build-storybook",
     "cf-typegen": "pnpm -r run cf-typegen",
-    "check": "ultracite check --type-aware",
+    "check": "vp check",
     "db:seed": "pnpm --filter @pantry/api run db:seed",
     "deploy": "pnpm --filter @pantry/web run deploy",
     "dev": "pnpm --filter @pantry/web run dev",
     "dev:api": "pnpm --filter @pantry/api run dev",
     "doctor": "react-doctor",
-    "fix": "ultracite fix --type-aware --no-error-on-unmatched-pattern",
+    "fix": "vp check --fix --no-error-on-unmatched-pattern",
     "knip": "knip",
     "lint:markup": "markuplint \"**/*.{tsx,jsx}\"",
     "migrate:dev": "pnpm --filter @pantry/db run migrate:dev",
@@ -30,20 +30,21 @@
     "typecheck": "tsrs && pnpm -r run typecheck"
   },
   "devDependencies": {
+    "@interfere/landmines": "catalog:lint",
     "@markuplint/jsx-parser": "catalog:lint",
     "@markuplint/react-spec": "catalog:lint",
     "@pantry/forge": "workspace:*",
     "@tanstack/intent": "catalog:agents",
+    "eslint-plugin-storybook": "catalog:lint",
     "knip": "catalog:lint",
     "lefthook": "catalog:githooks",
     "markuplint": "catalog:lint",
-    "oxfmt": "catalog:format",
-    "oxlint": "catalog:lint",
+    "oxlint-plugin-react-doctor": "catalog:lint",
     "react-doctor": "catalog:lint",
     "skills": "catalog:agents",
     "tsrs": "catalog:lint",
     "typescript": "catalog:typescript",
-    "ultracite": "catalog:lint"
+    "vite-plus": "catalog:build"
   },
   "devEngines": {
     "runtime": {

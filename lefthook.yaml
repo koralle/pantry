@@ -1,7 +1,7 @@
 pre-commit:
   piped: true
   jobs:
-    - name: Fix with Ultracite
+    - name: Fix with Vite+
       glob:
         - "**/*.js"
         - "**/*.cjs"
@@ -55,4 +55,4 @@ post-checkout:
   commands:
     symlink-env-for-worktree:
       run: |
-        pnpm --filter @pantry/env exec tsx scripts/symlink-env-for-worktree.ts
+        pnpm --filter @pantry/env exec vpx scripts/symlink-env-for-worktree.ts

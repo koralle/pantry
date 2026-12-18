@@ -1,6 +1,6 @@
 import { createORPCClient } from "@orpc/client";
 import type { ClientLink } from "@orpc/client";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "vite-plus/test";
 
 import { createAppLink, isApiProcedurePath } from "./app-client";
 import type { AppClient } from "./app-client";

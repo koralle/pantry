@@ -3,7 +3,7 @@ import { migrationsFolder } from "@pantry/db/migrations";
 import { startLibsqlServer } from "@pantry/test-support/libsql";
 import { drizzle } from "drizzle-orm/libsql";
 import { migrate } from "drizzle-orm/libsql/migrator";
-import type { TestProject } from "vitest/node";
+import type { TestProject } from "vite-plus/test/node";
 
 async function applyProductionMigrations(url: string): Promise<void> {
   const client = createClient({ url });

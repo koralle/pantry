@@ -1,7 +1,7 @@
 /**
  * React Doctor のルールを外すファイルとルール。
  *
- * Oxlint（apps/web/oxlint.config.ts）と CLI（doctor.config.ts）の両方がこれを読む。
+ * Oxlint（`@pantry/forge/oxlint` の `lintConfig`）と CLI（`doctor.config.ts`）の両方がこれを読む。
  * 2 か所に書くと片方だけ直して結果がずれるため、ここを正本にする。
  * パスはどちらのツールから見ても apps/web からの相対で一致する。
  */
