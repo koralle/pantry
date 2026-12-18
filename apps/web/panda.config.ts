@@ -22,6 +22,8 @@ export default defineConfig({
 
   preflight: false,
 
+  presets: ["@pandacss/preset-base", "@pandacss/preset-panda"],
+
   strictPropertyValues: false,
 
   strictTokens: false,
