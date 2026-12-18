@@ -8,7 +8,7 @@
  * Catalog display order follows the key order of the `panda/` source files —
  * keep those keys ordered by design logic (e.g. size ascending).
  */
-import type { Token } from "styled-system/tokens";
+import type { Token } from "styled-system/types";
 
 import { colors as themeColors } from "../../../panda/colors";
 import { animationStyles, motion as themeMotion } from "../../../panda/motion";
