@@ -25,9 +25,8 @@ export default defineConfig({
     projects: [
       {
         plugins: [
-          cloudflareTest({
-            wrangler: { configPath: "./wrangler.jsonc" },
-          }),
+          // Worker の設定は wrangler.jsonc ではなく cloudflare.config.ts から読む。
+          cloudflareTest({ config: true }),
         ],
         test: {
           exclude: [anyIntegrationTests],

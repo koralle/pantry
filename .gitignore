@@ -12,7 +12,6 @@ dist-ssr
 .env.local
 .nitro
 .tanstack
-.wrangler
 .output
 .vinxi
 __unconfig*
@@ -52,3 +51,6 @@ screenshots/
 *storybook.log
 debug-storybook.log
 storybook-static
+
+# cf CLI (Cloudflare CLI) の生成物
+.cloudflare/

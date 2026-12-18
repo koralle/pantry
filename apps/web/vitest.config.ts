@@ -56,7 +56,8 @@ export default defineConfig({
       {
         plugins: [
           cloudflareTest({
-            // wrangler.jsonc の `API`（pantry-api）はテストでは起動しない。
+            // `config: true` はプロジェクト直下の cloudflare.config.ts を読む。
+            // その `API`（pantry-api）はテストでは起動しない。
             // 経路を通るテストは fetch を注入するので、binding 自体は 503 の stub にする。
             // 受けたリクエストを x-stub-* ヘッダーで返し、server.ts の振り分けを確かめる。
             miniflare: {
@@ -74,7 +75,7 @@ export default defineConfig({
                   }),
               },
             },
-            wrangler: { configPath: "./wrangler.jsonc" },
+            config: true,
           }),
         ],
         resolve: {

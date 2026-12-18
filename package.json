@@ -9,7 +9,6 @@
     "check": "ultracite check --type-aware",
     "db:seed": "pnpm --filter @pantry/api run db:seed",
     "deploy": "pnpm --filter @pantry/web run deploy",
-    "deploy:api": "pnpm --filter @pantry/api run deploy",
     "dev": "pnpm --filter @pantry/web run dev",
     "dev:api": "pnpm --filter @pantry/api run dev",
     "doctor": "react-doctor",
@@ -20,6 +19,7 @@
     "migrate:prod": "pnpm --filter @pantry/db run migrate:prod",
     "panda:codegen": "pnpm --filter @pantry/web run panda:codegen",
     "panda:mcp": "pnpm --filter @pantry/web run panda:mcp",
+    "prepare": "pnpm run cf-typegen",
     "preview": "pnpm --filter @pantry/web run preview",
     "storybook": "pnpm --filter @pantry/web run storybook",
     "skills:install": "skills install -a universal",
@@ -48,11 +48,11 @@
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": ">=24.15.0",
+      "version": ">=26.12.0 <27",
       "onFail": "download"
     }
   },
-  "packageManager": "pnpm@12.3.4",
+  "packageManager": "pnpm@12.29.0",
   "intent": {
     "skills": [
       "@tanstack/*"

@@ -63,12 +63,11 @@ Use the repository’s installed Intent. If it is unavailable, report the missin
 | `pnpm run build` | プロダクションビルド（全アプリ） |
 | `pnpm run preview` | ビルド成果物を preview（`@pantry/web`） |
 | `pnpm run deploy` | Cloudflare Workers にデプロイ（`@pantry/web`） |
-| `pnpm run deploy:api` | API Worker（`pantry-api`）にデプロイ（`@pantry/api`） |
 | `pnpm run test` | テスト実行（Vitest。Docker 不要） |
 | `pnpm run test:browser` | ブラウザテスト実行（Vitest Browser Mode + Chromium） |
 | `pnpm run test:db` | DB Integration test（Testcontainers + 実 libSQL） |
 | `pnpm run typecheck` | ルート設定とアプリの型検査 |
-| `pnpm run cf-typegen` | Worker バインディングの型生成（全アプリ。`worker-configuration.d.ts`） |
+| `pnpm run cf-typegen` | Worker バインディングの型生成（全アプリ。`.cloudflare/types/index.d.ts`。`cf dev` / `cf build` でも生成される） |
 | `pnpm run migrate:dev` | Turso開発DBへDrizzleマイグレーション適用（`@pantry/db`） |
 | `pnpm run migrate:prod` | Turso本番DBへDrizzleマイグレーション適用（CI。`@pantry/db`） |
 | `pnpm run studio:dev` | Drizzle Studio を起動（`@pantry/db`） |

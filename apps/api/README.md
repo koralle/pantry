@@ -36,26 +36,27 @@ procedure の追加は `packages/api-contract/src/<機能>.ts` と `src/rpc/<機
 | `BETTER_AUTH_SECRET` | セッション Cookie の署名（32文字以上） |
 | `BETTER_AUTH_URL` | Better Auth の baseURL。パスキーの rpID / origin と、`/rpc` の CSRF 検査で信頼する Origin もここから導出する |
 
-キーの型は、secrets の4つ（`TURSO_CONNECTION_URL` / `TURSO_AUTH_TOKEN` / `BETTER_AUTH_SECRET` / `BETTER_AUTH_URL`）が `wrangler.jsonc` の `secrets.required` から `wrangler types` の生成物（`worker-configuration.d.ts`）に出る。`APP_ENV` は `vars` を `wrangler.jsonc` に置かないため生成物に現れず、`src/env.d.ts` が持つ。
+キーの型は、5つとも `cloudflare.config.ts` の `bindings.secret()` から `cf` の生成物（`.cloudflare/types/index.d.ts`）に出る。値は config に置かず、dev は値ファイル、本番は `cf deploy --secrets-file` が入れる。
 
-値は `packages/env/` 直下の env ファイルに置く（`.env.development.example` をコピーする。worktree 固有の上書きは `scripts/symlink-env-for-worktree.ts` が `.env.development.local` に生成する）。`pnpm dev` では `vite.config.ts` が `workerVars()` の結果を wrangler の `vars` として渡す。本番の値は CI が wrangler-action の `secrets` / `vars` で渡す（`.github/workflows/workflow.yaml`）。
+値は `packages/env/` 直下の env ファイルに置く（`.env.development.example` をコピーする。worktree 固有の上書きは `scripts/symlink-env-for-worktree.ts` が `.env.development.local` に生成する）。`pnpm dev` では `vite.config.ts` の `envDir` が `packages/env` を指すので、`@cloudflare/vite-plugin` が `.env.development` / `.env.development.local` を secrets として読む。本番の値は CI が `cf deploy --secrets-file` で渡す（`.github/workflows/workflow.yaml`）。
 
 ## スクリプト
 
 | コマンド | 内容 |
 | --- | --- |
-| `pnpm run dev` | Vite dev + workerd（`http://localhost:8787`） |
-| `pnpm run build` | プロダクションビルド |
-| `pnpm run preview` | ビルド成果物を preview |
-| `pnpm run deploy` | 本番ビルド + `wrangler deploy --keep-vars`（値は CI が wrangler-action の `secrets` / `vars` で渡す。手元から実行するなら `wrangler deploy --var` / `--secrets-file` で明示する） |
-| `pnpm run cf-typegen` | `worker-configuration.d.ts` を生成 |
+| `pnpm run dev` | `cf dev`（Vite dev + workerd。`http://localhost:8787`） |
+| `pnpm run build` | `cf build`（Build Output は `.cloudflare/output`） |
+| `pnpm run preview` | ビルド成果物を `vite preview`。mode は Build Output に記録された `production` なので、値は環境変数で渡す（dev の値ファイルは mode 違いで読まれない） |
+| `pnpm run cf-typegen` | `cf workers types` で `.cloudflare/types/index.d.ts` を生成（`pnpm install` の `prepare` と `cf dev` / `cf build` でも生成される。Git には入れない） |
 | `pnpm run db:seed` | 開発DBへ seed（`scripts/seed.ts`。DB を全削除してから投入する。ルートの `pnpm run db:seed` から呼ぶ。env は `packages/env` から `scripts/auth.ts` が読む） |
 | `pnpm run db:create-user` | 開発用ユーザーだけを作る（`scripts/create-user.ts`。既にあれば何もしない） |
 | `pnpm run test` | Vitest（workers project + node project。Docker 不要） |
 | `pnpm run test:db` | `db` project（Testcontainers + 実 libSQL。Docker が必要） |
 | `pnpm run typecheck` | `tsc` |
 
-ルートからは `pnpm run dev:api` / `pnpm run deploy:api` で呼ぶ。
+ルートからは `pnpm run dev:api` で呼ぶ。
+
+本番へのデプロイは CI（`.github/workflows/workflow.yaml`）だけが行う。手元から `cf deploy` を値なしで実行すると、5 つの値を持たない版が本番に乗るため、`deploy` スクリプトは置かない。
 
 ## ローカル開発
 
@@ -69,7 +70,7 @@ procedure の追加は `packages/api-contract/src/<機能>.ts` と `src/rpc/<機
 
 ## web からの経路
 
-ブラウザはこの Worker に直接到達しない（`workers_dev: false`）。`apps/web` の Worker entry（`apps/web/src/server.ts`）が `/rpc/*` と `/api/auth/*` を受け、元の Request をそのまま Service Binding（`env.API`）でこの Worker へ渡す。Cookie・Origin・`Set-Cookie` はそのまま往復するので、`BETTER_AUTH_URL` は web の公開 URL と一致させる（パスキーの rpID / origin もここから導く）。
+ブラウザはこの Worker に直接到達しない（`cloudflare.config.ts` の `workersDev: false`）。`apps/web` の Worker entry（`apps/web/src/server.ts`）が `/rpc/*` と `/api/auth/*` を受け、元の Request をそのまま Service Binding（`env.API`）でこの Worker へ渡す。Cookie・Origin・`Set-Cookie` はそのまま往復するので、`BETTER_AUTH_URL` は web の公開 URL と一致させる（パスキーの rpID / origin もここから導く）。
 
 web の SSR / server function は `apps/web/src/api/client.server.ts` の oRPC client（fetch は `env.API.fetch`、受けたリクエストの Cookie を転送）で `me` を呼び、session を得る。web は Better Auth の server instance を持たない。web の既存機能（ブックマーク・タグなど）は移行中で、当面は web 自身の `/api/rpc` と DB の直接読み書きで動く。
 
