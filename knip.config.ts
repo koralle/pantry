@@ -18,14 +18,13 @@ const config: KnipConfig = {
   workspaces: {
     ".": {
       // React Doctor の設定（`react-doctor/api` を import する）
-      entry: ["doctor.config.ts"],
+      entry: ["doctor.config.ts", "markuplint.config.ts"],
       ignoreDependencies: [
         // AGENTS.md の skill loading ガイダンスから `pnpm exec intent` で呼ぶ CLI
         "@tanstack/intent",
         // Used by git hooks; excluded from analysis via `lefthook: false` above
         "lefthook",
-        // Referenced by string name from `.markuplintrc` (parser / specs)
-        "@markuplint/jsx-parser",
+        // Referenced by string name from `markuplint.config.ts` (spec)
         "@markuplint/react-spec",
       ],
     },

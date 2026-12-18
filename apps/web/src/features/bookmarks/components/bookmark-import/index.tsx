@@ -237,9 +237,7 @@ export const BookmarkImportScreen = ({
       ) : null}
 
       {/* 常に描画しておく。中身と同時に live region を作っても読み上げられない。 */}
-      <output aria-live="polite" className={srOnly}>
-        {describeAnnouncement(phase)}
-      </output>
+      <output className={srOnly}>{describeAnnouncement(phase)}</output>
 
       <div className={formFoot}>
         <StyledButton

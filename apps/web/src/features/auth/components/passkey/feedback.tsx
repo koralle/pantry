@@ -34,7 +34,7 @@ export const PasskeyFeedback = ({
     )}
 
     {statusMessage === null ? null : (
-      <output className={cx(flash, passkeyFeedback)} aria-live="polite">
+      <output className={cx(flash, passkeyFeedback)}>
         <CircleCheck
           size={14}
           aria-hidden

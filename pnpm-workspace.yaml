@@ -58,11 +58,12 @@ catalogs:
   lint:
     # 0.2 以降は plugin のサブパス export を廃止しており、ultracite 8.3.2 の landmines プリセットが読めない
     "@interfere/landmines": 0.1.1
-    "@markuplint/jsx-parser": 4.18.4
-    "@markuplint/react-spec": 4.18.4
+    "@markuplint/jsx-parser": 5.10.0
+    "@markuplint/ml-config": 5.10.0
+    "@markuplint/react-spec": 5.10.0
     eslint-plugin-storybook: 10.6.10
     knip: 6.56.2
-    markuplint: 4.18.5
+    markuplint: 5.10.0
     oxlint-plugin-react-doctor: 0.9.23
     react-doctor: 0.9.23
     tsrs: 7.1.0-beta.tsrs9
@@ -112,6 +113,23 @@ catalogs:
 
 engineStrict: true
 
+minimumReleaseAgeExclude:
+  - "@markuplint/config-presets@5.10.0"
+  - "@markuplint/file-resolver@5.10.0"
+  - "@markuplint/html-parser@5.10.0"
+  - "@markuplint/html-spec@5.10.0"
+  - "@markuplint/i18n@5.10.0"
+  - "@markuplint/jsx-parser@5.10.0"
+  - "@markuplint/ml-ast@5.10.0"
+  - "@markuplint/ml-config@5.10.0"
+  - "@markuplint/ml-core@5.10.0"
+  - "@markuplint/ml-spec@5.10.0"
+  - "@markuplint/parser-utils@5.10.0"
+  - "@markuplint/react-spec@5.10.0"
+  - "@markuplint/rules@5.10.0"
+  - "@markuplint/selector@5.10.0"
+  - "@markuplint/types@5.10.0"
+  - markuplint@5.10.0
 overrides:
   "@babel/core>semver": 7.8.0
   "@babel/helper-compilation-targets>semver": 7.8.0

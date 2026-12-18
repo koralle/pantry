@@ -26,9 +26,9 @@ export const RootDocument = ({
         name="viewport"
         content="width=device-width, initial-scale=1, viewport-fit=cover"
       />
-      <meta name="color-scheme" content="light dark" />
       <title>Pantry</title>
       <HeadContent />
+      <meta name="color-scheme" content="light dark" />
     </head>
     <body>
       {children}
