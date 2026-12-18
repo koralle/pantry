@@ -6,10 +6,10 @@ import { parseEnv } from "node:util";
 const ENV_FILES = [".env.development", ".env.development.local"] as const;
 
 /**
- * Vars the api Worker needs in dev: `secrets.required` in `apps/api/wrangler.jsonc`
- * plus `APP_ENV` (a var, so it is not listed there).
- * Only these are handed to wrangler: forwarding all of `process.env` would copy
- * unrelated secrets into the Worker's vars.
+ * Values the api Worker reads in dev: the `bindings.secret()` entries in
+ * `apps/api/cloudflare.config.ts`.
+ * Only these are handed over: forwarding all of `process.env` would copy
+ * unrelated values into the Worker's environment.
  */
 const WORKER_ENV_KEYS = [
   "APP_ENV",
@@ -43,7 +43,11 @@ export const loadDevEnv = (envDir = defaultEnvDir()): void => {
   }
 };
 
-/** Loads the dev env and returns the api Worker's `vars` for wrangler. */
+/**
+ * Loads the dev env and returns the api Worker's values, for callers that pass
+ * them to a Worker as `vars`. apps/api itself reads the files through Vite's
+ * `envDir` instead.
+ */
 export const workerVars = (envDir?: string): Record<string, string> => {
   loadDevEnv(envDir);
 

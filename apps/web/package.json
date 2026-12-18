@@ -3,10 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "vite build",
+    "build": "cf build",
     "build-storybook": "storybook build -c src/storybook",
-    "cf-typegen": "wrangler types",
-    "deploy": "pnpm run build && wrangler deploy",
+    "cf-typegen": "cf workers types",
+    "deploy": "cf deploy",
     "dev": "pnpm vite dev --port 3000",
     "panda:codegen": "panda codegen",
     "panda:mcp": "panda-mcp",
@@ -15,7 +15,7 @@
     "storybook": "storybook dev -p 6006 -c src/storybook",
     "test": "vitest run --project workers --project node",
     "test:browser": "vitest run --project browser",
-    "typecheck": "tsrs"
+    "typecheck": "cf workers types && tsrs"
   },
   "dependencies": {
     "@better-auth/passkey": "catalog:authentication",
@@ -64,6 +64,7 @@
     "@types/react-dom": "catalog:react",
     "@vitejs/plugin-react": "catalog:build",
     "@vitest/browser-playwright": "catalog:test",
+    "cf": "catalog:build",
     "eslint-plugin-storybook": "catalog:lint",
     "oxlint-plugin-react-doctor": "catalog:lint",
     "playwright": "catalog:test",
@@ -73,7 +74,6 @@
     "typescript": "catalog:typescript",
     "vite": "catalog:build",
     "vitest": "catalog:test",
-    "vitest-browser-react": "catalog:test",
-    "wrangler": "catalog:runtime"
+    "vitest-browser-react": "catalog:test"
   }
 }

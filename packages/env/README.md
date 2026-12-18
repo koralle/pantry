@@ -19,13 +19,13 @@ Pantry のローカル開発用の値を置く。スキーマもコードの大�
 | --- | --- |
 | `apps/api/scripts/{seed,create-user}.ts` | `scripts/auth.ts` が `loadDevEnv()` を呼ぶ |
 | `packages/db`（`drizzle-kit migrate` / `studio`） | `drizzle.config.ts` が `loadDevEnv()` を呼ぶ |
-| `apps/api` の Worker（`pnpm dev` / `pnpm dev:api`） | `vite.config.ts` が `workerVars()` で `wrangler` の `vars` に渡す |
+| `apps/api` の Worker（`pnpm dev` / `pnpm dev:api`） | `vite.config.ts` の `envDir` がこのディレクトリを指すので、`.env.development` / `.env.development.local` を `@cloudflare/vite-plugin` が secrets として読む |
 | `apps/web` の Worker の auxiliary worker（`pnpm dev`） | `vite.config.ts` が `workerVars()` で api の `vars` に渡す |
 | `just local-db-build` | shell で env ファイルを読み、`docker compose` の補間と接続待ちに使う |
 
-`workerVars()` が返すのは api の Worker が必要とするキーだけ（`apps/api/src/env.d.ts` と同じ並び）。`process.env` を丸ごと渡すと無関係な値まで Worker の vars に入るため。
+`workerVars()` が返すのは api の Worker が必要とするキーだけ（`apps/api/cloudflare.config.ts` の `bindings.secret()` と同じ並び）。`process.env` を丸ごと渡すと無関係な値まで Worker の vars に入るため。`apps/api` 自身は `envDir` でファイルを直接読むので、これは `vars` を渡す側（`apps/web` の auxiliary worker）が使う。
 
-本番の値は GitHub Actions の secrets から wrangler-action の `secrets` / `vars` で渡す（`.github/workflows/workflow.yaml`）。env ファイルは本番では読まない。
+本番の値は GitHub Actions の secrets から `cf deploy --secrets-file` で渡す（`.github/workflows/workflow.yaml`）。env ファイルは本番では読まない。
 
 ## worktree
 

@@ -22,7 +22,8 @@ catalogs:
     "@better-auth/passkey": 1.7.29
     better-auth: 1.7.29
   build:
-    "@cloudflare/vite-plugin": 1.72.0
+    "@cloudflare/vite-plugin": 2.1.1
+    cf: 1.1.0
     "@vitejs/plugin-react": 6.3.1
     "vite": 8.4.1
   database:
@@ -73,7 +74,6 @@ catalogs:
     react-dom: 19.3.1
   runtime:
     "@types/node": 25.9.12
-    wrangler: 4.170.0
   script:
     tsx: 4.23.15
   server:

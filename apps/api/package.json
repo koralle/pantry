@@ -3,16 +3,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "vite build",
-    "cf-typegen": "wrangler types",
+    "build": "cf build",
+    "cf-typegen": "cf workers types",
     "db:create-user": "tsx scripts/create-user.ts",
     "db:seed": "tsx scripts/seed.ts",
-    "deploy": "pnpm run build && wrangler deploy --keep-vars",
-    "dev": "vite dev --port 8787",
+    "dev": "cf dev -- --port 8787",
     "preview": "pnpm run build && vite preview",
     "test": "vitest run --project workers --project node",
     "test:db": "vitest run --project db",
-    "typecheck": "tsrs"
+    "typecheck": "cf workers types && tsrs"
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "catalog:authentication",
@@ -37,12 +36,12 @@
     "@pantry/forge": "workspace:*",
     "@pantry/test-support": "workspace:*",
     "@types/node": "catalog:runtime",
+    "cf": "catalog:build",
     "drizzle-seed": "catalog:database",
     "tsx": "catalog:script",
     "typescript": "catalog:typescript",
     "uuidv7": "catalog:uuid",
     "vite": "catalog:build",
-    "vitest": "catalog:test",
-    "wrangler": "catalog:runtime"
+    "vitest": "catalog:test"
   }
 }

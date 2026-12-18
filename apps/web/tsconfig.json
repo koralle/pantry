@@ -1,10 +1,12 @@
 {
   "extends": "@pantry/forge/tsconfig/base.json",
-  "include": ["**/*.ts", "**/*.tsx"],
+  "include": ["**/*.ts", "**/*.tsx", ".cloudflare/types"],
   "compilerOptions": {
     "lib": ["es2024", "dom", "dom.iterable"],
     "jsx": "react-jsx",
-    "types": ["./worker-configuration.d.ts", "node", "vite/client"],
+    // vite.config.ts は api の cloudflare.config.ts を拡張子付きで import する
+    "allowImportingTsExtensions": true,
+    "types": ["node", "vite/client"],
     "paths": {
       "styled-system/*": ["./styled-system/*"]
     }

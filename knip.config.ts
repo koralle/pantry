@@ -31,7 +31,8 @@ const config: KnipConfig = {
     },
     "apps/api": {
       // Maintenance scripts (seed / create-user) run with tsx.
-      entry: ["scripts/**/*.ts"],
+      // src/index.ts is the Worker entrypoint named by cloudflare.config.ts.
+      entry: ["scripts/**/*.ts", "src/index.ts"],
       vitest: {
         config: ["vitest.config.ts"],
       },
@@ -43,7 +44,8 @@ const config: KnipConfig = {
     "apps/web": {
       // The tanstack-entry stub is an alias target loaded by the Vitest bundler
       // (see vitest.config.ts resolve.alias); Knip cannot trace that reference.
-      entry: ["vitest/tanstack-entry-stub.ts"],
+      // The Worker entrypoint is read from cloudflare.config.ts.
+      entry: ["vitest/tanstack-entry-stub.ts", "cloudflare.config.ts"],
       vitest: {
         config: ["vitest.config.ts"],
       },
