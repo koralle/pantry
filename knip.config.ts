@@ -27,9 +27,6 @@ const config: KnipConfig = {
         // Referenced by string name from `markuplint.config.ts` (spec)
         "@markuplint/react-spec",
       ],
-      // vite.config.ts のタスクは cwd の node_modules/.bin を直接呼ぶ。
-      // バイナリは各ワークスペースの依存なので、ルートの未宣言バイナリにはしない。
-      ignoreBinaries: ["cf", "panda", "storybook"],
     },
     "apps/api": {
       // Maintenance scripts (seed / create-user) run with vpx.

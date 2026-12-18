@@ -29,11 +29,9 @@ const uncached = (command: string) => ({
   command,
 });
 
-// `pnpm install` の prepare から呼ばれるため、タスク内で pnpm を起動しない。
-// 入れ子の pnpm は親の install とロック競合してハングする。cwd の
-// node_modules/.bin を直接指定すれば、キャッシュ対象のまま実行できる。
-const packageTask = (cwd: string, command: string, env?: string[]) => ({
-  ...cached(command, env),
+// パッケージの script を Vite Task からキャッシュ設定付きで呼ぶ。
+const packageTask = (cwd: string, script: string, env?: string[]) => ({
+  ...cached(`pnpm run ${script}`, env),
   cwd,
 });
 
@@ -53,14 +51,11 @@ export default defineConfig({
     },
     tasks: {
       "build-storybook:cached": {
-        ...packageTask(
-          "apps/web",
-          "./node_modules/.bin/storybook build -c src/storybook"
-        ),
+        ...packageTask("apps/web", "build-storybook"),
         dependsOn: ["clean:storybook"],
       },
       "build:api": {
-        ...packageTask("apps/api", "./node_modules/.bin/cf build"),
+        ...packageTask("apps/api", "build"),
         dependsOn: ["clean:build:api"],
       },
       "build:cached": {
@@ -68,11 +63,11 @@ export default defineConfig({
         dependsOn: ["build:api"],
       },
       "build:web": {
-        ...packageTask("apps/web", "./node_modules/.bin/cf build"),
+        ...packageTask("apps/web", "build"),
         dependsOn: ["clean:build:web"],
       },
       "cf-typegen:api": {
-        ...packageTask("apps/api", "./node_modules/.bin/cf workers types"),
+        ...packageTask("apps/api", "cf-typegen"),
         dependsOn: ["clean:types:api"],
       },
       "cf-typegen:cached": {
@@ -80,7 +75,7 @@ export default defineConfig({
         dependsOn: ["cf-typegen:api"],
       },
       "cf-typegen:web": {
-        ...packageTask("apps/web", "./node_modules/.bin/cf workers types"),
+        ...packageTask("apps/web", "cf-typegen"),
         dependsOn: ["clean:types:web"],
       },
       "check:cached": cached("vp check"),
@@ -95,24 +90,16 @@ export default defineConfig({
         'markuplint "**/*.{tsx,jsx}" --no-allow-warnings'
       ),
       "panda-codegen:cached": {
-        ...packageTask("apps/web", "./node_modules/.bin/panda codegen --clean"),
+        ...packageTask("apps/web", "panda:codegen"),
         dependsOn: ["clean:panda"],
       },
-      "test:browser:cached": packageTask(
-        "apps/web",
-        "./node_modules/.bin/vp test run --project browser",
-        ["GITHUB_ACTIONS"]
-      ),
-      "test:api": packageTask(
-        "apps/api",
-        "./node_modules/.bin/vp test run --project workers --project node",
-        ["GITHUB_ACTIONS"]
-      ),
-      "test:api-contract": packageTask(
-        "packages/api-contract",
-        "./node_modules/.bin/vp test run",
-        ["GITHUB_ACTIONS"]
-      ),
+      "test:browser:cached": packageTask("apps/web", "test:browser", [
+        "GITHUB_ACTIONS",
+      ]),
+      "test:api": packageTask("apps/api", "test", ["GITHUB_ACTIONS"]),
+      "test:api-contract": packageTask("packages/api-contract", "test", [
+        "GITHUB_ACTIONS",
+      ]),
       "test:cached": {
         ...uncached("vp run test:web"),
         dependsOn: [
@@ -123,33 +110,18 @@ export default defineConfig({
           "test:utils",
         ],
       },
-      "test:db-package": packageTask(
-        "packages/db",
-        "./node_modules/.bin/vp test run",
-        ["GITHUB_ACTIONS"]
-      ),
-      "test:env": packageTask(
-        "packages/env",
-        "./node_modules/.bin/vp test run"
-      ),
-      "test:utils": packageTask(
-        "packages/utils",
-        "./node_modules/.bin/vp test run",
-        ["GITHUB_ACTIONS"]
-      ),
-      "test:web": packageTask(
-        "apps/web",
-        "./node_modules/.bin/vp test run --project workers --project node",
-        ["GITHUB_ACTIONS"]
-      ),
+      "test:db-package": packageTask("packages/db", "test", ["GITHUB_ACTIONS"]),
+      "test:env": packageTask("packages/env", "test"),
+      "test:utils": packageTask("packages/utils", "test", ["GITHUB_ACTIONS"]),
+      "test:web": packageTask("apps/web", "test", ["GITHUB_ACTIONS"]),
       "typecheck:api": {
-        ...packageTask(
-          "apps/api",
-          "./node_modules/.bin/cf workers types && tsrs"
-        ),
+        ...packageTask("apps/api", "typecheck"),
         dependsOn: ["clean:types:api"],
       },
-      "typecheck:api-contract": packageTask("packages/api-contract", "tsrs"),
+      "typecheck:api-contract": packageTask(
+        "packages/api-contract",
+        "typecheck"
+      ),
       "typecheck:cached": {
         ...uncached("vp run typecheck:root"),
         dependsOn: [
@@ -163,17 +135,17 @@ export default defineConfig({
           "typecheck:web",
         ],
       },
-      "typecheck:db": packageTask("packages/db", "tsrs"),
-      "typecheck:env": packageTask("packages/env", "tsrs"),
-      "typecheck:forge": packageTask("packages/forge", "tsrs"),
+      "typecheck:db": packageTask("packages/db", "typecheck"),
+      "typecheck:env": packageTask("packages/env", "typecheck"),
+      "typecheck:forge": packageTask("packages/forge", "typecheck"),
       "typecheck:root": cached("tsrs"),
-      "typecheck:test-support": packageTask("packages/test-support", "tsrs"),
-      "typecheck:utils": packageTask("packages/utils", "tsrs"),
+      "typecheck:test-support": packageTask(
+        "packages/test-support",
+        "typecheck"
+      ),
+      "typecheck:utils": packageTask("packages/utils", "typecheck"),
       "typecheck:web": {
-        ...packageTask(
-          "apps/web",
-          "./node_modules/.bin/cf workers types && tsrs"
-        ),
+        ...packageTask("apps/web", "typecheck"),
         dependsOn: ["clean:types:web"],
       },
     },

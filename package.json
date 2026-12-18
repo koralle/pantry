@@ -19,7 +19,7 @@
     "migrate:prod": "pnpm --filter @pantry/db run migrate:prod",
     "panda:codegen": "vp run panda-codegen:cached",
     "panda:mcp": "pnpm --filter @pantry/web run panda:mcp",
-    "prepare": "pnpm run cf-typegen",
+    "prepare": "pnpm -r run cf-typegen",
     "preview": "pnpm --filter @pantry/web run preview",
     "storybook": "pnpm --filter @pantry/web run storybook",
     "skills:install": "skills install -a universal",
