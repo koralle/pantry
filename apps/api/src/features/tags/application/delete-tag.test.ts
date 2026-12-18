@@ -1,7 +1,7 @@
 import { deleteTagInputSchema } from "@pantry/api-contract/schemas/tag-procedures";
 import { tagIdSchema } from "@pantry/api-contract/schemas/tag-values";
 import * as v from "valibot";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "vite-plus/test";
 
 import { userIdSchema } from "../../../domain/user-id";
 import { executeDeleteTag } from "./delete-tag";

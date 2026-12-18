@@ -9,11 +9,11 @@
     "./tag-name": "./src/tag-name.ts"
   },
   "scripts": {
-    "check:migrations": "tsx scripts/check-migrations.ts",
+    "check:migrations": "vpx scripts/check-migrations.ts",
     "migrate:dev": "drizzle-kit migrate",
     "migrate:prod": "drizzle-kit migrate",
     "studio:dev": "drizzle-kit studio",
-    "test": "vitest run",
+    "test": "vp test run",
     "typecheck": "tsrs"
   },
   "dependencies": {
@@ -27,8 +27,7 @@
     "@tursodatabase/database": "catalog:database",
     "@types/node": "catalog:runtime",
     "drizzle-kit": "catalog:database",
-    "tsx": "catalog:script",
     "typescript": "catalog:typescript",
-    "vitest": "catalog:test"
+    "vite-plus": "catalog:build"
   }
 }

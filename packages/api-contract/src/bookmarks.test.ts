@@ -1,5 +1,5 @@
 import * as v from "valibot";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "vite-plus/test";
 
 import { bookmarksContract } from "./bookmarks";
 import { bookmarkListInputSchema } from "./schemas/bookmark-procedures";

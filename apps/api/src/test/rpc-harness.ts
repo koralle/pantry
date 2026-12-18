@@ -9,7 +9,7 @@ import type { ApiContract } from "@pantry/api-contract";
 import type { SessionUser } from "@pantry/api-contract/schemas/session-user";
 import type { AppDb } from "@pantry/db";
 import { user as usersTable } from "@pantry/db/schema/auth-schema";
-import { beforeEach, expect, test, vi } from "vitest";
+import { beforeEach, expect, test, vi } from "vite-plus/test";
 
 import { createApp } from "../app";
 import type { Authenticator } from "../auth/session";

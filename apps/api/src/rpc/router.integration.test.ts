@@ -1,5 +1,5 @@
 import { user as users } from "@pantry/db/schema/auth-schema";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "vite-plus/test";
 
 import {
   actor,

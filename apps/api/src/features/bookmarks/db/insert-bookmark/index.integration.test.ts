@@ -10,7 +10,7 @@ import { bookmarkTagsTable } from "@pantry/db/schema/bookmark-tag";
 import { tagsTable } from "@pantry/db/schema/tag";
 import { sql } from "drizzle-orm";
 import * as v from "valibot";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "vite-plus/test";
 
 import {
   parseUserId,

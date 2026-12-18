@@ -15,7 +15,7 @@ import {
   Select,
   useFilter,
 } from "react-aria-components";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "vite-plus/test";
 
 describe("react-aria-components", () => {
   test("form の部品を export する", () => {

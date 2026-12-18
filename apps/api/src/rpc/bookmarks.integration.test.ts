@@ -4,7 +4,7 @@ import type { AppDb } from "@pantry/db";
 import { bookmarkTable } from "@pantry/db/schema/bookmark";
 import { bookmarkTagsTable } from "@pantry/db/schema/bookmark-tag";
 import { asc, eq } from "drizzle-orm";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "vite-plus/test";
 
 import { BOOKMARK_LIST_PAGE_SIZE } from "../features/bookmarks/lib/bookmark-list-page-size";
 import { seedBookmark, seedTag } from "../test/db/migrated-db";
@@ -373,7 +373,10 @@ describe("bookmarks（本番 migration を適用した libSQL）", () => {
       ).rejects.toMatchObject(notFound);
       await expect(
         as(actor).bookmarks.detail({ id: "not-a-uuid" })
-      ).rejects.toMatchObject({ code: "BAD_REQUEST", status: 400 });
+      ).rejects.toMatchObject({
+        code: "BAD_REQUEST",
+        status: 400,
+      });
     });
   });
 
@@ -443,7 +446,10 @@ describe("bookmarks（本番 migration を適用した libSQL）", () => {
     test("壊れた cursor は 400 BAD_REQUEST", async () => {
       await expect(
         as(actor).bookmarks.list({ cursor: "broken" })
-      ).rejects.toMatchObject({ code: "BAD_REQUEST", status: 400 });
+      ).rejects.toMatchObject({
+        code: "BAD_REQUEST",
+        status: 400,
+      });
     });
   });
 
@@ -498,7 +504,9 @@ describe("bookmarks（本番 migration を適用した libSQL）", () => {
 
       await expect(
         client.bookmarks.setFavorite({ favorite: true, id })
-      ).resolves.toStrictEqual({ id });
+      ).resolves.toStrictEqual({
+        id,
+      });
       expect((await bookmarkRow(getDb(), id))?.favorite).toBeTruthy();
       await client.bookmarks.setFavorite({ favorite: false, id });
       expect((await bookmarkRow(getDb(), id))?.favorite).toBeFalsy();

@@ -1,5 +1,5 @@
 import "../../../index.css";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import { render } from "vitest-browser-react";
 
 import { CopyButton } from "./index";

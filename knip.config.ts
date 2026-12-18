@@ -30,7 +30,7 @@ const config: KnipConfig = {
       ],
     },
     "apps/api": {
-      // Maintenance scripts (seed / create-user) run with tsx.
+      // Maintenance scripts (seed / create-user) run with vpx.
       // src/index.ts is the Worker entrypoint named by cloudflare.config.ts.
       entry: ["scripts/**/*.ts", "src/index.ts"],
       vitest: {
@@ -69,18 +69,17 @@ const config: KnipConfig = {
       },
     },
     "packages/db": {
+      // `check:migrations` は `vpx` 経由で走らせる。knip は `vpx` を script runner として
+      // 解釈しないため、package.json からは参照を辿れない。entry として明示する。
+      entry: ["scripts/check-migrations.ts"],
       vitest: {
         config: "vitest.config.ts",
       },
     },
     "packages/env": {
-      // lefthook.yaml の post-checkout から `pnpm exec tsx` で呼ぶ。
+      // lefthook.yaml の post-checkout から `pnpm exec vpx` で呼ぶ。
       // lefthook の解析を切っているため entry として明示する。
       entry: ["scripts/symlink-env-for-worktree.ts"],
-      ignoreDependencies: [
-        // lefthook から `pnpm exec tsx` で実行する script runner
-        "tsx",
-      ],
     },
     "packages/utils": {
       vitest: {

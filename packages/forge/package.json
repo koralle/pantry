@@ -14,9 +14,9 @@
   },
   "dependencies": {
     "@tsconfig/strictest": "catalog:typescript",
-    "oxfmt": "catalog:format",
-    "oxlint": "catalog:lint",
-    "ultracite": "catalog:lint"
+    "oxlint-plugin-react-doctor": "catalog:lint",
+    "ultracite": "catalog:lint",
+    "vite-plus": "catalog:build"
   },
   "devDependencies": {
     "@types/node": "catalog:runtime",

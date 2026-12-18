@@ -7,7 +7,7 @@
     "./schemas/*": "./src/schemas/*.ts"
   },
   "scripts": {
-    "test": "vitest run",
+    "test": "vp test run",
     "typecheck": "tsrs"
   },
   "dependencies": {
@@ -20,6 +20,6 @@
     "@types/node": "catalog:runtime",
     "typescript": "catalog:typescript",
     "uuidv7": "catalog:uuid",
-    "vitest": "catalog:test"
+    "vite-plus": "catalog:build"
   }
 }

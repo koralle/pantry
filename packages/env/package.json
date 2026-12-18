@@ -6,14 +6,13 @@
     ".": "./src/env.ts"
   },
   "scripts": {
-    "test": "vitest run",
+    "test": "vp test run",
     "typecheck": "tsrs"
   },
   "devDependencies": {
     "@pantry/forge": "workspace:*",
     "@types/node": "catalog:runtime",
-    "tsx": "catalog:script",
     "typescript": "catalog:typescript",
-    "vitest": "catalog:test"
+    "vite-plus": "catalog:build"
   }
 }

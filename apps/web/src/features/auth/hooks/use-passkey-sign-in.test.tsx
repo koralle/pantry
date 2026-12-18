@@ -5,7 +5,7 @@ import {
   RouterContextProvider,
 } from "@tanstack/react-router";
 import { renderToString } from "react-dom/server";
-import { beforeEach, describe, expect, test, vi } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "vite-plus/test";
 
 import { usePasskeySignIn } from "./use-passkey-sign-in";
 

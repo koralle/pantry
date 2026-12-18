@@ -1,5 +1,5 @@
 import { cloudflare } from "@cloudflare/vite-plugin";
-import { defineConfig } from "vite";
+import { defineConfig, lazyPlugins } from "vite-plus";
 
 /**
  * apps/web と違い TanStack Start / React は載せない。Worker の設定は
@@ -11,5 +11,5 @@ import { defineConfig } from "vite";
  */
 export default defineConfig({
   envDir: "../../packages/env",
-  plugins: [cloudflare()],
+  plugins: lazyPlugins(() => [cloudflare()]),
 });

@@ -6,7 +6,7 @@ import { devtools } from "@tanstack/devtools-vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { bindings } from "cf/config";
-import { defineConfig } from "vite";
+import { defineConfig, lazyPlugins } from "vite-plus";
 
 import apiConfig from "../api/cloudflare.config.ts";
 
@@ -39,7 +39,7 @@ const apiAuxiliaryWorker = () => ({
 });
 
 const config = defineConfig({
-  plugins: [
+  plugins: lazyPlugins(() => [
     devtools(),
     cloudflare({
       viteEnvironment: { name: "ssr" },
@@ -52,7 +52,7 @@ const config = defineConfig({
       },
     }),
     viteReact(),
-  ],
+  ]),
   resolve: {
     alias: {
       "styled-system": path.resolve(import.meta.dirname, "styled-system"),

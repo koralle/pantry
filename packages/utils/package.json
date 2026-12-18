@@ -9,7 +9,7 @@
     "./url": "./src/url.ts"
   },
   "scripts": {
-    "test": "vitest run",
+    "test": "vp test run",
     "typecheck": "tsrs"
   },
   "dependencies": {
@@ -19,6 +19,6 @@
     "@pantry/forge": "workspace:*",
     "@types/node": "catalog:runtime",
     "typescript": "catalog:typescript",
-    "vitest": "catalog:test"
+    "vite-plus": "catalog:build"
   }
 }
