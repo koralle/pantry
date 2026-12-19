@@ -9,7 +9,7 @@ import { scanImportUrls } from "./bookmark-scan";
 
 /** URL を含み得ない行。1 行あたりの候補が 1 つであることを保証する。 */
 const plainLine = fc
-  .array(fc.constantFrom("a", "b", "c", " ", "1", "/", ":"), { maxLength: 12 })
+  .array(fc.constantFrom("a", "b", "c", " ", "1", "/", ":"))
   .map((parts) => parts.join(""));
 
 /** CRLF を含み、URL らしい行とそうでない行が混ざったテキスト。 */

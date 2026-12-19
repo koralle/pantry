@@ -258,8 +258,13 @@ const checkSchemaDrift = (): string[] => {
   ];
 };
 
-/** テーブル再構築（DROP + RENAME）を含むマイグレーション。 */
-const REBUILD_MIGRATION = "20261218122040_bookmark_version_and_active_url";
+/**
+ * テーブル再構築（DROP + RENAME）を含むマイグレーション。
+ * 破壊的な移行を足したら、ここへフォルダ名を追加する。
+ */
+const REBUILD_MIGRATIONS: readonly string[] = [
+  "20261218122040_bookmark_version_and_active_url",
+];
 
 const UPGRADE_SEED_SQL = [
   "INSERT INTO users (id, email, name, updated_at) VALUES ('u', 'u@example.com', 'U', 0)",
@@ -275,14 +280,6 @@ const runDrizzleKitMigrate = (configPath: string): string[] => {
     {
       cwd: PACKAGE_DIR,
       encoding: "utf-8",
-      env: {
-        ...process.env,
-        TURSO_AUTH_TOKEN: envOrPlaceholder("TURSO_AUTH_TOKEN", "unused"),
-        TURSO_CONNECTION_URL: envOrPlaceholder(
-          "TURSO_CONNECTION_URL",
-          "http://127.0.0.1:8080"
-        ),
-      },
       stdio: ["ignore", "pipe", "pipe"],
     }
   );
@@ -305,11 +302,13 @@ const runDrizzleKitMigrate = (configPath: string): string[] => {
  * 再構築は `DROP TABLE bookmarks` を含むため、外部キーの扱いを誤ると
  * 子テーブルの行が消える。実行系がテストと違っても壊れないことをここで固定する。
  */
-const checkUpgradeKeepsChildRows = async (): Promise<string[]> => {
+const checkUpgradeKeepsChildRows = async (
+  target: string
+): Promise<string[]> => {
   const folders = listMigrationFolders();
-  const index = folders.indexOf(REBUILD_MIGRATION);
+  const index = folders.indexOf(target);
   if (index < 1) {
-    return [`${REBUILD_MIGRATION} が見つかりません`];
+    return [`${target} が見つかりません`];
   }
 
   const work = mkdtempSync(path.join(tmpdir(), "pantry-upgrade-"));
@@ -317,11 +316,9 @@ const checkUpgradeKeepsChildRows = async (): Promise<string[]> => {
   const url = `file:${path.join(work, "upgrade.db")}`;
   const configPath = path.join(work, "drizzle.config.ts");
   const applyTarget = (): string[] => {
-    cpSync(
-      path.join(MIGRATIONS_DIR, REBUILD_MIGRATION),
-      path.join(out, REBUILD_MIGRATION),
-      { recursive: true }
-    );
+    cpSync(path.join(MIGRATIONS_DIR, target), path.join(out, target), {
+      recursive: true,
+    });
     return runDrizzleKitMigrate(configPath);
   };
 
@@ -355,7 +352,7 @@ const checkUpgradeKeepsChildRows = async (): Promise<string[]> => {
       const count = Number(links.rows[0]?.["count"]);
       if (count !== 1) {
         return [
-          `${REBUILD_MIGRATION} の適用で bookmark_tags が ${count} 行になった（1 行残るはず）`,
+          `${target} の適用で bookmark_tags が ${count} 行になった（1 行残るはず）`,
         ];
       }
 
@@ -364,7 +361,7 @@ const checkUpgradeKeepsChildRows = async (): Promise<string[]> => {
       );
       if (bookmark.rows[0]?.["version"] !== 1) {
         return [
-          `${REBUILD_MIGRATION} の適用で version が ${String(bookmark.rows[0]?.["version"])} になった（1 のはず）`,
+          `${target} の適用で version が ${String(bookmark.rows[0]?.["version"])} になった（1 のはず）`,
         ];
       }
       return [];
@@ -374,6 +371,15 @@ const checkUpgradeKeepsChildRows = async (): Promise<string[]> => {
   } finally {
     rmSync(work, { force: true, recursive: true });
   }
+};
+
+const checkUpgrades = async (): Promise<string[]> => {
+  const results = await Promise.all(
+    REBUILD_MIGRATIONS.map(
+      async (target) => await checkUpgradeKeepsChildRows(target)
+    )
+  );
+  return results.flat();
 };
 
 const main = async (): Promise<void> => {
@@ -386,7 +392,7 @@ const main = async (): Promise<void> => {
       : [
           ...(await checkCommittedMigrations(folders)),
           ...checkSchemaDrift(),
-          ...(await checkUpgradeKeepsChildRows()),
+          ...(await checkUpgrades()),
         ];
 
   if (errors.length > 0) {
