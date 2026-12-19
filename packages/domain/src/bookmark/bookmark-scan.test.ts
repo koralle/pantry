@@ -3,6 +3,18 @@ import { describe, expect, test } from "vite-plus/test";
 import { scanImportUrls } from "./bookmark-scan";
 
 describe(scanImportUrls, () => {
+  test("1 行に複数の URL があればすべて拾う", () => {
+    const scan = scanImportUrls(
+      "https://a.example https://b.example https://a.example"
+    );
+    expect(scan.accepted).toStrictEqual([
+      "https://a.example",
+      "https://b.example",
+    ]);
+    expect(scan.duplicateCount).toBe(1);
+    expect(scan.invalidCount).toBe(0);
+  });
+
   test("1行1URLを取り出し、空行は無視する", () => {
     const scan = scanImportUrls(
       ["https://x.com/a/status/1", "", "  https://example.com/b  "].join("\n")

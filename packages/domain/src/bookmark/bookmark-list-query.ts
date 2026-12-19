@@ -55,7 +55,7 @@ export const bookmarkListCursorSchema = v.pipe(
 
 export type BookmarkListCursor = v.InferOutput<typeof bookmarkListCursorSchema>;
 
-const CURSOR_PATTERN = /^(?<createdAtMs>\d+):(?<id>.+)$/u;
+const CURSOR_PATTERN = /^(?<createdAtMs>-?\d+):(?<id>.+)$/u;
 
 export const decodeBookmarkListCursor = (
   value: string

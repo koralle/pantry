@@ -12,12 +12,11 @@ import {
   normalizeBookmarkListQuery,
 } from "./bookmark-list-query";
 
-/**
- * 0 以上: カーソルは `^(\d+):(.+)$` でしか読まないため、負の createdAt は往復しない。
- * 8.64e15 以下: これを超えると `new Date(ms)` が Invalid Date になり、
- * カーソルのスキーマが要求する「安全な整数かつ有効な日時」を満たさない。
- */
-const createdAtMs = fc.integer({ min: 0, max: 8_640_000_000_000_000 });
+/** 8.64e15 を超えると `new Date(ms)` が Invalid Date になり、スキーマを通らない。 */
+const createdAtMs = fc.integer({
+  max: 8_640_000_000_000_000,
+  min: -8_640_000_000_000_000,
+});
 
 describe("bookmark list cursor", () => {
   test("encode と decode は往復する", async () => {

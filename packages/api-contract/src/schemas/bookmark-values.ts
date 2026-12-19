@@ -1,6 +1,5 @@
 export {
   bookmarkIdSchema,
-  bookmarkNoteSchema,
   bookmarkNoteValueSchema,
   bookmarkTitleSchema,
   bookmarkUrlSchema,

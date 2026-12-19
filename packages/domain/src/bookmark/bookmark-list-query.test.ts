@@ -106,6 +106,16 @@ describe(normalizeBookmarkListQuery, () => {
 });
 
 describe("bookmark list cursor", () => {
+  test("epoch より前の createdAt も往復する", () => {
+    const cursor = {
+      createdAtMs: -1,
+      id: "019fae92-3bb0-78cd-b488-65ce0e26a001",
+    } as const;
+    expect(
+      decodeBookmarkListCursor(encodeBookmarkListCursor(cursor))
+    ).toStrictEqual(cursor);
+  });
+
   test("createdAt と Bookmark ID を往復できる", () => {
     const encoded = encodeBookmarkListCursor({
       createdAtMs: 1_775_001_600_000,

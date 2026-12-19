@@ -1,6 +1,6 @@
 import {
   bookmarkIdSchema,
-  bookmarkNoteSchema,
+  bookmarkNoteValueSchema,
   bookmarkTitleSchema,
   bookmarkUrlSchema,
 } from "@pantry/api-contract/schemas/bookmark-values";
@@ -20,7 +20,7 @@ const bookmarkId = v.parse(bookmarkIdSchema, uuidv7());
 const initialData: BookmarkEditorData = {
   bookmarkId,
   version: 1,
-  note: v.parse(bookmarkNoteSchema, "メモ"),
+  note: v.parse(bookmarkNoteValueSchema, "メモ"),
   tagIds: [v.parse(tagIdSchema, 1)],
   title: v.parse(bookmarkTitleSchema, "Example Article"),
   url: v.parse(bookmarkUrlSchema, "https://example.com/article"),

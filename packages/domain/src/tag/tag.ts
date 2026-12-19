@@ -61,10 +61,14 @@ export type TagNameValidation =
   | { readonly ok: false; readonly issue: TagNameIssue };
 
 export const parseTagName = (input: string): TagNameValidation => {
-  const rule = violatedRule(normalizeTagNameParts(input));
-  return rule === undefined
-    ? { ok: true, value: v.parse(tagNameSchema, input) }
-    : { issue: rule.issue, ok: false };
+  const result = v.safeParse(tagNameSchema, input);
+  if (result.success) {
+    return { ok: true, value: result.output };
+  }
+  return {
+    issue: violatedIssue(normalizeTagNameParts(input)) ?? "empty",
+    ok: false,
+  };
 };
 
 export const tagIdSchema = valueObjectSchema(

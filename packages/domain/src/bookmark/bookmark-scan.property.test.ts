@@ -5,8 +5,12 @@
 import * as fc from "fast-check";
 import { describe, expect, test } from "vite-plus/test";
 
-import { nonBlank } from "../test-helpers";
 import { scanImportUrls } from "./bookmark-scan";
+
+/** URL を含み得ない行。1 行あたりの候補が 1 つであることを保証する。 */
+const plainLine = fc
+  .array(fc.constantFrom("a", "b", "c", " ", "1", "/", ":"), { maxLength: 12 })
+  .map((parts) => parts.join(""));
 
 /** CRLF を含み、URL らしい行とそうでない行が混ざったテキスト。 */
 const importText = fc
@@ -22,7 +26,7 @@ const importText = fc
         "not a url",
         "見出し https://example.com/z。"
       ),
-      nonBlank
+      plainLine
     )
   )
   .map((lines) => lines.join("\n"));
