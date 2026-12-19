@@ -1,12 +1,12 @@
 import {
-  bookmarkNoteSchema,
+  bookmarkNoteValueSchema,
   bookmarkTitleSchema,
   bookmarkUrlSchema,
-} from "@pantry/api-contract/schemas/bookmark-values";
+} from "@pantry/domain/bookmark";
 import * as v from "valibot";
 
 export const bookmarkFormSchema = v.object({
-  note: bookmarkNoteSchema,
+  note: bookmarkNoteValueSchema,
   title: bookmarkTitleSchema,
   url: bookmarkUrlSchema,
 });

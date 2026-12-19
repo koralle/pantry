@@ -1,17 +1,22 @@
+import {
+  BOOKMARK_LIST_MAX_TAG_COUNT,
+  bookmarkListViewSchema as domainBookmarkListViewSchema,
+} from "@pantry/domain/bookmark-list-query";
 import * as v from "valibot";
 
 import { decodeBookmarkListCursor } from "./bookmark-list-cursor";
 import {
   bookmarkIdSchema,
-  bookmarkNoteSchema,
+  bookmarkNoteValueSchema,
   bookmarkTitleSchema,
   bookmarkUrlSchema,
+  bookmarkVersionSchema,
 } from "./bookmark-values";
 import { tagIdSchema } from "./tag-values";
 
 /** domain schema が URL protocol・非空 title・note 正規化を担うため、Application 側で二重に検証しない。 */
 export const createBookmarkInputSchema = v.object({
-  note: bookmarkNoteSchema,
+  note: bookmarkNoteValueSchema,
   tags: v.array(tagIdSchema),
   title: bookmarkTitleSchema,
   url: bookmarkUrlSchema,
@@ -23,8 +28,13 @@ export type CreateBookmarkCommand = v.InferOutput<
 >;
 
 export const updateBookmarkInputSchema = v.object({
+  // shortcut: 旧タブの保存を壊さないため 1 リリースだけ optional にする。
+  // 削除条件: 旧タブの利用がなくなった次のリリースで必須に戻す。
+  // 省略時は RPC が DB の旧クライアント経路を選び、同一 transaction 内で
+  // 現在 version を読んで更新する。
+  expectedVersion: v.optional(bookmarkVersionSchema),
   id: bookmarkIdSchema,
-  note: bookmarkNoteSchema,
+  note: bookmarkNoteValueSchema,
   tags: v.array(tagIdSchema),
   title: bookmarkTitleSchema,
   url: bookmarkUrlSchema,
@@ -45,11 +55,7 @@ export const setBookmarkFavoriteInputSchema = v.object({
   id: v.pipe(v.string(), v.uuid()),
 });
 
-export const bookmarkListViewSchema = v.picklist([
-  "recent",
-  "inbox",
-  "favorites",
-]);
+export const bookmarkListViewSchema = domainBookmarkListViewSchema;
 
 export const bookmarkListInputSchema = v.object({
   cursor: v.optional(
@@ -60,7 +66,9 @@ export const bookmarkListInputSchema = v.object({
       v.check((value) => decodeBookmarkListCursor(value) !== null)
     )
   ),
-  tagNames: v.optional(v.pipe(v.array(v.string()), v.maxLength(20))),
+  tagNames: v.optional(
+    v.pipe(v.array(v.string()), v.maxLength(BOOKMARK_LIST_MAX_TAG_COUNT))
+  ),
   view: v.optional(bookmarkListViewSchema),
 });
 
@@ -70,6 +78,14 @@ export const bookmarkEditorSchema = v.object({
   tagIds: v.array(v.number()),
   title: v.string(),
   url: v.string(),
+  version: bookmarkVersionSchema,
+});
+
+// API をロールバックしても新しい web が保存できるように、旧 API の { id } も受ける。
+// 新 API は必ず version を返す。
+export const bookmarkUpdateOutputSchema = v.object({
+  id: bookmarkIdSchema,
+  version: v.optional(bookmarkVersionSchema),
 });
 
 export type BookmarkEditor = v.InferOutput<typeof bookmarkEditorSchema>;

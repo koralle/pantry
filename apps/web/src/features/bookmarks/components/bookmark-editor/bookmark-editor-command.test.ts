@@ -1,6 +1,6 @@
 import {
   bookmarkIdSchema,
-  bookmarkNoteSchema,
+  bookmarkNoteValueSchema,
   bookmarkTitleSchema,
   bookmarkUrlSchema,
 } from "@pantry/api-contract/schemas/bookmark-values";
@@ -15,7 +15,8 @@ describe(buildUpdateBookmarkCommand, () => {
   test("送信時点の tag draft を保存対象にする", () => {
     const initialData = {
       bookmarkId: v.parse(bookmarkIdSchema, uuidv7()),
-      note: v.parse(bookmarkNoteSchema, "Original note"),
+      version: 1,
+      note: v.parse(bookmarkNoteValueSchema, "Original note"),
       tagIds: [v.parse(tagIdSchema, 1), v.parse(tagIdSchema, 2)],
       title: v.parse(bookmarkTitleSchema, "Original"),
       url: v.parse(bookmarkUrlSchema, "https://example.com/original"),
@@ -30,6 +31,7 @@ describe(buildUpdateBookmarkCommand, () => {
       })
     ).toStrictEqual({
       bookmarkId: initialData.bookmarkId,
+      expectedVersion: 1,
       note: initialData.note,
       tagIds: [3, 1],
       title: initialData.title,
@@ -40,7 +42,8 @@ describe(buildUpdateBookmarkCommand, () => {
   test("空の tag draft は初期タグを残さず空配列で送る", () => {
     const initialData = {
       bookmarkId: v.parse(bookmarkIdSchema, uuidv7()),
-      note: v.parse(bookmarkNoteSchema, "Original note"),
+      version: 1,
+      note: v.parse(bookmarkNoteValueSchema, "Original note"),
       tagIds: [v.parse(tagIdSchema, 1)],
       title: v.parse(bookmarkTitleSchema, "Original"),
       url: v.parse(bookmarkUrlSchema, "https://example.com/original"),

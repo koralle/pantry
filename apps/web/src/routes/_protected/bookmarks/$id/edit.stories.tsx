@@ -16,6 +16,7 @@ const bookmarkId = "019fae92-3bb0-78cd-b488-65ce0e26a939";
 
 const editorRecord = {
   id: bookmarkId,
+  version: 1,
   note: "要点だけ残す",
   tagIds: [1],
   title: "TanStack Router の型安全な検索パラメータ",
@@ -28,7 +29,9 @@ const shelfTags = [
 ];
 
 type EditorFixture = () => typeof editorRecord | Promise<typeof editorRecord>;
-type UpdateFixture = () => { id: string } | Promise<{ id: string }>;
+type UpdateFixture = () =>
+  | { id: string; version: number }
+  | Promise<{ id: string; version: number }>;
 
 let editorFixture: EditorFixture;
 let updateFixture: UpdateFixture;
@@ -168,7 +171,7 @@ const meta = preview.meta({
   title: "Pages / ブックマーク編集画面",
   beforeEach: async () => {
     editorFixture = () => editorRecord;
-    updateFixture = () => ({ id: bookmarkId });
+    updateFixture = () => ({ id: bookmarkId, version: 2 });
     await storyQueryClient.clear();
   },
 });

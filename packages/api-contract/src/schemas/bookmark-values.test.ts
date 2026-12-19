@@ -4,7 +4,7 @@ import { describe, expect, test } from "vite-plus/test";
 
 import {
   bookmarkIdSchema,
-  bookmarkNoteSchema,
+  bookmarkNoteValueSchema,
   bookmarkTitleSchema,
   bookmarkUrlSchema,
 } from "./bookmark-values";
@@ -79,15 +79,15 @@ describe("bookmarkTitleSchema", () => {
   });
 });
 
-describe("bookmarkNoteSchema", () => {
+describe("bookmarkNoteValueSchema", () => {
   test("normalizes empty and whitespace-only to null", () => {
-    expect(v.safeParse(bookmarkNoteSchema, "").output).toBeNull();
-    expect(v.safeParse(bookmarkNoteSchema, "   ").output).toBeNull();
-    expect(v.safeParse(bookmarkNoteSchema, null).output).toBeNull();
+    expect(v.safeParse(bookmarkNoteValueSchema, "").output).toBeNull();
+    expect(v.safeParse(bookmarkNoteValueSchema, "   ").output).toBeNull();
+    expect(v.safeParse(bookmarkNoteValueSchema, null).output).toBeNull();
   });
 
   test("keeps non-empty notes", () => {
-    const result = v.safeParse(bookmarkNoteSchema, "memo");
+    const result = v.safeParse(bookmarkNoteValueSchema, "memo");
     expect(result.success).toBeTruthy();
     if (result.success) {
       expect(result.output).toBe("memo");

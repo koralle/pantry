@@ -30,6 +30,16 @@ describe(getCreateBookmarkErrorMessage, () => {
     );
   });
 
+  test("duplicate-tag を重複の文言へ写す", () => {
+    const error = new ORPCError("duplicate-tag", {
+      defined: true,
+      status: 400,
+    });
+    expect(getCreateBookmarkErrorMessage(error)).toBe(
+      "同じタグが重複して指定されています"
+    );
+  });
+
   test("invalid-tag をタグを選び直す文言へ写す", () => {
     const error = new ORPCError("invalid-tag", { defined: true, status: 409 });
     expect(getCreateBookmarkErrorMessage(error)).toBe(
@@ -48,6 +58,17 @@ describe(getCreateBookmarkErrorMessage, () => {
 });
 
 describe(mapCreateBookmarkFailure, () => {
+  test("duplicate-tag をタグフィールドのエラーへ写す", () => {
+    const error = new ORPCError("duplicate-tag", {
+      defined: true,
+      status: 400,
+    });
+    expect(mapCreateBookmarkFailure(error)).toStrictEqual({
+      fields: { tags: "同じタグが重複して指定されています" },
+      summary: "同じタグが重複して指定されています",
+    });
+  });
+
   test("invalid-tag をタグフィールドのエラーへ写す", () => {
     const error = new ORPCError("invalid-tag", { defined: true, status: 409 });
     expect(mapCreateBookmarkFailure(error)).toStrictEqual({

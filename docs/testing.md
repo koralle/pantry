@@ -21,6 +21,8 @@ TypeSpec/OpenAPI契約テストは実施しない。アプリケーション境�
 
 - **Storybook（Story + `play` 関数）**: Route Story や Component Story で画面単位の状態（Ideal / Blank / Loading / Error）とインタラクションを検証する。Server Function / Router / DB は Story 内で mock または fake port に差し替え、本番実装を直接呼ばない。
 - **Vitest Browser Mode（`pnpm run test:browser`）**: 実ブラウザのレイアウト・`getComputedStyle`・`window` のキーボード／貼付イベント・Clipboard API などを伴う Hook や共有 UI コンポーネントは `apps/web/src/**/*.browser.test.{ts,tsx}` として Chromium（`vite-plus/test/browser-playwright` の `playwright()`）で検証する。通常のスクリプト（`pnpm run test`）とは project を分離している。
+- Pull Request CI の `browser` job で実行する
+- マージ条件にするには、GitHub の branch protection / ruleset へ status check `browser` を required として追加する
 
 ## 2.2 DB Integration（実 libSQL）
 
@@ -51,6 +53,6 @@ DB 固有の semantics（cursor pagination、タグ AND/OR、検索 escape、sof
 
 1. Tursoへのマイグレーションが適用できる。
 2. 初期ユーザー作成CLIが成功する。
-3. `pnpm run check`、`pnpm run typecheck`、`pnpm run test`、`pnpm run test:db`、`pnpm run build`が成功する。
+3. `pnpm run check`、`pnpm run typecheck`、`pnpm run test`、`pnpm run test:browser`、`pnpm run test:db`、`pnpm run build`が成功する。
 4. ローカルでPlaywright MCP検証を完了する。
 5. Cloudflare Workersへデプロイし、本番URLでもPlaywright MCPの主要フローを再確認する。

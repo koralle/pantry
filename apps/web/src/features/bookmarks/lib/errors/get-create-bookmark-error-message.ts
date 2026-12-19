@@ -2,6 +2,7 @@ import { ORPCError } from "@orpc/client";
 
 import type { BookmarkFormServerError } from "../../components/bookmark-editor/bookmark-form/types";
 
+const duplicateTagMessage = "同じタグが重複して指定されています";
 const invalidTagMessage =
   "保存できないタグが含まれています。タグを選び直してください";
 
@@ -20,6 +21,10 @@ export const getCreateBookmarkErrorMessage = (
 
     if (error.code === "duplicate-url") {
       return "同じURLのブックマークが既にあります";
+    }
+
+    if (error.code === "duplicate-tag") {
+      return duplicateTagMessage;
     }
 
     if (error.code === "invalid-tag") {
@@ -49,6 +54,17 @@ export const mapCreateBookmarkFailure = (
   ) {
     return {
       fields: { url: "この URL は既に登録されています" },
+      summary,
+    };
+  }
+
+  if (
+    error instanceof ORPCError &&
+    error.defined &&
+    error.code === "duplicate-tag"
+  ) {
+    return {
+      fields: { tags: duplicateTagMessage },
       summary,
     };
   }

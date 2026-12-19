@@ -1,11 +1,10 @@
+import { BOOKMARK_LIST_VIEWS } from "@pantry/domain/bookmark-list-query";
 import * as v from "valibot";
 
 export const bookmarkSearchSchema = v.object({
   layout: v.optional(v.picklist(["rows", "cards"])),
   tags: v.optional(v.array(v.string())),
-  view: v.optional(
-    v.fallback(v.picklist(["recent", "inbox", "favorites"]), "recent")
-  ),
+  view: v.optional(v.fallback(v.picklist(BOOKMARK_LIST_VIEWS), "recent")),
 });
 
 export type BookmarkSearchSchema = v.InferOutput<typeof bookmarkSearchSchema>;
@@ -18,7 +17,7 @@ export const validateBookmarkSearch = (search: unknown): BookmarkSearchSchema =>
 export const bookmarkDetailSearchSchema = v.object({
   layout: v.optional(v.picklist(["rows", "cards"])),
   tags: v.optional(v.array(v.string())),
-  view: v.optional(v.picklist(["recent", "inbox", "favorites"])),
+  view: v.optional(v.picklist(BOOKMARK_LIST_VIEWS)),
 });
 
 export type BookmarkDetailSearch = v.InferOutput<

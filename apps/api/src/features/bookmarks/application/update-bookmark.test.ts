@@ -5,6 +5,7 @@ import {
   bookmarkNote,
   bookmarkTitle,
   bookmarkUrl,
+  bookmarkVersion,
   tagId,
   userId,
 } from "./test-helpers";
@@ -14,6 +15,7 @@ import type { UpdateBookmark, UpdateBookmarkOutput } from "./update-bookmark";
 function createCommand(
   overrides: Partial<{
     id: ReturnType<typeof bookmarkId>;
+    expectedVersion: ReturnType<typeof bookmarkVersion>;
     url: ReturnType<typeof bookmarkUrl>;
     title: ReturnType<typeof bookmarkTitle>;
     note: ReturnType<typeof bookmarkNote>;
@@ -22,6 +24,7 @@ function createCommand(
 ) {
   return {
     id: overrides.id ?? bookmarkId(),
+    expectedVersion: overrides.expectedVersion ?? bookmarkVersion(),
     note: overrides.note ?? bookmarkNote(null),
     tags: overrides.tags ?? [],
     title: overrides.title ?? bookmarkTitle("Example"),
@@ -31,7 +34,12 @@ function createCommand(
 
 function createPort(output?: UpdateBookmarkOutput) {
   const port = vi.fn<UpdateBookmark>(
-    async () => output ?? { id: bookmarkId(), kind: "updated" }
+    async () =>
+      output ?? {
+        id: bookmarkId(),
+        kind: "updated",
+        version: bookmarkVersion(2),
+      }
   );
   return port;
 }
@@ -51,10 +59,11 @@ describe(executeUpdateBookmark, () => {
 
     expect(result).toStrictEqual({
       ok: true,
-      value: { id: expect.any(String) },
+      value: { id: expect.any(String), version: bookmarkVersion(2) },
     });
     expect(port).toHaveBeenCalledExactlyOnceWith({
       bookmarkId: command.id,
+      expectedVersion: command.expectedVersion,
       note: command.note,
       tagIds: [tagId(1)],
       title: command.title,
@@ -63,7 +72,7 @@ describe(executeUpdateBookmark, () => {
     });
   });
 
-  test("重複する tag ID は invalid-tag になり、port を呼ばない", async () => {
+  test("重複する tag ID は duplicate-tag になり、port を呼ばない", async () => {
     const port = createPort();
     const command = createCommand({ tags: [tagId(1), tagId(1)] });
 
@@ -73,7 +82,10 @@ describe(executeUpdateBookmark, () => {
       userId: userId("user-1"),
     });
 
-    expect(result).toStrictEqual({ error: { code: "invalid-tag" }, ok: false });
+    expect(result).toStrictEqual({
+      error: { code: "duplicate-tag" },
+      ok: false,
+    });
     expect(port).not.toHaveBeenCalled();
   });
 
@@ -117,6 +129,19 @@ describe(executeUpdateBookmark, () => {
     });
 
     expect(result).toStrictEqual({ error: { code: "invalid-tag" }, ok: false });
+  });
+
+  test("version-conflict を bookmark-version-conflict へ写す", async () => {
+    const result = await executeUpdateBookmark({
+      command: createCommand(),
+      updateBookmark: createPort({ kind: "version-conflict" }),
+      userId: userId("user-1"),
+    });
+
+    expect(result).toStrictEqual({
+      error: { code: "bookmark-version-conflict" },
+      ok: false,
+    });
   });
 
   test("未知の障害は throw して伝播する", async () => {

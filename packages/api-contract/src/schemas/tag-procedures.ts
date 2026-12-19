@@ -1,3 +1,4 @@
+import { tagColorSchema } from "@pantry/domain/tag";
 import * as v from "valibot";
 
 import { tagIdSchema, tagNameSchema } from "./tag-values";
@@ -21,10 +22,8 @@ export const updateTagInputSchema = v.object({
   pinned: v.boolean(),
   // UI の NumberField は負数や小数も送り得るため、境界では数値型だけを強制する
   sortOrder: v.number(),
-  color: v.nullable(
-    // UI は固定パレット (#RRGGBB) のみだが、#RGB も CSS として有効なので許す
-    v.pipe(v.string(), v.regex(/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/u))
-  ),
+  // UI は固定パレット (#RRGGBB) のみだが、#RGB も CSS として有効なので許す
+  color: v.nullable(tagColorSchema),
 });
 
 export type UpdateTagValidatedInput = v.InferOutput<

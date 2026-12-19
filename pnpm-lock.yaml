@@ -367,6 +367,9 @@ catalogs:
     '@cloudflare/vitest-plugin':
       specifier: 1.12.1
       version: 1.12.1
+    fast-check:
+      specifier: 5.0.1
+      version: 5.0.1
     playwright:
       specifier: 1.66.0
       version: 1.66.0
@@ -506,6 +509,9 @@ importers:
       '@pantry/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@pantry/domain':
+        specifier: workspace:*
+        version: link:../../packages/domain
       '@pantry/utils':
         specifier: workspace:*
         version: link:../../packages/utils
@@ -606,6 +612,9 @@ importers:
       '@pantry/api-contract':
         specifier: workspace:*
         version: link:../../packages/api-contract
+      '@pantry/domain':
+        specifier: workspace:*
+        version: link:../../packages/domain
       '@pantry/utils':
         specifier: workspace:*
         version: link:../../packages/utils
@@ -745,9 +754,9 @@ importers:
       '@orpc/contract':
         specifier: catalog:rpc
         version: 1.17.4(@opentelemetry/api@1.9.1)
-      '@pantry/db':
+      '@pantry/domain':
         specifier: workspace:*
-        version: link:../db
+        version: link:../domain
       valibot:
         specifier: catalog:validation
         version: 1.6.0(typescript@7.0.2)
@@ -795,6 +804,28 @@ importers:
       drizzle-kit:
         specifier: catalog:database
         version: 1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@cloudflare/workers-types@5.20261210.1)(@libsql/client@0.18.0)(@opentelemetry/api@1.9.1)(@tursodatabase/database-common@0.8.4)(@tursodatabase/database@0.8.4)(valibot@1.6.0(typescript@7.0.2))(zod@4.6.6))
+      typescript:
+        specifier: catalog:typescript
+        version: 7.0.2
+      vite-plus:
+        specifier: catalog:build
+        version: 1.11.0(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(jiti@2.7.0)(playwright@1.66.0)(typescript@7.0.2)(yaml@2.9.1)
+
+  packages/domain:
+    dependencies:
+      valibot:
+        specifier: catalog:validation
+        version: 1.6.0(typescript@7.0.2)
+    devDependencies:
+      '@pantry/forge':
+        specifier: workspace:*
+        version: link:../forge
+      '@types/node':
+        specifier: catalog:runtime
+        version: 25.9.12
+      fast-check:
+        specifier: catalog:test
+        version: 5.0.1
       typescript:
         specifier: catalog:typescript
         version: 7.0.2
@@ -5629,6 +5660,10 @@ packages:
   exsolve@1.2.0:
     resolution: {integrity: sha512-h1pQPR9XoeSMdntRNCjyTznaume4UpfXrULBnlkZ2CUM/G5eSa+pBByGldO5uR8dxbPC+OuJXsPPNf+JZ81ADg==}
 
+  fast-check@5.0.1:
+    resolution: {integrity: sha512-QhqzI5HwDBlYie0+RelgFvb/M8vadSaq23nAGsVU8KDYrVAog+2xMJ7OOLLhQEsCR4hjQ+UMSNMXaBBnKjZ7fA==}
+    engines: {node: '>=22.12.0'}
+
   fast-deep-equal@3.1.3:
     resolution: {integrity: sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==}
 
@@ -6837,6 +6872,9 @@ packages:
 
   pure-rand@6.1.0:
     resolution: {integrity: sha512-bVWawvoZoBYpp6yIoQtQXHZjmz35RSVHnUOTefl8Vcjr8snTPY1wnpSPMWekcFwbxI6gtmT7rSYPFvz71ldiOA==}
+
+  pure-rand@8.4.2:
+    resolution: {integrity: sha512-vvuOGgcuPJAirlHvuQw1TrOiw7ptaIXXmIbNuiNOY6lNGJJH49PQ1Kj4nd783nPdQhQdicgOjVI2yI/9BD6/Ng==}
 
   pvtsutils@1.3.6:
     resolution: {integrity: sha512-PLgQXQ6H2FWCaeRak8vvk1GW462lMxB5s3Jm673N82zI4vqtVUPuZdffdZbPDFRoU8kAhItWFtPCWiPpp4/EDg==}
@@ -11902,6 +11940,10 @@ snapshots:
 
   exsolve@1.2.0: {}
 
+  fast-check@5.0.1:
+    dependencies:
+      pure-rand: 8.4.2
+
   fast-deep-equal@3.1.3: {}
 
   fast-fifo@1.3.2: {}
@@ -13039,6 +13081,8 @@ snapshots:
   punycode@2.3.1: {}
 
   pure-rand@6.1.0: {}
+
+  pure-rand@8.4.2: {}
 
   pvtsutils@1.3.6:
     dependencies:

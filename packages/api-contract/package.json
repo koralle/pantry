@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@orpc/contract": "catalog:rpc",
-    "@pantry/db": "workspace:*",
+    "@pantry/domain": "workspace:*",
     "valibot": "catalog:validation"
   },
   "devDependencies": {

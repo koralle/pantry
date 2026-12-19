@@ -8,6 +8,8 @@ import { ORPCError } from "@orpc/client";
  */
 export type UpdateBookmarkFailureCode =
   | "bookmark-not-found"
+  | "bookmark-version-conflict"
+  | "duplicate-tag"
   | "duplicate-url"
   | "invalid-tag"
   | "unexpected";
@@ -25,6 +27,12 @@ export const toUpdateBookmarkFailureCode = (
     }
     case "bookmark-not-found": {
       return "bookmark-not-found";
+    }
+    case "bookmark-version-conflict": {
+      return "bookmark-version-conflict";
+    }
+    case "duplicate-tag": {
+      return "duplicate-tag";
     }
     case "duplicate-url": {
       return "duplicate-url";

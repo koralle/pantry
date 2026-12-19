@@ -1,4 +1,4 @@
-import { bookmarkUrlSchema } from "@pantry/api-contract/schemas/bookmark-values";
+import { bookmarkUrlSchema } from "@pantry/domain/bookmark";
 import { domainOf } from "@pantry/utils/url";
 import { Link } from "@tanstack/react-router";
 import {

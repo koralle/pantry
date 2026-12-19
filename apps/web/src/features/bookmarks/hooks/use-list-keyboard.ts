@@ -6,11 +6,11 @@
  * Position: 一覧画面のショートカット（spec: screens/list, shell ヒントバー）
  */
 
+import { normalizeBookmarkUrl } from "@pantry/domain/bookmark";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 import type { BookmarkDetailSearch } from "../../navigation/lib/bookmark-search";
-import { pastedUrl } from "../lib/pasted-url";
 
 const CARD_GRID_COLUMNS = 3;
 const DESKTOP_QUERY = "(min-width: 48em)";
@@ -152,7 +152,9 @@ export const useListKeyboard = ({
       if (isEditableTarget(event.target) || isShortcutBlocked(event.target)) {
         return;
       }
-      const url = pastedUrl(event.clipboardData?.getData("text") ?? "");
+      const url = normalizeBookmarkUrl(
+        event.clipboardData?.getData("text") ?? ""
+      );
       if (url === null) {
         return;
       }

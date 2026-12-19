@@ -1,0 +1,28 @@
+{
+  "name": "@pantry/domain",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./bookmark": "./src/bookmark/bookmark.ts",
+    "./bookmark-list-query": "./src/bookmark/bookmark-list-query.ts",
+    "./bookmark-scan": "./src/bookmark/bookmark-scan.ts",
+    "./ddd": "./src/ddd.ts",
+    "./tag": "./src/tag/tag.ts",
+    "./tag-policy": "./src/tag/tag-policy.ts",
+    "./tag-query": "./src/tag/tag-query.ts"
+  },
+  "scripts": {
+    "test": "vp test run",
+    "typecheck": "tsrs"
+  },
+  "dependencies": {
+    "valibot": "catalog:validation"
+  },
+  "devDependencies": {
+    "@pantry/forge": "workspace:*",
+    "@types/node": "catalog:runtime",
+    "fast-check": "catalog:test",
+    "typescript": "catalog:typescript",
+    "vite-plus": "catalog:build"
+  }
+}

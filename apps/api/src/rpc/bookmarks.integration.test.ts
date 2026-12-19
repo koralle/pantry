@@ -3,10 +3,10 @@ import type { ApiContract } from "@pantry/api-contract";
 import type { AppDb } from "@pantry/db";
 import { bookmarkTable } from "@pantry/db/schema/bookmark";
 import { bookmarkTagsTable } from "@pantry/db/schema/bookmark-tag";
+import { BOOKMARK_LIST_PAGE_SIZE } from "@pantry/domain/bookmark-list-query";
 import { asc, eq } from "drizzle-orm";
 import { describe, expect, test } from "vite-plus/test";
 
-import { BOOKMARK_LIST_PAGE_SIZE } from "../features/bookmarks/lib/bookmark-list-page-size";
 import { seedBookmark, seedTag } from "../test/db/migrated-db";
 import {
   actor,
@@ -68,6 +68,7 @@ const callEveryProcedure = (client: ApiTestClient) =>
       await client.bookmarks.setFavorite({ favorite: true, id: someId }),
     update: async () =>
       await client.bookmarks.update({
+        expectedVersion: 1,
         id: someId,
         note: null,
         tags: [],
@@ -201,6 +202,26 @@ describe("bookmarks（本番 migration を適用した libSQL）", () => {
       );
     });
 
+    test("重複したタグは 400 duplicate-tag で、行を作らない", async () => {
+      const tag = await seedTag(getDb(), { name: "work", userId: actor.id });
+
+      await expect(
+        as(actor).bookmarks.create({
+          note: null,
+          tags: [tag, tag],
+          title: "t",
+          url: "https://example.com/a",
+        })
+      ).rejects.toMatchObject({
+        code: "duplicate-tag",
+        defined: true,
+        status: 400,
+      });
+      await expect(getDb().select().from(bookmarkTable)).resolves.toStrictEqual(
+        []
+      );
+    });
+
     test("自分の同じ URL は 409 duplicate-url、他ユーザーの同じ URL は保存できる", async () => {
       await seedBookmark(getDb(), {
         url: "https://example.com/a",
@@ -222,6 +243,24 @@ describe("bookmarks（本番 migration を適用した libSQL）", () => {
       await expect(
         as(actor).bookmarks.create({ ...input, url: "https://example.com/b" })
       ).resolves.toStrictEqual({ id: expect.any(String) });
+    });
+
+    test("削除済みと同じ URL は新しい id で再登録できる", async () => {
+      const input = {
+        note: null,
+        tags: [],
+        title: "t",
+        url: "https://example.com/reusable",
+      };
+      const first = await as(actor).bookmarks.create(input);
+      await as(actor).bookmarks.delete({ id: first.id });
+
+      const second = await as(actor).bookmarks.create(input);
+
+      expect(second.id).not.toBe(first.id);
+      await expect(getDb().select().from(bookmarkTable)).resolves.toHaveLength(
+        2
+      );
     });
 
     test("http(s) 以外の URL や空のタイトルは 400 BAD_REQUEST", async () => {
@@ -257,17 +296,19 @@ describe("bookmarks（本番 migration を適用した libSQL）", () => {
 
       await expect(
         as(actor).bookmarks.update({
+          expectedVersion: 1,
           id,
           note: null,
           tags: [newTag],
           title: "Renamed",
           url: "https://example.com/renamed",
         })
-      ).resolves.toStrictEqual({ id });
+      ).resolves.toStrictEqual({ id, version: 2 });
       await expect(bookmarkRow(getDb(), id)).resolves.toMatchObject({
         note: null,
         title: "Renamed",
         url: "https://example.com/renamed",
+        version: 2,
       });
       await expect(tagIdsOf(getDb(), id)).resolves.toStrictEqual([newTag]);
     });
@@ -280,6 +321,7 @@ describe("bookmarks（本番 migration を適用した libSQL）", () => {
 
       await expect(
         as(actor).bookmarks.update({
+          expectedVersion: 1,
           id,
           note: null,
           tags: [],
@@ -293,7 +335,7 @@ describe("bookmarks（本番 migration を適用した libSQL）", () => {
       });
     });
 
-    test("他ユーザーのタグや重複したタグは 409 invalid-tag で、タグを変えない", async () => {
+    test("他ユーザーのタグは 409 invalid-tag、重複タグは 400 duplicate-tag で、タグを変えない", async () => {
       const own = await seedTag(getDb(), { name: "own", userId: actor.id });
       const foreign = await seedTag(getDb(), {
         name: "secret",
@@ -304,6 +346,7 @@ describe("bookmarks（本番 migration を適用した libSQL）", () => {
         userId: actor.id,
       });
       const input = {
+        expectedVersion: 1,
         id,
         note: null,
         title: "t",
@@ -315,7 +358,7 @@ describe("bookmarks（本番 migration を適用した libSQL）", () => {
       ).rejects.toMatchObject({ code: "invalid-tag", status: 409 });
       await expect(
         as(actor).bookmarks.update({ ...input, tags: [own, own] })
-      ).rejects.toMatchObject({ code: "invalid-tag", status: 409 });
+      ).rejects.toMatchObject({ code: "duplicate-tag", status: 400 });
       await expect(tagIdsOf(getDb(), id)).resolves.toStrictEqual([own]);
     });
 
@@ -328,6 +371,7 @@ describe("bookmarks（本番 migration を適用した libSQL）", () => {
 
       await expect(
         as(actor).bookmarks.update({
+          expectedVersion: 1,
           id,
           note: null,
           tags: [],
@@ -335,6 +379,69 @@ describe("bookmarks（本番 migration を適用した libSQL）", () => {
           url: "https://example.com/taken",
         })
       ).rejects.toMatchObject({ code: "duplicate-url", status: 409 });
+    });
+
+    test("expectedVersion なしの旧クライアントも更新できる", async () => {
+      const id = await seedBookmark(getDb(), { userId: actor.id });
+
+      await expect(
+        as(actor).bookmarks.update({
+          id,
+          note: null,
+          tags: [],
+          title: "legacy",
+          url: "https://example.com/legacy",
+        })
+      ).resolves.toStrictEqual({ id, version: 2 });
+    });
+
+    test("favorite 後の古い editor version は 409 bookmark-version-conflict", async () => {
+      const id = await seedBookmark(getDb(), { userId: actor.id });
+      const editor = await as(actor).bookmarks.editor({ id });
+      await as(actor).bookmarks.setFavorite({ favorite: true, id });
+
+      await expect(
+        as(actor).bookmarks.update({
+          expectedVersion: editor.version,
+          id,
+          note: null,
+          tags: [],
+          title: "stale",
+          url: "https://example.com/stale",
+        })
+      ).rejects.toMatchObject({
+        code: "bookmark-version-conflict",
+        defined: true,
+        status: 409,
+      });
+    });
+
+    test("古い expectedVersion は 409 bookmark-version-conflict", async () => {
+      const id = await seedBookmark(getDb(), { userId: actor.id });
+      const input = {
+        expectedVersion: 1,
+        id,
+        note: null,
+        tags: [],
+        title: "first",
+        url: "https://example.com/versioned",
+      };
+
+      await expect(as(actor).bookmarks.update(input)).resolves.toStrictEqual({
+        id,
+        version: 2,
+      });
+      await expect(
+        as(actor).bookmarks.update({ ...input, title: "stale" })
+      ).rejects.toMatchObject({
+        code: "bookmark-version-conflict",
+        defined: true,
+        status: 409,
+      });
+      await expect(bookmarkRow(getDb(), id)).resolves.toMatchObject({
+        title: "first",
+        version: 2,
+      });
     });
   });
 
@@ -350,6 +457,7 @@ describe("bookmarks（本番 migration を適用した libSQL）", () => {
       await expect(as(actor).bookmarks.editor({ id })).resolves.toMatchObject({
         id,
         tagIds: [tag],
+        version: 1,
       });
       await expect(
         as(actor).bookmarks.editor({ id: foreign })

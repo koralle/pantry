@@ -1,7 +1,7 @@
 import { createBookmarkInputSchema } from "@pantry/api-contract/schemas/bookmark-procedures";
 import {
   bookmarkIdSchema,
-  bookmarkNoteSchema,
+  bookmarkNoteValueSchema,
   bookmarkTitleSchema,
   bookmarkUrlSchema,
 } from "@pantry/api-contract/schemas/bookmark-values";
@@ -86,6 +86,32 @@ describe(executeCreateBookmark, () => {
     });
   });
 
+  test("重複 tag ID は duplicate-tag で port を呼ばない", async () => {
+    const command = parseCommand({
+      ...baseInput(),
+      tags: [1, 1],
+    });
+    let called = false;
+
+    const result = await executeCreateBookmark({
+      command,
+      insertBookmark: async () => {
+        called = true;
+        return {
+          id: v.parse(bookmarkIdSchema, "01900000-0000-7000-8000-000000000000"),
+          kind: "created",
+        };
+      },
+      userId: parseUserId("user-1"),
+    });
+
+    expect(result).toStrictEqual({
+      error: { code: "duplicate-tag" },
+      ok: false,
+    });
+    expect(called).toBeFalsy();
+  });
+
   test("port の未知の失敗は潰さず throw する", async () => {
     await expect(
       executeCreateBookmark({
@@ -120,7 +146,7 @@ describe(executeCreateBookmark, () => {
     });
 
     expect(received).toStrictEqual({
-      note: v.parse(bookmarkNoteSchema, "メモ"),
+      note: v.parse(bookmarkNoteValueSchema, "メモ"),
       tagIds: [v.parse(tagIdSchema, 1), v.parse(tagIdSchema, 2)],
       title: v.parse(bookmarkTitleSchema, "Later"),
       url: v.parse(bookmarkUrlSchema, "https://example.com/later"),

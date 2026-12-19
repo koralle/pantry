@@ -1,9 +1,9 @@
-import { bookmarkIdSchema } from "@pantry/api-contract/schemas/bookmark-values";
 import type { AppDb } from "@pantry/db";
 import { bookmarkTable } from "@pantry/db/schema/bookmark";
 import { bookmarkTagsTable } from "@pantry/db/schema/bookmark-tag";
 import { tagsTable } from "@pantry/db/schema/tag";
-import { and, eq, inArray } from "drizzle-orm";
+import { assertUniqueTagIds, bookmarkIdSchema } from "@pantry/domain/bookmark";
+import { and, eq, inArray, isNull } from "drizzle-orm";
 import { uuidv7 } from "uuidv7";
 import * as v from "valibot";
 
@@ -26,7 +26,12 @@ export const insertBookmark = async (
   input: InsertBookmarkInput
 ): Promise<InsertBookmarkOutput> =>
   await db.transaction(async (tx) => {
-    const tagIds = [...new Set(input.tagIds)];
+    const uniqueTagIds = assertUniqueTagIds(input.tagIds);
+    if (!uniqueTagIds.ok) {
+      return { kind: "duplicate-tag" };
+    }
+    const tagIds = uniqueTagIds.value;
+
     if (tagIds.length > 0) {
       const owned = await tx
         .select({ id: tagsTable.id })
@@ -53,6 +58,7 @@ export const insertBookmark = async (
       })
       .onConflictDoNothing({
         target: [bookmarkTable.userId, bookmarkTable.url],
+        where: isNull(bookmarkTable.deletedAt),
       })
       .returning({ id: bookmarkTable.id });
     const [created] = inserted;

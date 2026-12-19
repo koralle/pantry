@@ -41,6 +41,7 @@ describe(setBookmarkFavorite, () => {
     expect(result).toStrictEqual({ id: bookmarkId, kind: "updated" });
     const row = await selectBookmarkRow(db, bookmarkId);
     expect(row?.favorite).toBe(true);
+    expect(row?.version).toBe(2);
     expect(row?.updatedAt.getTime()).toBeGreaterThan(
       before.updatedAt.getTime()
     );

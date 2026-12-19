@@ -96,6 +96,14 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "javascript-testing-expert": {
+      "commit": "94dbd335589d5169f9153b5a9fccb35a985f228a",
+      "computedHash": "d3a4ceea9cf1ae048bbf7ea3e1034439741727ee998529b755a518e526de8196",
+      "ref": "94dbd335589d5169f9153b5a9fccb35a985f228a",
+      "skillPath": "skills/javascript-testing-expert/SKILL.md",
+      "source": "dubzzz/fast-check",
+      "sourceType": "github"
+    },
     "memory-leak-debugging": {
       "commit": "8c6159ed34145b0010343e89996c508dbfbdabec",
       "computedHash": "9de492427bd28a4fe20ef559a3758073ab92726e82d5226541497a1f95f3e707",

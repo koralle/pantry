@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vite-plus/test";
 
-import { scanImportUrls } from "./parse-import-urls";
+import { scanImportUrls } from "./bookmark-scan";
 
 describe(scanImportUrls, () => {
   test("1行1URLを取り出し、空行は無視する", () => {
@@ -77,5 +77,31 @@ describe(scanImportUrls, () => {
       duplicateCount: 0,
       invalidCount: 0,
     });
+  });
+
+  test("CRLF も行区切りとして扱う", () => {
+    expect(
+      scanImportUrls("https://example.com/a\r\nhttps://example.com/b").accepted
+    ).toStrictEqual(["https://example.com/a", "https://example.com/b"]);
+  });
+
+  test("重複は正規化せず完全一致で数える", () => {
+    const scan = scanImportUrls(
+      ["https://Example.com/A", "https://example.com/A"].join("\n")
+    );
+
+    expect(scan.accepted).toStrictEqual([
+      "https://Example.com/A",
+      "https://example.com/A",
+    ]);
+    expect(scan.duplicateCount).toBe(0);
+  });
+
+  test("不正な行は重複として数えない", () => {
+    const scan = scanImportUrls(["foo", "foo"].join("\n"));
+
+    expect(scan.accepted).toStrictEqual([]);
+    expect(scan.duplicateCount).toBe(0);
+    expect(scan.invalidCount).toBe(2);
   });
 });

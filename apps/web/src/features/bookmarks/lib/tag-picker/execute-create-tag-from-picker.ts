@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/client";
-import { toTagName } from "@pantry/api-contract/schemas/tag-values";
+import { normalizeTagNameParts } from "@pantry/domain/tag";
 
 import { getCreateTagErrorMessage } from "../../../tags/lib/get-create-tag-error-message";
 import { resolveCreateTagConflict } from "../../components/bookmark-tag-picker/lib";
@@ -33,7 +33,7 @@ export const executeCreateTagFromPicker = async (params: {
     const created = await params.createTag(params.name);
     return {
       status: "created",
-      tag: { id: created.id, name: toTagName(params.name).display },
+      tag: { id: created.id, name: normalizeTagNameParts(params.name).display },
     };
   } catch (error: unknown) {
     if (isNameConflict(error)) {

@@ -3,7 +3,7 @@ import {
   sqliteTable,
   integer,
   text,
-  unique,
+  uniqueIndex,
   index,
 } from "drizzle-orm/sqlite-core";
 import { createInsertSchema, createSelectSchema } from "drizzle-orm/valibot";
@@ -28,9 +28,13 @@ export const bookmarkTable = sqliteTable(
     userId: text("user_id")
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
+    // 楽観ロック。集約の内容更新で +1 する。
+    version: integer({ mode: "number" }).notNull().default(1),
   },
   (t) => [
-    unique().on(t.userId, t.url),
+    uniqueIndex("bookmarks_user_id_url_active_idx")
+      .on(t.userId, t.url)
+      .where(sql`${t.deletedAt} is null`),
     index("bookmarks_user_id_created_at_idx").on(t.userId, t.createdAt),
   ]
 );

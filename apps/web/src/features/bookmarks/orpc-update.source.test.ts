@@ -19,6 +19,16 @@ describe("UpdateBookmark oRPC migration source boundary", () => {
     expect(source).not.toContain("error.name");
   });
 
+  test("edit route は固定した expectedVersion を update へ渡す", () => {
+    const source = readSource("../../routes/_protected/bookmarks/$id/edit.tsx");
+    expect(source).toContain("expectedVersion: command.expectedVersion");
+  });
+
+  test("BookmarkEditor は expectedVersion を query 再取得で上書きしない", () => {
+    const source = readSource("components/bookmark-editor/index.tsx");
+    expect(source).toContain("expectedVersion: expectedVersion.current");
+  });
+
   test("BookmarkEditor は旧 Application の port 型に依存しない", () => {
     const source = readSource("components/bookmark-editor/index.tsx");
     expect(source).not.toContain("application/execute-update-bookmark");

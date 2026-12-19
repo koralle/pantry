@@ -75,6 +75,11 @@ const config: KnipConfig = {
         config: "vitest.config.ts",
       },
     },
+    "packages/domain": {
+      vitest: {
+        config: "vitest.config.ts",
+      },
+    },
     "packages/env": {
       // lefthook.yaml の post-checkout から `pnpm exec vpx` で呼ぶ。
       // lefthook の解析を切っているため entry として明示する。

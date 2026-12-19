@@ -43,6 +43,7 @@ Use the repository’s installed Intent. If it is unavailable, report the missin
   - `src/features/` - Server Function と機能単位のUI・ロジック
   - `public/` - 静的アセット
 - `packages/api-contract/` - `@pantry/api-contract`。oRPC の contract（procedure の input / output / 型付きエラー）だけを持ち、実装は `apps/api` が持つ
+- `packages/domain/` - `@pantry/domain`。Valibot で定義したタグ／ブックマークの値オブジェクトとビジネスルール。UI・DB・HTTP・フレームワークに依存せず、アプリ各層がこの規則を使う
 - `packages/db/` - `@pantry/db`。Drizzle ORM のスキーマ、マイグレーション、`drizzle.config.ts`、接続ファクトリ `createDb`
 - `packages/env/` - `@pantry/env`。開発用の値ファイル（`.env.development` / `.env.development.local`）と、それを `process.env` へ読む `loadDevEnv()` / Worker 用の `workerVars()`、worktree 用スクリプトを置く。スキーマは持たない
 - `packages/utils/` - `@pantry/utils`。アプリ横断で使うプリミティブを持つ。`@pantry/utils/result`（`Result` / `ok` / `err`）、`@pantry/utils/date`（ja-JP / Asia-Tokyo 固定の日付整形。`DateFormatter` のみ）、`@pantry/utils/relative-time`（相対時刻。暦加算のため `ZonedDateTime` を使う）、`@pantry/utils/url`（`domainOf`）。ランタイム依存は `@internationalized/date` だけに留める

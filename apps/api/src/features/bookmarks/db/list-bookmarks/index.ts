@@ -1,11 +1,14 @@
-import {
-  decodeBookmarkListCursor,
-  encodeBookmarkListCursor,
-} from "@pantry/api-contract/schemas/bookmark-list-cursor";
 import type { AppDb } from "@pantry/db";
 import { bookmarkTable } from "@pantry/db/schema/bookmark";
 import { bookmarkTagsTable } from "@pantry/db/schema/bookmark-tag";
 import { tagsTable } from "@pantry/db/schema/tag";
+import {
+  BOOKMARK_LIST_PAGE_SIZE,
+  decodeBookmarkListCursor,
+  encodeBookmarkListCursor,
+  normalizeBookmarkListQuery,
+} from "@pantry/domain/bookmark-list-query";
+import type { BookmarkListQuery } from "@pantry/domain/bookmark-list-query";
 import {
   and,
   desc,
@@ -21,8 +24,6 @@ import {
 import type { UserId } from "../../../../domain/user-id";
 import type { BookmarkListTag } from "../../lib/attach-bookmark-tags";
 import { attachTagsToBookmarks } from "../../lib/attach-bookmark-tags";
-import { BOOKMARK_LIST_PAGE_SIZE } from "../../lib/bookmark-list-page-size";
-import { normalizeListQuery } from "../../lib/normalize-bookmark-list-query";
 
 /**
  * 一覧画面が要する screen projection。DB の行をそのまま出さず、
@@ -44,13 +45,13 @@ export interface BookmarkListPage {
   readonly nextCursor: string | null;
 }
 
-export type BookmarkListQuery = Parameters<typeof normalizeListQuery>[0];
+export type { BookmarkListQuery } from "@pantry/domain/bookmark-list-query";
 
 export const listBookmarks = async (
   db: AppDb,
   input: { readonly userId: UserId } & BookmarkListQuery
 ): Promise<BookmarkListPage> => {
-  const { tagNames, cursor, view } = normalizeListQuery(input);
+  const { tagNames, cursor, view } = normalizeBookmarkListQuery(input);
   const { userId } = input;
   const decodedCursor =
     cursor === undefined ? null : decodeBookmarkListCursor(cursor);

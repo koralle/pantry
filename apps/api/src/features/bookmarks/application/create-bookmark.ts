@@ -1,11 +1,12 @@
 import type { CreateBookmarkCommand } from "@pantry/api-contract/schemas/bookmark-procedures";
+import { assertUniqueTagIds } from "@pantry/domain/bookmark";
 import type {
   BookmarkId,
-  BookmarkNote,
+  BookmarkNoteValue,
   BookmarkTitle,
   BookmarkUrl,
-} from "@pantry/api-contract/schemas/bookmark-values";
-import type { TagId } from "@pantry/api-contract/schemas/tag-values";
+} from "@pantry/domain/bookmark";
+import type { TagId } from "@pantry/domain/tag";
 import { err, ok } from "@pantry/utils/result";
 import type { Result } from "@pantry/utils/result";
 
@@ -22,6 +23,7 @@ export interface CreatedBookmark {
  * transaction 内の未知障害は rollback のために throw のまま通す。
  */
 export type CreateBookmarkError =
+  | { readonly code: "duplicate-tag" }
   | { readonly code: "duplicate-url" }
   | { readonly code: "invalid-tag" };
 
@@ -29,7 +31,7 @@ export interface InsertBookmarkInput {
   readonly userId: UserId;
   readonly url: BookmarkUrl;
   readonly title: BookmarkTitle;
-  readonly note: BookmarkNote;
+  readonly note: BookmarkNoteValue;
   readonly tagIds: readonly TagId[];
 }
 
@@ -40,6 +42,7 @@ export interface InsertBookmarkInput {
  */
 export type InsertBookmarkOutput =
   | { readonly kind: "created"; readonly id: BookmarkId }
+  | { readonly kind: "duplicate-tag" }
   | { readonly kind: "duplicate-url" }
   | { readonly kind: "invalid-tag" };
 
@@ -52,14 +55,22 @@ export const executeCreateBookmark = async (params: {
   readonly userId: UserId;
   readonly command: CreateBookmarkCommand;
 }): Promise<Result<CreatedBookmark, CreateBookmarkError>> => {
+  const uniqueTagIds = assertUniqueTagIds(params.command.tags);
+  if (!uniqueTagIds.ok) {
+    return err({ code: "duplicate-tag" });
+  }
+
   const output = await params.insertBookmark({
     note: params.command.note,
-    tagIds: params.command.tags,
+    tagIds: uniqueTagIds.value,
     title: params.command.title,
     url: params.command.url,
     userId: params.userId,
   });
 
+  if (output.kind === "duplicate-tag") {
+    return err({ code: "duplicate-tag" });
+  }
   if (output.kind === "duplicate-url") {
     return err({ code: "duplicate-url" });
   }

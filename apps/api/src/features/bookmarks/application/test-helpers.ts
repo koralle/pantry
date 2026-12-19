@@ -1,20 +1,19 @@
 import {
   bookmarkIdSchema,
-  bookmarkNoteSchema,
+  bookmarkNoteValueSchema,
   bookmarkTitleSchema,
   bookmarkUrlSchema,
-} from "@pantry/api-contract/schemas/bookmark-values";
+  bookmarkVersionSchema,
+} from "@pantry/domain/bookmark";
 import type {
   BookmarkId,
-  BookmarkNote,
+  BookmarkNoteValue,
   BookmarkTitle,
   BookmarkUrl,
-} from "@pantry/api-contract/schemas/bookmark-values";
-import {
-  tagIdSchema,
-  tagNameSchema,
-} from "@pantry/api-contract/schemas/tag-values";
-import type { TagId, TagName } from "@pantry/api-contract/schemas/tag-values";
+  BookmarkVersion,
+} from "@pantry/domain/bookmark";
+import { tagIdSchema, tagNameSchema } from "@pantry/domain/tag";
+import type { TagId, TagName } from "@pantry/domain/tag";
 import { uuidv7 } from "uuidv7";
 import * as v from "valibot";
 
@@ -30,8 +29,11 @@ export const bookmarkUrl = (value: string): BookmarkUrl =>
 export const bookmarkTitle = (value: string): BookmarkTitle =>
   v.parse(bookmarkTitleSchema, value);
 
-export const bookmarkNote = (value: string | null): BookmarkNote =>
-  v.parse(bookmarkNoteSchema, value);
+export const bookmarkNote = (value: string | null): BookmarkNoteValue =>
+  v.parse(bookmarkNoteValueSchema, value);
+
+export const bookmarkVersion = (value = 1): BookmarkVersion =>
+  v.parse(bookmarkVersionSchema, value);
 
 export const tagId = (value: number): TagId => v.parse(tagIdSchema, value);
 

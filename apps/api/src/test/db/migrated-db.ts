@@ -1,14 +1,11 @@
 import { createClient } from "@libsql/client";
 import type { Client } from "@libsql/client";
-import {
-  tagIdSchema,
-  tagNameSchema,
-} from "@pantry/api-contract/schemas/tag-values";
 import type { AppDb } from "@pantry/db";
 import { user } from "@pantry/db/schema/auth-schema";
 import { bookmarkTable } from "@pantry/db/schema/bookmark";
 import { bookmarkTagsTable } from "@pantry/db/schema/bookmark-tag";
 import { tagsTable } from "@pantry/db/schema/tag";
+import { tagIdSchema, tagNameSchema } from "@pantry/domain/tag";
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/libsql";
 import { uuidv7 } from "uuidv7";

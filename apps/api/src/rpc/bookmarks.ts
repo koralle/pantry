@@ -47,6 +47,9 @@ export const createBookmarksRouter = ({
         if (result.ok) {
           return { id: result.value.id };
         }
+        if (result.error.code === "duplicate-tag") {
+          throw errors["duplicate-tag"]();
+        }
         if (result.error.code === "duplicate-url") {
           throw errors["duplicate-url"]();
         }
@@ -119,15 +122,35 @@ export const createBookmarksRouter = ({
       .use(requireAuthWithDb)
       .handler(async ({ context, errors, input }) => {
         const { db } = context;
+        if (input.expectedVersion === undefined) {
+          // 旧クライアントは version を持たないため、明示的な legacy 経路で
+          // 同一 transaction 内の現在値を読み、UPDATE の version 条件で更新する。
+          const output = await updateBookmark(db, {
+            bookmarkId: input.id,
+            legacy: true,
+            note: input.note,
+            tagIds: input.tags,
+            title: input.title,
+            url: input.url,
+            userId: context.userId,
+          });
+          if (output.kind === "updated") {
+            return { id: output.id, version: output.version };
+          }
+          if (output.kind === "version-conflict") {
+            throw errors["bookmark-version-conflict"]();
+          }
+          throw errors[output.kind]();
+        }
         const result = await executeUpdateBookmark({
-          command: input,
+          command: { ...input, expectedVersion: input.expectedVersion },
           updateBookmark: async (row) => await updateBookmark(db, row),
           userId: context.userId,
         });
         if (!result.ok) {
           throw errors[result.error.code]();
         }
-        return { id: result.value.id };
+        return { id: result.value.id, version: result.value.version };
       }),
   };
 };

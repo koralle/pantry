@@ -1,8 +1,11 @@
-import { bookmarkIdSchema } from "@pantry/api-contract/schemas/bookmark-values";
 import type { AppDb } from "@pantry/db";
 import { bookmarkTable } from "@pantry/db/schema/bookmark";
 import { bookmarkTagsTable } from "@pantry/db/schema/bookmark-tag";
 import { tagsTable } from "@pantry/db/schema/tag";
+import {
+  bookmarkIdSchema,
+  bookmarkVersionSchema,
+} from "@pantry/domain/bookmark";
 import { and, eq, isNull } from "drizzle-orm";
 import * as v from "valibot";
 
@@ -22,40 +25,47 @@ export const selectBookmarkEditor = async (
   readonly title: string;
   readonly note: string | null;
   readonly tagIds: number[];
+  readonly version: number;
 } | null> => {
-  const [row] = await db
+  const rows = await db
     .select({
       note: bookmarkTable.note,
+      tagId: tagsTable.id,
       title: bookmarkTable.title,
       url: bookmarkTable.url,
+      version: bookmarkTable.version,
     })
     .from(bookmarkTable)
+    .leftJoin(
+      bookmarkTagsTable,
+      eq(bookmarkTagsTable.bookmarkId, bookmarkTable.id)
+    )
+    .leftJoin(
+      tagsTable,
+      and(
+        eq(tagsTable.id, bookmarkTagsTable.tagId),
+        eq(tagsTable.userId, userId)
+      )
+    )
     .where(
       and(
         eq(bookmarkTable.id, id),
         eq(bookmarkTable.userId, userId),
         isNull(bookmarkTable.deletedAt)
       )
-    )
-    .limit(1);
+    );
 
-  if (row === undefined) {
+  const [bookmark] = rows;
+  if (bookmark === undefined) {
     return null;
   }
 
-  const tagRows = await db
-    .select({ tagId: tagsTable.id })
-    .from(bookmarkTagsTable)
-    .innerJoin(tagsTable, eq(bookmarkTagsTable.tagId, tagsTable.id))
-    .where(
-      and(eq(bookmarkTagsTable.bookmarkId, id), eq(tagsTable.userId, userId))
-    );
-
   return {
     id: v.parse(bookmarkIdSchema, id),
-    note: row.note,
-    tagIds: tagRows.map((tagRow) => tagRow.tagId),
-    title: row.title,
-    url: row.url,
+    note: bookmark.note,
+    tagIds: rows.flatMap((row) => (row.tagId === null ? [] : [row.tagId])),
+    title: bookmark.title,
+    url: bookmark.url,
+    version: v.parse(bookmarkVersionSchema, bookmark.version),
   };
 };

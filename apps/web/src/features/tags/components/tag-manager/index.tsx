@@ -11,6 +11,7 @@
  * - ../../../../routes/_protected/tags/index.tsx
  */
 
+import { filterTagCandidates, sortTagsForNav } from "@pantry/domain/tag-query";
 import { Link } from "@tanstack/react-router";
 import {
   Check,
@@ -55,7 +56,6 @@ import { skeletonBar, spinner } from "../../../../shared/styles/feedback";
 import { tagShelfSearch } from "../../../navigation/lib/bookmark-search-builders";
 import { tagNameSchema } from "../../lib/tag-name-schema";
 import type { ShelfTag } from "../../lib/tag-shelf";
-import { sortTagsForNav } from "../../lib/tag-shelf";
 import {
   tagDialogLabel,
   tagRow,
@@ -102,15 +102,8 @@ type TagDialogState =
   | { readonly kind: "delete"; readonly tag: ShelfTag }
   | null;
 
-const filterTags = (tags: readonly ShelfTag[], query: string): ShelfTag[] => {
-  const normalized = query.trim().toLowerCase();
-  if (normalized === "") {
-    return sortTagsForNav(tags);
-  }
-  return sortTagsForNav(
-    tags.filter((tag) => tag.name.toLowerCase().includes(normalized))
-  );
-};
+const filterTags = (tags: readonly ShelfTag[], query: string): ShelfTag[] =>
+  sortTagsForNav(filterTagCandidates(tags, query));
 
 export const TagManagerScreen = ({
   tags,

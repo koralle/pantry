@@ -1,4 +1,5 @@
-import { toTagName } from "@pantry/api-contract/schemas/tag-values";
+import { normalizeTagNameParts } from "@pantry/domain/tag";
+import { sortTagsForNav } from "@pantry/domain/tag-query";
 import { Check, Plus } from "lucide-react";
 import type { KeyboardEvent } from "react";
 import { useEffect, useRef } from "react";
@@ -9,7 +10,6 @@ import { StyledInput } from "../../../../shared/components/styled-input";
 import { TagDot } from "../../../../shared/components/tag-chip";
 import { toneFor } from "../../../../shared/styles/domain-tone";
 import { srOnly } from "../../../../shared/styles/sr-only";
-import { sortTagsForNav } from "../../../tags/lib/tag-shelf";
 import { canOfferCreateTag, filterTagCandidates } from "./lib";
 import type { NamedTag, TagCandidate } from "./lib";
 import {
@@ -177,7 +177,7 @@ export const TagPickerPanel = ({
           <Plus size={16} aria-hidden />
           {isCreatingTag
             ? "作成中…"
-            : `「${toTagName(query).display}」を新しいタグとして作成`}
+            : `「${normalizeTagNameParts(query).display}」を新しいタグとして作成`}
         </StyledButton>
       ) : null}
     </div>

@@ -21,7 +21,10 @@ describe(refreshAfterBookmarkMutation, () => {
     }).not.toThrow();
 
     await vi.waitFor(() => {
-      expect(removeQueries).toHaveBeenCalledOnce();
+      expect(removeQueries).toHaveBeenCalledTimes(2);
+      expect(removeQueries).toHaveBeenNthCalledWith(2, {
+        queryKey: expect.any(Array),
+      });
       expect(invalidate).toHaveBeenCalledOnce();
       expect(consoleError).toHaveBeenCalledWith(
         "Failed to refresh route data after UpdateBookmark",

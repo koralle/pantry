@@ -1,4 +1,4 @@
-import { bookmarkUrlSchema } from "@pantry/api-contract/schemas/bookmark-values";
+import { bookmarkUrlSchema } from "@pantry/domain/bookmark";
 import { err, ok } from "@pantry/utils/result";
 import type { Result } from "@pantry/utils/result";
 import * as v from "valibot";

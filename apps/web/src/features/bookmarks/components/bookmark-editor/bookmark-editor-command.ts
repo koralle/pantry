@@ -6,6 +6,7 @@ export const buildUpdateBookmarkCommand = (
   values: BookmarkFormSubmitValues
 ): UpdateBookmarkCommand => ({
   bookmarkId: initialData.bookmarkId,
+  expectedVersion: initialData.version,
   note: values.note,
   tagIds: values.tagIds,
   title: values.title,
