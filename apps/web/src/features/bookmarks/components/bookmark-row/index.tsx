@@ -80,6 +80,14 @@ export const BookmarkRow = ({
           </Link>
         </div>
         <div className={rowFoot}>
+          <div className={rowMetaLine}>
+            <span className={rowDomain}>{domain}</span>
+            <span aria-hidden className={rowMetaSep}>
+              ·
+            </span>
+            <span className={rowDate}>{dateLabel}</span>
+            {starred ? <StarMark /> : null}
+          </div>
           {visibleTags.length > 0 ? (
             <div className={rowTags}>
               {visibleTags.map((tag) => (
@@ -90,14 +98,6 @@ export const BookmarkRow = ({
               ) : null}
             </div>
           ) : null}
-          <div className={rowMetaLine}>
-            <span className={rowDomain}>{domain}</span>
-            <span aria-hidden className={rowMetaSep}>
-              ·
-            </span>
-            <span className={rowDate}>{dateLabel}</span>
-            {starred ? <StarMark /> : null}
-          </div>
         </div>
       </div>
       {url !== undefined && url !== "" ? (
