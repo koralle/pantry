@@ -57,7 +57,7 @@ catalogs:
     lefthook: 2.3.3
   lint:
     # 0.2 以降は plugin のサブパス export を廃止しており、ultracite 8.3.2 の landmines プリセットが読めない
-    "@interfere/landmines": 0.1.1
+    "@interfere/landmines": 0.4.0
     "@markuplint/jsx-parser": 5.10.0
     "@markuplint/ml-config": 5.10.0
     "@markuplint/react-spec": 5.10.0
@@ -66,7 +66,7 @@ catalogs:
     markuplint: 5.10.0
     oxlint-plugin-react-doctor: 0.9.23
     react-doctor: 0.9.23
-    tsrs: 7.1.0-beta.tsrs9
+    tsrs: 7.1.0-rc.5
     ultracite: 8.3.2
   react:
     "@types/react": 19.3.4
@@ -74,9 +74,9 @@ catalogs:
     react: 19.3.1
     react-dom: 19.3.1
   runtime:
-    "@types/node": 25.9.12
+    "@types/node": 25.9.13
   server:
-    hono: 4.13.23
+    hono: 4.13.27
   test:
     "@cloudflare/vitest-plugin": 1.12.1
     fast-check: 5.0.1
