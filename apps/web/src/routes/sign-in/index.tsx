@@ -200,7 +200,7 @@ function RouteComponent() {
           </ul>
         </div>
 
-        <section
+        <main
           className={css({
             display: "grid",
             placeItems: "center",
@@ -221,7 +221,7 @@ function RouteComponent() {
               signInAction={signInWithEmailAndPassword}
             />
           </div>
-        </section>
+        </main>
       </div>
     </div>
   );
