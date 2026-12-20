@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/tanstack-react";
 import { styled } from "styled-system/jsx";
 
-import { DOMAIN_TONES } from "../../styles/domain-tone";
 import { FaviconTile } from "./";
 
 const meta = {
@@ -41,18 +40,6 @@ export const Default = {
   render: (args) => (
     <Center>
       <FaviconTile {...args} />
-    </Center>
-  ),
-} as const satisfies Story;
-
-export const AllTones = {
-  name: "全トーン",
-  args: { domain: "zenn.dev" },
-  render: () => (
-    <Center columnGap="3">
-      {DOMAIN_TONES.map((tone) => (
-        <FaviconTile key={tone} domain={tone} tone={tone} />
-      ))}
     </Center>
   ),
 } as const satisfies Story;

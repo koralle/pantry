@@ -1,4 +1,4 @@
-import { cva } from "styled-system/css";
+import { css, cva } from "styled-system/css";
 
 export const tagChip = cva({
   base: {
@@ -56,27 +56,11 @@ export const tagChip = cva({
   },
 });
 
-export const tagDot = cva({
-  base: {
-    blockSize: "[0.5rem]",
-    borderRadius: "full",
-    display: "inline-block",
-    flexShrink: "0",
-    inlineSize: "[0.5rem]",
-  },
-  defaultVariants: {
-    tone: "slate",
-  },
-  variants: {
-    tone: {
-      teal: { background: "domain.teal" },
-      blue: { background: "domain.blue" },
-      violet: { background: "domain.violet" },
-      pink: { background: "domain.pink" },
-      green: { background: "domain.green" },
-      orange: { background: "domain.orange" },
-      yellow: { background: "domain.yellow" },
-      slate: { background: "domain.slate" },
-    },
-  },
+export const tagDot = css({
+  background: "fg.faint",
+  blockSize: "[0.5rem]",
+  borderRadius: "full",
+  display: "inline-block",
+  flexShrink: "0",
+  inlineSize: "[0.5rem]",
 });

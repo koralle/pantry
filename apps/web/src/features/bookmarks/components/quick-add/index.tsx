@@ -25,7 +25,6 @@ import { Kbd } from "../../../../shared/components/kbd";
 import { StyledButton } from "../../../../shared/components/styled-button";
 import { button } from "../../../../shared/components/styled-button/styles";
 import { TagDot } from "../../../../shared/components/tag-chip";
-import { toneFor } from "../../../../shared/styles/domain-tone";
 import { spinner } from "../../../../shared/styles/feedback";
 import {
   fieldErr,
@@ -446,11 +445,7 @@ const QuickAddRound = ({
                 {phase.tags.length === 0 ? null : (
                   <span aria-hidden className={qaTagDots}>
                     {phase.tags.map((tag) => (
-                      <TagDot
-                        className={qaTagDot}
-                        key={tag.id}
-                        tone={toneFor(tag.name)}
-                      />
+                      <TagDot className={qaTagDot} key={tag.id} />
                     ))}
                   </span>
                 )}

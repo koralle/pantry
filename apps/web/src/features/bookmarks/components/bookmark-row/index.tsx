@@ -81,7 +81,7 @@ export const BookmarkRow = ({
         {visibleTags.length > 0 ? (
           <div className={rowTags}>
             {visibleTags.map((tag) => (
-              <TagChip color={tag.color} key={tag.name} name={tag.name} />
+              <TagChip key={tag.name} name={tag.name} />
             ))}
             {overflowCount > 0 ? (
               <span className={rowTagOverflow}>+{overflowCount}</span>

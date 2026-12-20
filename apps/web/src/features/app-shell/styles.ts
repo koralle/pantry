@@ -64,8 +64,7 @@ export const wordmark = css({
 
 export const wordmarkBadge = css({
   alignItems: "center",
-  background:
-    "linear-gradient(150deg, token(colors.pantry.brandStart), token(colors.pantry.brandEnd))",
+  background: "accent.solid",
   blockSize: "[1.75rem]",
   borderRadius: "full",
   color: "white",

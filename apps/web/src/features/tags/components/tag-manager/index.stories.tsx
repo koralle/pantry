@@ -27,7 +27,7 @@ const meta = preview.meta({
 const tags: ShelfTag[] = [
   {
     bookmarkCount: 34,
-    color: "#3b82f6",
+    color: null,
     id: 1,
     lastUsedAt: null,
     name: "frontend",
@@ -36,7 +36,7 @@ const tags: ShelfTag[] = [
   },
   {
     bookmarkCount: 18,
-    color: "#14b8a6",
+    color: null,
     id: 2,
     lastUsedAt: null,
     name: "tanstack",
@@ -45,7 +45,7 @@ const tags: ShelfTag[] = [
   },
   {
     bookmarkCount: 12,
-    color: "#22c55e",
+    color: null,
     id: 3,
     lastUsedAt: null,
     name: "db",
@@ -54,7 +54,7 @@ const tags: ShelfTag[] = [
   },
   {
     bookmarkCount: 11,
-    color: "#eab308",
+    color: null,
     id: 4,
     lastUsedAt: null,
     name: "infra",
@@ -63,7 +63,7 @@ const tags: ShelfTag[] = [
   },
   {
     bookmarkCount: 9,
-    color: "#f97316",
+    color: null,
     id: 5,
     lastUsedAt: null,
     name: "auth",
@@ -72,7 +72,7 @@ const tags: ShelfTag[] = [
   },
   {
     bookmarkCount: 8,
-    color: "#a855f7",
+    color: null,
     id: 6,
     lastUsedAt: null,
     name: "design",
@@ -81,7 +81,7 @@ const tags: ShelfTag[] = [
   },
   {
     bookmarkCount: 9,
-    color: "#8b5cf6",
+    color: null,
     id: 7,
     lastUsedAt: null,
     name: "tanstack-query",

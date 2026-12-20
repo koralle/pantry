@@ -11,7 +11,6 @@ import {
 import type { ShelfTag } from "../../../features/tags/lib/tag-shelf";
 import { orpc } from "../../../rpc/client/query";
 import { TagDot } from "../../../shared/components/tag-chip";
-import { toneFor } from "../../../shared/styles/domain-tone";
 
 interface TagListProps {
   renderTagLinkListItem: (tag: ShelfTag) => ReactNode;
@@ -45,7 +44,7 @@ export const TagLink = ({ tag }: { tag: ShelfTag }) => {
       }}
       to="/bookmarks"
     >
-      <TagDot color={tag.color} tone={toneFor(tag.name)} />
+      <TagDot />
       <span className={railLabel}>{tag.name}</span>
       <span className={cx(railCount, "pantry-rail-count")}>
         {tag.bookmarkCount}
