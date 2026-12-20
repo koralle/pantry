@@ -383,36 +383,26 @@ export const rowTile = css({
   paddingBlockStart: { base: "0.5", md: "0" },
 });
 
-/** タイトル → タグとメタ情報の2段。横並びに潰さずに各行を読ませる。 */
+/** タイトル → ドメイン・日付 → タグの3段。左端を揃えて縦に読み下す。 */
 export const rowContent = css({
   alignItems: "stretch",
   display: "flex",
   flexDirection: "column",
   minInlineSize: "0",
-  rowGap: "1.5",
+  rowGap: "1",
 });
 
-/** タグとメタ情報の段。md 以上では幅いっぱいに左右へ振り分ける。 */
+/** メタ情報とタグの段。ドメインと日付を左端に揃えて縦に積む。 */
 export const rowFoot = css({
   alignItems: "flex-start",
-  columnGap: "3",
   display: "flex",
   flexDirection: "column",
   minInlineSize: "0",
-  rowGap: "1.5",
-  md: {
-    alignItems: "center",
-    flexDirection: "row",
-    flexWrap: "wrap",
-    rowGap: "1",
-  },
+  rowGap: "2",
 });
 
 export const rowTitleWrap = css({
   minInlineSize: "0",
-  md: {
-    flex: "1",
-  },
 });
 
 export const rowPrimaryLink = css({
@@ -459,12 +449,8 @@ export const rowMetaLine = css({
   display: "flex",
   fontFamily: "mono",
   fontSize: "2xs",
+  maxInlineSize: "100%",
   minInlineSize: "0",
-  md: {
-    flexShrink: "0",
-    justifyContent: "flex-end",
-    marginInlineStart: "auto",
-  },
 });
 
 export const rowDomain = css({
