@@ -17,7 +17,7 @@ export const formCard = cva({
     alignSelf: "flex-start",
     background: "bg.surface",
     borderColor: "border.default",
-    borderRadius: "[1rem]",
+    borderRadius: "[1.25rem]",
     borderStyle: "solid",
     borderWidth: "thin",
     boxShadow: "card",
@@ -242,8 +242,8 @@ export const tagInputField = css({
 
 export const tchip = css({
   alignItems: "center",
-  background: "surface.muted",
-  borderColor: "border.default",
+  background: "surface.tag",
+  borderColor: "border.accent",
   borderRadius: "full",
   borderStyle: "solid",
   borderWidth: "thin",

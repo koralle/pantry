@@ -28,7 +28,7 @@ export const RootDocument = ({
       />
       <title>Pantry</title>
       <HeadContent />
-      <meta name="color-scheme" content="light dark" />
+      <meta name="color-scheme" content="light" />
     </head>
     <body>
       {children}

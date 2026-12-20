@@ -39,15 +39,15 @@ export const detailBacklinkRow = css({
 export const backlink = css({
   "@media (hover: hover) and (pointer: fine)": {
     "&:hover": {
-      background: "surface.muted",
-      color: "fg.default",
+      background: "accent.subtle",
+      color: "accent.solid",
     },
   },
   "@media (pointer: coarse)": {
     minBlockSize: "touch",
   },
   alignItems: "center",
-  borderRadius: "box",
+  borderRadius: "full",
   color: "fg.muted",
   columnGap: "1.5",
   display: "inline-flex",
@@ -98,7 +98,7 @@ export const detailDomain = css({
 
 export const detailTitle = css({
   color: "fg.default",
-  fontSize: { base: "md", md: "lg" },
+  fontSize: { base: "lg", md: "3xl" },
   fontWeight: "bold",
   letterSpacing: "tight",
   lineHeight: "1.35",
@@ -108,8 +108,8 @@ export const detailTitle = css({
 
 export const detailUrlRow = css({
   alignItems: "flex-start",
-  background: "surface.muted",
-  borderColor: "border.default",
+  background: "accent.hover",
+  borderColor: "border.accent",
   borderRadius: "box",
   borderStyle: "solid",
   borderWidth: "thin",

@@ -25,9 +25,10 @@ const wideContainer = "@container sign-in-page-root (min-inline-size: 60rem)";
 
 const brandMark = css({
   alignItems: "center",
-  background: "color-mix(in oklab, {colors.pantry.surface} 16%, transparent)",
-  borderColor: "color-mix(in oklab, {colors.pantry.surface} 24%, transparent)",
-  borderRadius: "sheet",
+  background: "{colors.accent.solid}",
+  borderColor: "{colors.accent.solid}",
+  borderRadius: "full",
+  color: "{colors.accent.fg}",
   borderStyle: "solid",
   borderWidth: "thin",
   display: "flex",
@@ -52,7 +53,7 @@ const brandWordmark = css({
 });
 
 const brandTagline = css({
-  color: "color-mix(in oklab, {colors.pantry.surface} 86%, transparent)",
+  color: "color-mix(in oklab, {colors.pantry.ink} 72%, transparent)",
   fontSize: "xs",
   letterSpacing: "wide",
   margin: "0",
@@ -76,7 +77,7 @@ const brandFeatures = css({
 
 const brandFeatureItem = css({
   alignItems: "center",
-  color: "color-mix(in oklab, {colors.pantry.surface} 92%, transparent)",
+  color: "color-mix(in oklab, {colors.pantry.ink} 82%, transparent)",
   columnGap: "2.5",
   display: "flex",
   fontSize: "xs",
@@ -84,8 +85,10 @@ const brandFeatureItem = css({
 
 const brandFeatureIcon = css({
   alignItems: "center",
-  background: "color-mix(in oklab, {colors.pantry.surface} 14%, transparent)",
-  borderRadius: "box",
+  background: "{colors.accent.subtle}",
+  borderColor: "{colors.border.accent}",
+  borderRadius: "full",
+  color: "{colors.accent.solid}",
   blockSize: "7",
   display: "inline-flex",
   flexShrink: "0",
@@ -96,7 +99,7 @@ const brandFeatureIcon = css({
 const loginCard = css({
   background: "bg.surface",
   borderColor: "border.default",
-  borderRadius: "[1rem]",
+  borderRadius: "[1.25rem]",
   borderStyle: "solid",
   borderWidth: "thin",
   boxShadow: "card",
@@ -152,8 +155,8 @@ function RouteComponent() {
           className={css({
             alignItems: "center",
             background:
-              "linear-gradient(160deg, {colors.pantry.brandStart}, {colors.pantry.brandEnd})",
-            color: "{colors.pantry.surface}",
+              "linear-gradient(160deg, token(colors.inbox.bgStart), token(colors.inbox.bgEnd))",
+            color: "{colors.pantry.ink}",
             display: "flex",
             flexDirection: "column",
             gap: "2",

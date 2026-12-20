@@ -8,8 +8,8 @@ export const shape = defineTokens({
     thick: { value: "3px" },
   },
   radii: {
-    box: { value: "6px" },
-    sheet: { value: "12px" },
+    box: { value: "10px" },
+    sheet: { value: "18px" },
     full: { value: "999px" },
   },
 });

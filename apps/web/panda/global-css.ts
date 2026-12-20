@@ -26,7 +26,7 @@ export const globalCss = defineGlobalStyles({
     WebkitTapHighlightColor: "transparent",
     WebkitTextSizeAdjust: "100%",
     accentColor: "accent.solid",
-    colorScheme: "light dark",
+    colorScheme: "light",
     fontFamily: "body",
     fontSizeAdjust: "from-font",
     lineBreak: "strict",

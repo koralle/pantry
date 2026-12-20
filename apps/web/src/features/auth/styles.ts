@@ -24,7 +24,7 @@ export const accountPageInner = css({
 
 export const accountTitle = css({
   color: "fg.default",
-  fontSize: { base: "md", md: "lg" },
+  fontSize: { base: "lg", md: "3xl" },
   fontWeight: "bold",
   letterSpacing: "tight",
   margin: "0",
@@ -42,7 +42,7 @@ export const accountSection = css({
   borderRadius: "sheet",
   borderStyle: "solid",
   borderWidth: "thin",
-  boxShadow: "surface",
+  boxShadow: "card",
   padding: { base: "4.5", md: "6" },
   "& > dl": {
     margin: "0",
@@ -172,9 +172,9 @@ export const passkeyEmpty = css({
 
 export const passkeyEmptyIcon = css({
   alignItems: "center",
-  background: "surface.muted",
+  background: "accent.subtle",
   borderRadius: "full",
-  color: "fg.muted",
+  color: "accent.solid",
   display: "inline-flex",
   blockSize: "[2.5rem]",
   inlineSize: "[2.5rem]",
