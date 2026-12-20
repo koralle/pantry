@@ -51,7 +51,6 @@ import {
   dialogField,
   dialogTitle,
 } from "../../../../shared/styles/dialog";
-import { toneFor } from "../../../../shared/styles/domain-tone";
 import { skeletonBar, spinner } from "../../../../shared/styles/feedback";
 import { tagShelfSearch } from "../../../navigation/lib/bookmark-search-builders";
 import { tagNameSchema } from "../../lib/tag-name-schema";
@@ -203,7 +202,7 @@ export const TagManagerScreen = ({
                   search={tagShelfSearch(tag.name)}
                   to="/bookmarks"
                 >
-                  <TagDot color={tag.color} tone={toneFor(tag.name)} />
+                  <TagDot />
                   <span className={tagRowName}>{tag.name}</span>
                   <span className={tagRowCount}>{tag.bookmarkCount} 件</span>
                 </Link>

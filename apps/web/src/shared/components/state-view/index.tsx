@@ -26,12 +26,12 @@ const box = css({
 
 const iconBadge = css({
   alignItems: "center",
-  background: "accent.subtle",
-  borderColor: "border.accent",
+  background: "surface.muted",
+  borderColor: "border.default",
   borderRadius: "full",
   borderStyle: "solid",
   borderWidth: "thin",
-  color: "accent.solid",
+  color: "fg.muted",
   display: "inline-flex",
   blockSize: "12",
   inlineSize: "12",

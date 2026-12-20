@@ -8,7 +8,6 @@ import { ListBox, ListBoxItem, SearchField } from "react-aria-components";
 import { StyledButton } from "../../../../shared/components/styled-button";
 import { StyledInput } from "../../../../shared/components/styled-input";
 import { TagDot } from "../../../../shared/components/tag-chip";
-import { toneFor } from "../../../../shared/styles/domain-tone";
 import { srOnly } from "../../../../shared/styles/sr-only";
 import { canOfferCreateTag, filterTagCandidates } from "./lib";
 import type { NamedTag, TagCandidate } from "./lib";
@@ -156,7 +155,7 @@ export const TagPickerPanel = ({
               ) : (
                 <span aria-hidden className={checkSlot} />
               )}
-              <TagDot tone={toneFor(tag.name)} />
+              <TagDot />
               <span className={candidateName}>{tag.name}</span>
               <span className={selected ? candidateState : srOnly}>
                 {selected ? "選択済み" : "未選択"}

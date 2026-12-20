@@ -154,8 +154,7 @@ function RouteComponent() {
         <div
           className={css({
             alignItems: "center",
-            background:
-              "linear-gradient(160deg, token(colors.inbox.bgStart), token(colors.inbox.bgEnd))",
+            background: "surface.muted",
             color: "{colors.pantry.ink}",
             display: "flex",
             flexDirection: "column",

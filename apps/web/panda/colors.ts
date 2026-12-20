@@ -1,42 +1,30 @@
 import { defineTokens } from "@pandacss/dev";
 
 /**
- * Warm light-only palette ("pantry shelf"): cream canvas, warm-white surfaces,
- * terracotta accent. There is intentionally no dark palette — the app always
- * renders light regardless of OS color scheme.
+ * Calm warm-neutral palette ("pantry shelf", muted): warm grays carry the
+ * whole UI and one desaturated clay accent marks actions/active states.
+ * No per-domain/per-tag hues and no gradients — differentiation comes from
+ * text, icons, and weight, not color. Light-only by design (no dark palette).
  */
 export const colors = defineTokens({
   colors: {
     pantry: {
-      canvas: { value: "#faf6ef" },
-      ink: { value: "#2e2118" },
-      muted: { value: "#66584a" },
-      faint: { value: "#7a6c5d" },
-      line: { value: "#e9ddcb" },
-      lineStrong: { value: "#c9b299" },
-      accent: { value: "#bc4620" },
-      accentSoft: { value: "#fbeadd" },
-      surface: { value: "#fffdf9" },
-      surfaceMuted: { value: "#f4ecdd" },
-      star: { value: "#b45309" },
-      danger: { value: "#b42318" },
-      dangerSoft: { value: "#fdf0ec" },
-      inboxStart: { value: "#fff6de" },
-      inboxEnd: { value: "#ffedb8" },
-      inboxFg: { value: "#92400e" },
-      inboxSub: { value: "#7c4a12" },
-      brandStart: { value: "#e0653a" },
-      brandEnd: { value: "#bc421c" },
-    },
-    domain: {
-      teal: { value: "#0d9488" },
-      blue: { value: "#2563eb" },
-      violet: { value: "#7c3aed" },
-      pink: { value: "#db2777" },
-      green: { value: "#15803d" },
-      orange: { value: "#ea580c" },
-      yellow: { value: "#ca8a04" },
-      slate: { value: "#78716c" },
+      canvas: { value: "#fafaf9" },
+      ink: { value: "#1c1917" },
+      muted: { value: "#57534e" },
+      faint: { value: "#6f675c" },
+      line: { value: "#e8e4de" },
+      lineStrong: { value: "#a8a29e" },
+      accent: { value: "#8a4b31" },
+      accentSoft: { value: "#f3ede7" },
+      surface: { value: "#ffffff" },
+      surfaceMuted: { value: "#f5f3f0" },
+      star: { value: "#9c6b1e" },
+      danger: { value: "#9e2f23" },
+      dangerSoft: { value: "#faf1ef" },
+      inboxStart: { value: "#f5f1ea" },
+      inboxFg: { value: "#57534e" },
+      inboxSub: { value: "#6f675c" },
     },
   },
 });

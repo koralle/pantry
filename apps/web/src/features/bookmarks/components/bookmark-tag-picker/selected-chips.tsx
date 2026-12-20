@@ -1,7 +1,6 @@
 import { X } from "lucide-react";
 
 import { TagDot } from "../../../../shared/components/tag-chip";
-import { toneFor } from "../../../../shared/styles/domain-tone";
 import {
   tchip,
   tchipName,
@@ -21,7 +20,7 @@ export const SelectedTagChips = ({
   <>
     {selectedTags.map((tag) => (
       <span key={tag.id} className={tchip}>
-        <TagDot tone={toneFor(tag.name)} />
+        <TagDot />
         <span className={tchipName}>{tag.name}</span>
         <button
           type="button"

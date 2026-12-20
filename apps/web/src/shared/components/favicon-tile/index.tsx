@@ -3,7 +3,7 @@
  *
  * Input:    domain string, fetch-failure flag, size
  * Output:   FaviconTile component
- * Position: Domain-color letter tile used in bookmark rows and detail header
+ * Position: Neutral letter tile used in bookmark rows and detail header
  *
  * SYNC: When modified, update these files to stay in sync:
  * - ./index.stories.tsx
@@ -12,15 +12,15 @@
 import { Globe } from "lucide-react";
 import { cva, cx } from "styled-system/css";
 
-import { toneFor } from "../../styles/domain-tone";
-import type { DomainTone } from "../../styles/domain-tone";
-
 const faviconTile = cva({
   base: {
     alignItems: "center",
+    background: "surface.muted",
+    borderColor: "border.default",
     borderRadius: "box",
-    boxShadow: "[inset 0 0 0 1px rgba(0, 0, 0, 0.08)]",
-    color: "white",
+    borderStyle: "solid",
+    borderWidth: "thin",
+    color: "fg.muted",
     display: "inline-flex",
     flexShrink: "0",
     fontWeight: "bold",
@@ -50,25 +50,10 @@ const faviconTile = cva({
         inlineSize: "[2.25rem]",
       },
     },
-    tone: {
-      teal: { background: "domain.teal" },
-      blue: { background: "domain.blue" },
-      violet: { background: "domain.violet" },
-      pink: { background: "domain.pink" },
-      green: { background: "domain.green" },
-      orange: { background: "domain.orange" },
-      yellow: { background: "domain.yellow" },
-      slate: { background: "domain.slate" },
-    },
     failed: {
       false: {},
       true: {
-        background: "surface.muted",
-        borderColor: "border.default",
-        borderStyle: "solid",
-        borderWidth: "thin",
-        boxShadow: "none",
-        color: "fg.muted",
+        color: "fg.faint",
       },
     },
   },
@@ -78,7 +63,6 @@ export interface FaviconTileProps {
   domain: string;
   failed?: boolean | undefined;
   size?: "sm" | "md" | "lg" | undefined;
-  tone?: DomainTone | undefined;
   className?: string | undefined;
 }
 
@@ -90,20 +74,9 @@ export const FaviconTile = ({
   domain,
   failed = false,
   size,
-  tone,
   className,
 }: FaviconTileProps) => (
-  <span
-    aria-hidden
-    className={cx(
-      faviconTile({
-        failed,
-        size,
-        tone: failed ? undefined : (tone ?? toneFor(domain)),
-      }),
-      className
-    )}
-  >
+  <span aria-hidden className={cx(faviconTile({ failed, size }), className)}>
     {failed ? (
       <Globe size={size === "lg" ? 16 : 13} strokeWidth={2} />
     ) : (

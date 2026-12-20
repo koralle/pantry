@@ -567,8 +567,7 @@ export const quickAddBadge = css({
 
 export const inboxCallout = css({
   alignItems: "center",
-  background:
-    "linear-gradient(115deg, token(colors.inbox.bgStart), token(colors.inbox.bgEnd))",
+  background: "surface.muted",
   borderColor: "inbox.border",
   borderRadius: "sheet",
   borderStyle: "solid",

@@ -68,13 +68,12 @@ export const semanticColors = defineSemanticTokens({
       },
       tag: {
         value: {
-          base: "color-mix(in oklab, {colors.pantry.accent} 8%, {colors.pantry.canvas})",
+          base: "color-mix(in oklab, {colors.pantry.line} 45%, {colors.pantry.canvas})",
         },
       },
     },
     inbox: {
       bgStart: { value: { base: "{colors.pantry.inboxStart}" } },
-      bgEnd: { value: { base: "{colors.pantry.inboxEnd}" } },
       fg: { value: { base: "{colors.pantry.inboxFg}" } },
       sub: { value: { base: "{colors.pantry.inboxSub}" } },
       border: {
