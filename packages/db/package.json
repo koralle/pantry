@@ -5,8 +5,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./migrations": "./src/migrations.ts",
-    "./schema/*": "./src/schema/*.ts",
-    "./tag-name": "./src/tag-name.ts"
+    "./schema/*": "./src/schema/*.ts"
   },
   "scripts": {
     "check:migrations": "vpx scripts/check-migrations.ts",

@@ -45,7 +45,23 @@ describe(selectBookmarkEditor, () => {
       tagIds: [tag],
       title: "Article",
       url: "https://example.com/article",
+      version: 1,
     });
+  });
+
+  test("タグを持たない bookmark は空の tagIds を返す", async () => {
+    const db = testDb.getDb();
+    await seedUser(db, actorId);
+    await seedBookmark(db, {
+      id: targetId,
+      title: "Article",
+      url: "https://example.com/article",
+      userId: actorId,
+    });
+
+    await expect(
+      selectBookmarkEditor(db, parseUserId(actorId), targetId)
+    ).resolves.toMatchObject({ tagIds: [] });
   });
 
   test("対象なし・削除済み・他ユーザーの bookmark は null を返す", async () => {

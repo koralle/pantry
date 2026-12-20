@@ -9,15 +9,21 @@ import {
   bookmarkIdOutputSchema,
   bookmarkListInputSchema,
   bookmarkListPageSchema,
+  bookmarkUpdateOutputSchema,
   createBookmarkInputSchema,
   setBookmarkFavoriteInputSchema,
   updateBookmarkInputSchema,
 } from "./schemas/bookmark-procedures";
 
 const bookmarkNotFound = { "bookmark-not-found": { status: 404 } } as const;
-const writeConflicts = {
+const writeErrors = {
+  "duplicate-tag": { status: 400 },
   "duplicate-url": { status: 409 },
   "invalid-tag": { status: 409 },
+} as const;
+
+const versionConflict = {
+  "bookmark-version-conflict": { status: 409 },
 } as const;
 
 const count = authed.output(v.number());
@@ -30,7 +36,7 @@ export const bookmarksContract = {
     recent: count,
   },
   create: authed
-    .errors(writeConflicts)
+    .errors(writeErrors)
     .input(createBookmarkInputSchema)
     .output(bookmarkIdOutputSchema),
   delete: authed
@@ -51,7 +57,7 @@ export const bookmarksContract = {
     .input(setBookmarkFavoriteInputSchema)
     .output(bookmarkIdOutputSchema),
   update: authed
-    .errors({ ...bookmarkNotFound, ...writeConflicts })
+    .errors({ ...bookmarkNotFound, ...writeErrors, ...versionConflict })
     .input(updateBookmarkInputSchema)
-    .output(bookmarkIdOutputSchema),
+    .output(bookmarkUpdateOutputSchema),
 };

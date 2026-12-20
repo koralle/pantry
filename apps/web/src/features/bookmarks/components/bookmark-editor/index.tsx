@@ -1,6 +1,6 @@
-import type { BookmarkUrl } from "@pantry/api-contract/schemas/bookmark-values";
+import type { BookmarkUrl } from "@pantry/domain/bookmark";
 import type React from "react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import type { UpdateBookmarkFailureCode } from "../../lib/errors/update-bookmark-failure";
 import type { CreateTagFromPickerAction } from "../../lib/tag-picker/execute-create-tag-from-picker";
@@ -23,6 +23,7 @@ export type { BookmarkTitleFetchAction } from "./bookmark-form";
  */
 export interface BookmarkEditorData {
   readonly bookmarkId: string;
+  readonly version: number;
   readonly url: string;
   readonly title: string;
   readonly note: string | null;
@@ -31,6 +32,7 @@ export interface BookmarkEditorData {
 
 export interface UpdateBookmarkCommand {
   readonly bookmarkId: string;
+  readonly expectedVersion: number;
   readonly url: BookmarkUrl;
   readonly title: BookmarkFormSubmitValues["title"];
   readonly note: BookmarkFormSubmitValues["note"];
@@ -38,7 +40,11 @@ export interface UpdateBookmarkCommand {
 }
 
 export type BookmarkEditorSubmitResult =
-  | { readonly ok: true; readonly bookmarkId: string }
+  | {
+      readonly ok: true;
+      readonly bookmarkId: string;
+      readonly version: number | undefined;
+    }
   | {
       readonly ok: false;
       readonly failureCode: UpdateBookmarkFailureCode | null;
@@ -82,6 +88,10 @@ export const BookmarkEditor = ({
   const [editorError, setEditorError] = useState<BookmarkEditorError | null>(
     null
   );
+  // initialData.version は query 再取得で最新値へ変わるため、保存時の
+  // expectedVersion は ref で保持し、保存成功時だけを進める。query の再取得値へ
+  // 追従させると、古い下書きを最新 version とともに保存できてしまう。
+  const expectedVersion = useRef(initialData.version);
 
   const clearFormFieldError = (field: BookmarkFormFieldKey) => {
     // BookmarkForm の field 入力変更に応じて、対応する server field error だけを取り除く。
@@ -97,14 +107,15 @@ export const BookmarkEditor = ({
       }
       const { [field]: _removed, ...rest } = fields;
       const nextFields = Object.keys(rest).length === 0 ? undefined : rest;
+      const { fields: _fields, ...formWithoutFields } = current.form;
       const nextForm: BookmarkEditorError["form"] = {
-        ...(current.form.summary === undefined
-          ? {}
-          : { summary: current.form.summary }),
+        ...formWithoutFields,
         ...(nextFields === undefined ? {} : { fields: nextFields }),
       };
       const isFormEmpty =
-        nextForm.summary === undefined && nextForm.fields === undefined;
+        nextForm.summary === undefined &&
+        nextForm.fields === undefined &&
+        nextForm.action === undefined;
       return isFormEmpty ? {} : { form: nextForm };
     });
   };
@@ -117,17 +128,36 @@ export const BookmarkEditor = ({
     // それは「保存失敗」ではない (実データは保存済み)。
     // 保存済みであることを伝える安全なメッセージへ変換し、Conform の submit
     // Handler へ rejection を返して raw error を validation error にしない。
-    const updateResult = await onUpdateBookmark(
-      buildUpdateBookmarkCommand(initialData, values)
-    );
+    const updateResult = await onUpdateBookmark({
+      ...buildUpdateBookmarkCommand(initialData, values),
+      expectedVersion: expectedVersion.current,
+    });
 
     if (!updateResult.ok) {
       // FailureCode null は UNAUTHORIZED。redirect が進行中のため表示は何も出さない。
-      if (updateResult.failureCode !== null) {
+      if (updateResult.failureCode === "bookmark-version-conflict") {
+        const failure = mapUpdateBookmarkFailure(updateResult.failureCode);
+        setEditorError({
+          form: {
+            ...failure.form,
+            action: {
+              label: "最新を読み込む",
+              onPress: () => {
+                globalThis.location.reload();
+              },
+            },
+          },
+        });
+      } else if (updateResult.failureCode !== null) {
         setEditorError(mapUpdateBookmarkFailure(updateResult.failureCode));
       }
       return;
     }
+
+    // 旧 API は { id } だけを返すが、成功時は version が 1 進んでいる。
+    // ここで進めないと、次の保存が自分で作った競合で 409 になる。
+    expectedVersion.current =
+      updateResult.version ?? expectedVersion.current + 1;
 
     try {
       await onCompleted(updateResult.bookmarkId);

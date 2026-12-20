@@ -13,6 +13,10 @@ export type BookmarkFormFieldKey = "url" | "title" | "note" | "tags";
 export interface BookmarkFormServerError {
   readonly summary?: string;
   readonly fields?: Partial<Record<BookmarkFormFieldKey, string>>;
+  readonly action?: {
+    readonly label: string;
+    readonly onPress: () => void;
+  };
 }
 
 /**

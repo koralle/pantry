@@ -1,5 +1,1 @@
-export {
-  tagNameSchema,
-  toTagName,
-  type TagName,
-} from "@pantry/api-contract/schemas/tag-values";
+export { tagNameSchema, type TagName } from "@pantry/domain/tag";

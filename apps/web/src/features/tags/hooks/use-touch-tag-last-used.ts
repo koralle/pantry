@@ -1,4 +1,4 @@
-import { tagNamesMatch } from "@pantry/api-contract/schemas/tag-values";
+import { tagNamesMatch } from "@pantry/domain/tag-policy";
 import { useMutation } from "@tanstack/react-query";
 import { useEffect } from "react";
 

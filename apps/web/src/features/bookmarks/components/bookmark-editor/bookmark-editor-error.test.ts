@@ -18,6 +18,26 @@ describe(mapUpdateBookmarkFailure, () => {
     });
   });
 
+  test("duplicate-tag をタグフィールドのエラーへ振り分ける", () => {
+    expect(mapUpdateBookmarkFailure("duplicate-tag")).toStrictEqual({
+      form: {
+        fields: { tags: "同じタグが重複して指定されています" },
+        summary: "同じタグが重複して指定されています",
+      },
+    });
+  });
+
+  test("bookmark-version-conflict を再読み込みの案内へ振り分ける", () => {
+    expect(mapUpdateBookmarkFailure("bookmark-version-conflict")).toStrictEqual(
+      {
+        form: {
+          summary:
+            "別の場所で更新されています。「最新を読み込む」を押すと、入力中の内容は失われます",
+        },
+      }
+    );
+  });
+
   test("invalid-tag をタグフィールドのエラーへ振り分ける", () => {
     expect(mapUpdateBookmarkFailure("invalid-tag")).toStrictEqual({
       form: {

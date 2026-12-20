@@ -1,4 +1,4 @@
-import { bookmarkUrlSchema } from "@pantry/api-contract/schemas/bookmark-values";
+import { bookmarkUrlSchema } from "@pantry/domain/bookmark";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useMemo } from "react";

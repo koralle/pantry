@@ -2,7 +2,6 @@ import { tagIdSchema } from "@pantry/api-contract/schemas/tag-values";
 import { bookmarkTable } from "@pantry/db/schema/bookmark";
 import { bookmarkTagsTable } from "@pantry/db/schema/bookmark-tag";
 import { tagsTable } from "@pantry/db/schema/tag";
-import { eq } from "drizzle-orm";
 import * as v from "valibot";
 import { describe, expect, test } from "vite-plus/test";
 
@@ -20,11 +19,13 @@ const testDb = withTestDb();
 const parseTagId = (value: number) => v.parse(tagIdSchema, value);
 
 describe(deleteTag, () => {
-  test("本人のタグは紐付けごと消え、ブックマーク本体は残る", async () => {
+  test("本人のタグは紐付けごと消え、紐付くブックマークの version だけを進める", async () => {
     const db = testDb.getDb();
     await seedUser(db, "user-a");
     const tagId = await seedTag(db, { name: "reading", userId: "user-a" });
     await seedBookmark(db, { id: "bm-1", tagIds: [tagId], userId: "user-a" });
+    await seedBookmark(db, { id: "bm-2", tagIds: [tagId], userId: "user-a" });
+    await seedBookmark(db, { id: "bm-3", tagIds: [], userId: "user-a" });
 
     const output = await deleteTag(db, {
       id: parseTagId(tagId),
@@ -36,9 +37,15 @@ describe(deleteTag, () => {
     await expect(db.select().from(bookmarkTagsTable)).resolves.toStrictEqual(
       []
     );
-    await expect(
-      db.select().from(bookmarkTable).where(eq(bookmarkTable.id, "bm-1"))
-    ).resolves.toHaveLength(1);
+    const bookmarks = await db
+      .select({ id: bookmarkTable.id, version: bookmarkTable.version })
+      .from(bookmarkTable)
+      .orderBy(bookmarkTable.id);
+    expect(bookmarks).toStrictEqual([
+      { id: "bm-1", version: 2 },
+      { id: "bm-2", version: 2 },
+      { id: "bm-3", version: 1 },
+    ]);
   });
 
   test("他人のタグは not-found で、タグと紐付けは残る", async () => {

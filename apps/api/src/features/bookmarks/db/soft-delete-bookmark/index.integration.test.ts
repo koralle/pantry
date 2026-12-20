@@ -34,6 +34,7 @@ describe(softDeleteBookmark, () => {
     expect(result).toStrictEqual({ id: bookmarkId, kind: "deleted" });
     const row = await selectBookmarkRow(db, bookmarkId);
     expect(row?.deletedAt).not.toBeNull();
+    expect(row?.version).toBe(2);
     expect(row?.updatedAt.getTime()).toBeGreaterThan(
       before.updatedAt.getTime()
     );

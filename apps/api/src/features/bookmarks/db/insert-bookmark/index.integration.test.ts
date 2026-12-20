@@ -1,6 +1,6 @@
 import {
   bookmarkIdSchema,
-  bookmarkNoteSchema,
+  bookmarkNoteValueSchema,
   bookmarkTitleSchema,
   bookmarkUrlSchema,
 } from "@pantry/api-contract/schemas/bookmark-values";
@@ -19,6 +19,7 @@ import {
   withTestDb,
 } from "../../../../test/db/migrated-db";
 import type { InsertBookmarkInput } from "../../application/create-bookmark";
+import { softDeleteBookmark } from "../soft-delete-bookmark";
 import { insertBookmark } from "./index";
 
 const testDb = withTestDb();
@@ -33,7 +34,7 @@ function createCommand(
   } = {}
 ): InsertBookmarkInput {
   return {
-    note: v.parse(bookmarkNoteSchema, overrides.note ?? null),
+    note: v.parse(bookmarkNoteValueSchema, overrides.note ?? null),
     tagIds: (overrides.tagIds ?? []).map((id) => v.parse(tagIdSchema, id)),
     title: v.parse(bookmarkTitleSchema, overrides.title ?? "Example Article"),
     url: v.parse(
@@ -65,6 +66,7 @@ describe(insertBookmark, () => {
       title: "Example Article",
       url: "https://example.com/article",
       userId: parseUserId("user-a"),
+      version: 1,
     });
   });
 
@@ -86,6 +88,37 @@ describe(insertBookmark, () => {
 
     const rows = await db.select({ id: bookmarkTable.id }).from(bookmarkTable);
     expect(rows).toHaveLength(1);
+  });
+
+  test("削除済みと同じ URL は新しい bookmark として作成できる", async () => {
+    const db = testDb.getDb();
+    await seedUser(db, "user-a");
+    const url = "https://example.com/reusable";
+
+    const first = await insertBookmark(db, createCommand("user-a", { url }));
+    expect(first.kind).toBe("created");
+    if (first.kind !== "created") {
+      return;
+    }
+    await softDeleteBookmark(db, {
+      id: first.id,
+      userId: parseUserId("user-a"),
+    });
+
+    const second = await insertBookmark(db, createCommand("user-a", { url }));
+    expect(second.kind).toBe("created");
+    if (second.kind !== "created") {
+      return;
+    }
+
+    expect(second.id).not.toBe(first.id);
+    const rows = await db
+      .select({ deletedAt: bookmarkTable.deletedAt, id: bookmarkTable.id })
+      .from(bookmarkTable);
+    expect(rows).toHaveLength(2);
+    expect(rows.filter((row) => row.deletedAt === null)).toStrictEqual([
+      { deletedAt: null, id: second.id },
+    ]);
   });
 
   test("別ユーザーなら同じ URL を作成できる", async () => {
@@ -149,7 +182,7 @@ describe(insertBookmark, () => {
     expect(tagRow?.lastUsedAt).toBeNull();
   });
 
-  test("重複した tagIds は 1 行だけ紐付ける", async () => {
+  test("重複した tagIds は duplicate-tag で、bookmark も書かない", async () => {
     const db = testDb.getDb();
     await seedUser(db, "user-a");
     const workTagId = await seedTag(db, { name: "Work", userId: "user-a" });
@@ -159,13 +192,9 @@ describe(insertBookmark, () => {
       createCommand("user-a", { tagIds: [workTagId, workTagId] })
     );
 
-    expect(output.kind).toBe("created");
-    if (output.kind !== "created") {
-      return;
-    }
-    await expect(db.select().from(bookmarkTagsTable)).resolves.toStrictEqual([
-      { bookmarkId: output.id, tagId: workTagId },
-    ]);
+    expect(output).toStrictEqual({ kind: "duplicate-tag" });
+    await expect(db.select().from(bookmarkTable)).resolves.toHaveLength(0);
+    await expect(db.select().from(bookmarkTagsTable)).resolves.toHaveLength(0);
   });
 
   test("別ユーザーのタグは invalid-tag で、bookmark も書かない", async () => {

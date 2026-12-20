@@ -1,7 +1,8 @@
 import type { AppDb } from "@pantry/db";
+import { bookmarkTable } from "@pantry/db/schema/bookmark";
 import { bookmarkTagsTable } from "@pantry/db/schema/bookmark-tag";
 import { tagsTable } from "@pantry/db/schema/tag";
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 
 import type {
   DeleteTagInput,
@@ -29,6 +30,21 @@ export const deleteTag = async (
     if (existing === undefined) {
       return { kind: "not-found" };
     }
+
+    const now = new Date();
+    const affectedBookmarks = tx
+      .select({ id: bookmarkTagsTable.bookmarkId })
+      .from(bookmarkTagsTable)
+      .where(eq(bookmarkTagsTable.tagId, input.id));
+    await tx
+      .update(bookmarkTable)
+      .set({
+        updatedAt: now,
+        version: sql`${bookmarkTable.version} + 1`,
+      })
+      // 対象 bookmark は検証済みの tagId から引くため、userId で狭めない。
+      // 万一 user をまたぐ紐付けがあっても、削除で変わる全 bookmark の version を進める。
+      .where(inArray(bookmarkTable.id, affectedBookmarks));
 
     await tx
       .delete(bookmarkTagsTable)

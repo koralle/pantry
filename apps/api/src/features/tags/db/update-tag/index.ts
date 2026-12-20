@@ -1,6 +1,6 @@
-import { tagIdSchema } from "@pantry/api-contract/schemas/tag-values";
 import type { AppDb } from "@pantry/db";
 import { tagsTable } from "@pantry/db/schema/tag";
+import { tagIdSchema } from "@pantry/domain/tag";
 import { and, eq, sql } from "drizzle-orm";
 import * as v from "valibot";
 

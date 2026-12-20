@@ -1,3 +1,4 @@
+import { scanImportUrls } from "@pantry/domain/bookmark-scan";
 import { Link } from "@tanstack/react-router";
 import { Check, Upload } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -16,7 +17,6 @@ import {
   noteArea,
 } from "../../../../shared/styles/form-screen";
 import { srOnly } from "../../../../shared/styles/sr-only";
-import { scanImportUrls } from "./parse-import-urls";
 import {
   importBox,
   importCount,

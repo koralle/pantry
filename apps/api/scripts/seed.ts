@@ -2,7 +2,7 @@ import * as authSchema from "@pantry/db/schema/auth-schema";
 import { bookmarkTable } from "@pantry/db/schema/bookmark";
 import { bookmarkTagsTable } from "@pantry/db/schema/bookmark-tag";
 import { tagsTable } from "@pantry/db/schema/tag";
-import { toTagName } from "@pantry/db/tag-name";
+import { normalizeTagNameParts } from "@pantry/domain/tag";
 import { reset } from "drizzle-seed";
 import { uuidv7 } from "uuidv7";
 
@@ -586,14 +586,14 @@ const assertSeedInvariants = (): void => {
   assertWithinRange("bookmarks", BOOKMARK_COUNT, MIN_BOOKMARKS, MAX_BOOKMARKS);
 
   const knownTags = new Set(
-    TAG_SEEDS.map((tag) => toTagName(tag.name).normalized)
+    TAG_SEEDS.map((tag) => normalizeTagNameParts(tag.name).normalized)
   );
   if (knownTags.size !== TAG_SEEDS.length) {
     throw new Error("Tag seed contains duplicate names");
   }
   for (const topic of TOPIC_SEEDS) {
     for (const tagName of topic.tags) {
-      if (!knownTags.has(toTagName(tagName).normalized)) {
+      if (!knownTags.has(normalizeTagNameParts(tagName).normalized)) {
         throw new Error(
           `Topic "${topic.slug}" references unknown tag "${tagName}"`
         );
@@ -664,11 +664,11 @@ const latestUsedAt = (
   tagName: string,
   planned: readonly PlannedBookmark[]
 ): Date | null => {
-  const { normalized } = toTagName(tagName);
+  const { normalized } = normalizeTagNameParts(tagName);
   const usedAt = planned
     .filter((bookmark) =>
       bookmark.tagNames.some(
-        (name) => toTagName(name).normalized === normalized
+        (name) => normalizeTagNameParts(name).normalized === normalized
       )
     )
     .map((bookmark) => bookmark.createdAt.getTime());
@@ -745,7 +745,7 @@ const main = async (): Promise<void> => {
         color: tag.color,
         lastUsedAt: latestUsedAt(tag.name, planned),
         name: tag.name,
-        normalizedName: toTagName(tag.name).normalized,
+        normalizedName: normalizeTagNameParts(tag.name).normalized,
         pinned: tag.pinned ?? false,
         sortOrder: index + 1,
         userId: user.id,
@@ -777,7 +777,7 @@ const main = async (): Promise<void> => {
   console.log("Seeding bookmark_tags...");
   const joins = planned.flatMap((bookmark) =>
     bookmark.tagNames.map((tagName) => {
-      const tagId = tagIds.get(toTagName(tagName).normalized);
+      const tagId = tagIds.get(normalizeTagNameParts(tagName).normalized);
       if (tagId === undefined) {
         throw new Error(`Missing inserted tag "${tagName}"`);
       }

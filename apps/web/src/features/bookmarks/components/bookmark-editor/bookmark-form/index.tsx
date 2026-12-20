@@ -181,6 +181,10 @@ export const BookmarkForm = ({
     onClearFieldError?.(key);
   };
 
+  const handleServerActionPress = () => {
+    serverError?.action?.onPress();
+  };
+
   return (
     <form
       className={formCard({ busy })}
@@ -226,6 +230,16 @@ export const BookmarkForm = ({
           {pending ? null : <Check aria-hidden size={14} />}
           {pending ? pendingLabel : submitLabel}
         </StyledButton>
+        {serverError?.action === undefined ? null : (
+          <StyledButton
+            visual="ghost"
+            size="sm"
+            isDisabled={busy}
+            onPress={handleServerActionPress}
+          >
+            {serverError.action.label}
+          </StyledButton>
+        )}
         {footer}
       </div>
     </form>

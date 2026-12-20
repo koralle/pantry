@@ -1,5 +1,5 @@
 import type { CreateTagInput } from "@pantry/api-contract/schemas/tag-procedures";
-import type { TagId, TagName } from "@pantry/api-contract/schemas/tag-values";
+import type { TagId, TagName } from "@pantry/domain/tag";
 import { err, ok } from "@pantry/utils/result";
 import type { Result } from "@pantry/utils/result";
 

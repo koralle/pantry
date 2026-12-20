@@ -204,6 +204,7 @@ function RouteComponent() {
   const record = editorQuery.data;
   const initialData: BookmarkEditorData = {
     bookmarkId: record.id,
+    version: record.version,
     url: record.url,
     title: record.title,
     note: record.note,
@@ -257,13 +258,18 @@ function RouteComponent() {
               ): Promise<BookmarkEditorSubmitResult> => {
                 try {
                   const output = await updateMutation.mutateAsync({
+                    expectedVersion: command.expectedVersion,
                     id: command.bookmarkId,
                     url: command.url,
                     title: command.title,
                     note: command.note,
                     tags: [...command.tagIds],
                   });
-                  return { ok: true, bookmarkId: output.id };
+                  return {
+                    ok: true,
+                    bookmarkId: output.id,
+                    version: output.version,
+                  };
                 } catch (error: unknown) {
                   return {
                     ok: false,

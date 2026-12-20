@@ -36,4 +36,4 @@ env ファイル（`.env.development`、`.env.development.local`）は `packages
 
 ## マイグレーション
 
-`drizzle.config.ts` は `schema: "./src/schema"`、`out: "./drizzle"` を指す。生成された SQL と snapshot は `drizzle/` に置き、内容は変更しない。適用は `pnpm run migrate:dev`（開発）または `migrate:prod`（本番）で行う。
+`drizzle.config.ts` は `schema: "./src/schema"`、`out: "./drizzle"` を指す。生成された SQL と snapshot は `drizzle/` に置き、内容は変更しない。適用は必ず `pnpm run migrate:dev`（開発）/ `migrate:prod`（本番）経由で行う。この migration は FK 親テーブルを再作成するため、`migration.sql` を自前の transaction で包むなどして先頭の `PRAGMA foreign_keys=OFF` が効かない実行方法では、`ON DELETE CASCADE` により関連行が消えることがある。

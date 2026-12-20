@@ -1,9 +1,9 @@
 import {
-  tagNameSchema,
-  tagNamesMatch,
-  toTagName,
-} from "@pantry/api-contract/schemas/tag-values";
-import * as v from "valibot";
+  canCreateTagNamed,
+  findTagBySameName,
+} from "@pantry/domain/tag-policy";
+
+export { filterTagCandidates } from "@pantry/domain/tag-query";
 
 export interface NamedTag {
   readonly id: number;
@@ -17,36 +17,11 @@ export interface TagCandidate {
   readonly sortOrder: number;
 }
 
-const normalizedName = (name: string): string => toTagName(name).normalized;
-
-export const filterTagCandidates = <T extends { readonly name: string }>(
-  sortedTags: readonly T[],
-  query: string
-): T[] => {
-  const needle = toTagName(query).normalized;
-  if (needle === "") {
-    return [...sortedTags];
-  }
-
-  return sortedTags.filter((tag) => normalizedName(tag.name).includes(needle));
-};
-
 export const canOfferCreateTag = (input: {
   readonly query: string;
   readonly tags: readonly { readonly name: string }[];
   readonly tagsReady: boolean;
-}): boolean => {
-  if (!input.tagsReady) {
-    return false;
-  }
-
-  const parsed = v.safeParse(tagNameSchema, input.query);
-  if (!parsed.success) {
-    return false;
-  }
-
-  return !input.tags.some((tag) => tagNamesMatch(tag.name, input.query));
-};
+}): boolean => input.tagsReady && canCreateTagNamed(input.query, input.tags);
 
 export const toggleSelectedTag = (
   selected: readonly NamedTag[],
@@ -62,6 +37,6 @@ export const resolveCreateTagConflict = (input: {
   readonly query: string;
   readonly tags: readonly NamedTag[];
 }): NamedTag | null => {
-  const match = input.tags.find((tag) => tagNamesMatch(tag.name, input.query));
-  return match === undefined ? null : { id: match.id, name: match.name };
+  const match = findTagBySameName(input.tags, input.query);
+  return match === null ? null : { id: match.id, name: match.name };
 };

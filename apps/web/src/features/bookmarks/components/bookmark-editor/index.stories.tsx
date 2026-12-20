@@ -1,6 +1,6 @@
 import {
   bookmarkIdSchema,
-  bookmarkNoteSchema,
+  bookmarkNoteValueSchema,
   bookmarkTitleSchema,
   bookmarkUrlSchema,
 } from "@pantry/api-contract/schemas/bookmark-values";
@@ -19,7 +19,8 @@ const bookmarkId = v.parse(bookmarkIdSchema, uuidv7());
 
 const initialData: BookmarkEditorData = {
   bookmarkId,
-  note: v.parse(bookmarkNoteSchema, "メモ"),
+  version: 1,
+  note: v.parse(bookmarkNoteValueSchema, "メモ"),
   tagIds: [v.parse(tagIdSchema, 1)],
   title: v.parse(bookmarkTitleSchema, "Example Article"),
   url: v.parse(bookmarkUrlSchema, "https://example.com/article"),
@@ -51,7 +52,11 @@ export const Default = meta.story({
     heading: "ブックマークを編集",
     initialData,
     onCompleted: fn(async () => {}),
-    onUpdateBookmark: fn(async () => ({ bookmarkId, ok: true as const })),
+    onUpdateBookmark: fn(async () => ({
+      bookmarkId,
+      ok: true as const,
+      version: 2,
+    })),
     tagCandidates: [{ id: 1, name: "React", pinned: true, sortOrder: 0 }],
     tagsReady: true,
   },
@@ -86,6 +91,26 @@ export const UpdateHasDuplicateUrl = Default.extend({
     await expect(canvas.getByRole("alert")).toHaveTextContent(
       "この URL は既に登録されています"
     );
+  },
+});
+
+export const UpdateHasVersionConflict = Default.extend({
+  name: "更新競合で最新の読み込みを案内",
+  args: {
+    onUpdateBookmark: fn(async () => ({
+      failureCode: "bookmark-version-conflict" as const,
+      ok: false as const,
+    })),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "変更を保存" }));
+    await expect(canvas.getByRole("alert")).toHaveTextContent(
+      "別の場所で更新されています"
+    );
+    await expect(
+      canvas.getByRole("button", { name: "最新を読み込む" })
+    ).toBeInTheDocument();
   },
 });
 

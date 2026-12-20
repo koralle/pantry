@@ -1,5 +1,6 @@
 import type { QueryClient } from "@tanstack/react-query";
 
+import { orpc } from "../../../../rpc/client/query";
 import { resetBookmarkListCache } from "./reset-bookmark-list-cache";
 
 /**
@@ -12,6 +13,9 @@ export const refreshAfterBookmarkMutation = (
   operation: string
 ): void => {
   resetBookmarkListCache(queryClient);
+  // favorite / delete も version を進めるため、古い editor の expectedVersion を
+  // 残さない。次に編集画面を開くときは最新の version を取り直す。
+  queryClient.removeQueries({ queryKey: orpc.bookmarks.editor.key() });
   void router.invalidate().catch((error: unknown) => {
     console.error(`Failed to refresh route data after ${operation}`, error);
   });

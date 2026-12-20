@@ -14,8 +14,10 @@ describe(toUpdateBookmarkFailureCode, () => {
 
   test("既知の code はそのまま写す", () => {
     for (const code of [
+      "duplicate-tag",
       "duplicate-url",
       "bookmark-not-found",
+      "bookmark-version-conflict",
       "invalid-tag",
     ] as const) {
       expect(

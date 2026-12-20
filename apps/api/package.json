@@ -19,6 +19,7 @@
     "@orpc/server": "catalog:rpc",
     "@pantry/api-contract": "workspace:*",
     "@pantry/db": "workspace:*",
+    "@pantry/domain": "workspace:*",
     "@pantry/utils": "workspace:*",
     "better-auth": "catalog:authentication",
     "drizzle-orm": "catalog:database",

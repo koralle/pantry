@@ -14,9 +14,19 @@
  */
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 
+import { createClient } from "@libsql/client";
 import { generateMigration } from "drizzle-kit/payload/sqlite";
 
 import { migrationsFolder } from "../src/migrations";
@@ -248,6 +258,130 @@ const checkSchemaDrift = (): string[] => {
   ];
 };
 
+/**
+ * テーブル再構築（DROP + RENAME）を含むマイグレーション。
+ * 破壊的な移行を足したら、ここへフォルダ名を追加する。
+ */
+const REBUILD_MIGRATIONS: readonly string[] = [
+  "20261218122040_bookmark_version_and_active_url",
+];
+
+const UPGRADE_SEED_SQL = [
+  "INSERT INTO users (id, email, name, updated_at) VALUES ('u', 'u@example.com', 'U', 0)",
+  "INSERT INTO bookmarks (id, url, user_id, title) VALUES ('b', 'https://example.com', 'u', 't')",
+  "INSERT INTO tags (id, name, normalized_name, user_id) VALUES (1, 'tag', 'tag', 'u')",
+  "INSERT INTO bookmark_tags (bookmark_id, tag_id) VALUES ('b', 1)",
+];
+
+const runDrizzleKitMigrate = (configPath: string): string[] => {
+  const result = spawnSync(
+    "drizzle-kit",
+    ["migrate", `--config=${configPath}`],
+    {
+      cwd: PACKAGE_DIR,
+      encoding: "utf-8",
+      stdio: ["ignore", "pipe", "pipe"],
+    }
+  );
+
+  if (result.error !== undefined) {
+    return [
+      `drizzle-kit migrate を起動できません（${errorMessage(result.error)}）`,
+    ];
+  }
+  if (result.status !== 0) {
+    return [
+      `drizzle-kit migrate が失敗しました (exit ${result.status})\n${result.stdout}${result.stderr}`,
+    ];
+  }
+  return [];
+};
+
+/**
+ * 本番と同じ `drizzle-kit migrate` で、データ入りの DB をアップグレードする。
+ * 再構築は `DROP TABLE bookmarks` を含むため、外部キーの扱いを誤ると
+ * 子テーブルの行が消える。実行系がテストと違っても壊れないことをここで固定する。
+ */
+const checkUpgradeKeepsChildRows = async (
+  target: string
+): Promise<string[]> => {
+  const folders = listMigrationFolders();
+  const index = folders.indexOf(target);
+  if (index < 1) {
+    return [`${target} が見つかりません`];
+  }
+
+  const work = mkdtempSync(path.join(tmpdir(), "pantry-upgrade-"));
+  const out = path.join(work, "drizzle");
+  const url = `file:${path.join(work, "upgrade.db")}`;
+  const configPath = path.join(work, "drizzle.config.ts");
+  const applyTarget = (): string[] => {
+    cpSync(path.join(MIGRATIONS_DIR, target), path.join(out, target), {
+      recursive: true,
+    });
+    return runDrizzleKitMigrate(configPath);
+  };
+
+  try {
+    for (const folder of folders.slice(0, index)) {
+      cpSync(path.join(MIGRATIONS_DIR, folder), path.join(out, folder), {
+        recursive: true,
+      });
+    }
+    writeFileSync(
+      configPath,
+      `export default { dialect: "turso", out: ${JSON.stringify(out)}, dbCredentials: { url: ${JSON.stringify(url)} } };\n`
+    );
+
+    const prefixErrors = runDrizzleKitMigrate(configPath);
+    if (prefixErrors.length > 0) {
+      return prefixErrors;
+    }
+
+    const client = createClient({ url });
+    try {
+      await client.executeMultiple(UPGRADE_SEED_SQL.join(";\n"));
+      const applied = applyTarget();
+      if (applied.length > 0) {
+        return applied;
+      }
+
+      const links = await client.execute(
+        "SELECT count(*) AS count FROM bookmark_tags"
+      );
+      const count = Number(links.rows[0]?.["count"]);
+      if (count !== 1) {
+        return [
+          `${target} の適用で bookmark_tags が ${count} 行になった（1 行残るはず）`,
+        ];
+      }
+
+      const bookmark = await client.execute(
+        "SELECT version FROM bookmarks WHERE id = 'b'"
+      );
+      if (bookmark.rows[0]?.["version"] !== 1) {
+        return [
+          `${target} の適用で version が ${String(bookmark.rows[0]?.["version"])} になった（1 のはず）`,
+        ];
+      }
+      return [];
+    } finally {
+      client.close();
+    }
+  } finally {
+    rmSync(work, { force: true, recursive: true });
+  }
+};
+
+const checkUpgrades = async (): Promise<string[]> => {
+  const results = await Promise.all(
+    REBUILD_MIGRATIONS.map(
+      async (target) => await checkUpgradeKeepsChildRows(target)
+    )
+  );
+  return results.flat();
+};
+
 const main = async (): Promise<void> => {
   const dirErrors = await checkMigrationsDir();
   const folders = listMigrationFolders();
@@ -255,7 +389,11 @@ const main = async (): Promise<void> => {
   const errors =
     dirErrors.length > 0 || missingFiles.length > 0
       ? [...dirErrors, ...missingFiles]
-      : [...(await checkCommittedMigrations(folders)), ...checkSchemaDrift()];
+      : [
+          ...(await checkCommittedMigrations(folders)),
+          ...checkSchemaDrift(),
+          ...(await checkUpgrades()),
+        ];
 
   if (errors.length > 0) {
     for (const error of errors) {

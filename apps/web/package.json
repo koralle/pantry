@@ -29,6 +29,7 @@
     "@orpc/server": "catalog:rpc",
     "@orpc/tanstack-query": "catalog:rpc",
     "@pantry/api-contract": "workspace:*",
+    "@pantry/domain": "workspace:*",
     "@pantry/utils": "workspace:*",
     "@praha/error-factory": "catalog:errors",
     "@tanstack/react-devtools": "catalog:debug",

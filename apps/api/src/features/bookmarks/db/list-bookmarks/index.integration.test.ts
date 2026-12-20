@@ -1,5 +1,8 @@
-import { decodeBookmarkListCursor } from "@pantry/api-contract/schemas/bookmark-list-cursor";
 import type { AppDb } from "@pantry/db";
+import {
+  BOOKMARK_LIST_PAGE_SIZE,
+  decodeBookmarkListCursor,
+} from "@pantry/domain/bookmark-list-query";
 import * as v from "valibot";
 import { describe, expect, test } from "vite-plus/test";
 
@@ -12,7 +15,6 @@ import {
   seedUser,
   withTestDb,
 } from "../../../../test/db/migrated-db";
-import { BOOKMARK_LIST_PAGE_SIZE } from "../../lib/bookmark-list-page-size";
 import type { BookmarkListQuery } from "./index";
 import { listBookmarks } from "./index";
 

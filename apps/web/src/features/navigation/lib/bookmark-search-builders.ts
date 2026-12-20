@@ -1,4 +1,4 @@
-import { uniqueNormalizedTagNames } from "@pantry/api-contract/schemas/tag-values";
+import { uniqueNormalizedTagNames } from "@pantry/domain/tag-query";
 
 import type {
   BookmarkDetailSearch,

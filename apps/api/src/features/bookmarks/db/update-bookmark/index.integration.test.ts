@@ -1,8 +1,10 @@
+import { createClient } from "@libsql/client";
 import {
   bookmarkIdSchema,
-  bookmarkNoteSchema,
+  bookmarkNoteValueSchema,
   bookmarkTitleSchema,
   bookmarkUrlSchema,
+  bookmarkVersionSchema,
 } from "@pantry/api-contract/schemas/bookmark-values";
 import { tagIdSchema } from "@pantry/api-contract/schemas/tag-values";
 import type { AppDb } from "@pantry/db";
@@ -10,8 +12,9 @@ import { bookmarkTable } from "@pantry/db/schema/bookmark";
 import { bookmarkTagsTable } from "@pantry/db/schema/bookmark-tag";
 import { tagsTable } from "@pantry/db/schema/tag";
 import { eq } from "drizzle-orm";
+import { drizzle } from "drizzle-orm/libsql";
 import * as v from "valibot";
-import { describe, expect, test } from "vite-plus/test";
+import { describe, expect, inject, test } from "vite-plus/test";
 
 import {
   attachTag,
@@ -35,6 +38,7 @@ function createInput(
   overrides: Partial<{
     userId: string;
     bookmarkId: string;
+    expectedVersion: number;
     url: string;
     title: string;
     note: string | null;
@@ -43,7 +47,11 @@ function createInput(
 ): UpdateBookmarkInput {
   return {
     bookmarkId: v.parse(bookmarkIdSchema, overrides.bookmarkId ?? targetId),
-    note: v.parse(bookmarkNoteSchema, overrides.note ?? null),
+    expectedVersion: v.parse(
+      bookmarkVersionSchema,
+      overrides.expectedVersion ?? 1
+    ),
+    note: v.parse(bookmarkNoteValueSchema, overrides.note ?? null),
     tagIds: (overrides.tagIds ?? []).map((value) =>
       v.parse(tagIdSchema, value)
     ),
@@ -80,6 +88,7 @@ describe(updateBookmark, () => {
     expect(result).toStrictEqual({
       id: v.parse(bookmarkIdSchema, targetId),
       kind: "updated",
+      version: v.parse(bookmarkVersionSchema, 2),
     });
 
     const [row] = await db
@@ -87,6 +96,7 @@ describe(updateBookmark, () => {
         note: bookmarkTable.note,
         title: bookmarkTable.title,
         url: bookmarkTable.url,
+        version: bookmarkTable.version,
       })
       .from(bookmarkTable)
       .where(eq(bookmarkTable.id, targetId));
@@ -94,6 +104,7 @@ describe(updateBookmark, () => {
       note: null,
       title: "Updated Title",
       url: "https://example.com/updated",
+      version: 2,
     });
 
     const relations = await db
@@ -142,6 +153,74 @@ describe(updateBookmark, () => {
     expect(relations).toStrictEqual([{ tagId: tag }]);
   });
 
+  test("削除済み bookmark と同じ URL へ更新できる", async () => {
+    const db = await seedBase();
+    const url = "https://example.com/reused";
+    await seedBookmark(db, {
+      deletedAt: new Date(),
+      id: otherBookmarkId,
+      url,
+      userId: actorId,
+    });
+
+    const result = await updateBookmark(db, createInput({ url }));
+
+    expect(result.kind).toBe("updated");
+  });
+
+  test("expectedVersion なしでも現在 version を補って更新できる", async () => {
+    const db = await seedBase();
+
+    const result = await updateBookmark(db, {
+      ...createInput({ title: "legacy" }),
+      expectedVersion: undefined,
+      legacy: true,
+    });
+
+    expect(result).toStrictEqual({
+      id: v.parse(bookmarkIdSchema, targetId),
+      kind: "updated",
+      version: v.parse(bookmarkVersionSchema, 2),
+    });
+  });
+
+  test("古い expectedVersion は version-conflict で変更しない", async () => {
+    const db = await seedBase();
+
+    const result = await updateBookmark(
+      db,
+      createInput({ expectedVersion: 2, title: "stale" })
+    );
+
+    expect(result).toStrictEqual({ kind: "version-conflict" });
+    const [row] = await db
+      .select({
+        title: bookmarkTable.title,
+        version: bookmarkTable.version,
+      })
+      .from(bookmarkTable)
+      .where(eq(bookmarkTable.id, targetId));
+    expect(row).toStrictEqual({ title: targetId, version: 1 });
+  });
+
+  test("重複した tagIds は duplicate-tag で変更しない", async () => {
+    const db = await seedBase();
+    const ownTag = await seedTag(db, { name: "own", userId: actorId });
+    await attachTag(db, targetId, ownTag);
+
+    const result = await updateBookmark(
+      db,
+      createInput({ tagIds: [ownTag, ownTag] })
+    );
+
+    expect(result).toStrictEqual({ kind: "duplicate-tag" });
+    const relations = await db
+      .select({ tagId: bookmarkTagsTable.tagId })
+      .from(bookmarkTagsTable)
+      .where(eq(bookmarkTagsTable.bookmarkId, targetId));
+    expect(relations).toStrictEqual([{ tagId: ownTag }]);
+  });
+
   test("対象自身が同じ URL を保つ更新は updated になる", async () => {
     const db = await seedBase();
 
@@ -151,6 +230,34 @@ describe(updateBookmark, () => {
     );
 
     expect(result.kind).toBe("updated");
+  });
+
+  test("同じ expectedVersion の同時更新は片方だけ成功する", async () => {
+    const db = await seedBase();
+    const otherClient = createClient({ url: inject("libsqlUrl") });
+    try {
+      const otherDb = drizzle({ client: otherClient });
+      const results = await Promise.all([
+        updateBookmark(db, createInput({ title: "A" })),
+        updateBookmark(otherDb, createInput({ title: "B" })),
+      ]);
+
+      expect(results.map((result) => result.kind).toSorted()).toStrictEqual([
+        "updated",
+        "version-conflict",
+      ]);
+      const [row] = await db
+        .select({
+          title: bookmarkTable.title,
+          version: bookmarkTable.version,
+        })
+        .from(bookmarkTable)
+        .where(eq(bookmarkTable.id, targetId));
+      expect(row?.version).toBe(2);
+      expect(row?.title).toBe(results[0].kind === "updated" ? "A" : "B");
+    } finally {
+      otherClient.close();
+    }
   });
 
   test("存在しない bookmark は bookmark-not-found を返す", async () => {

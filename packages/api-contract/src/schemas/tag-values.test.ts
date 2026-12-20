@@ -1,13 +1,10 @@
+import { normalizeTagNameParts } from "@pantry/domain/tag";
+import { tagNamesMatch } from "@pantry/domain/tag-policy";
+import { uniqueNormalizedTagNames } from "@pantry/domain/tag-query";
 import * as v from "valibot";
 import { describe, expect, test } from "vite-plus/test";
 
-import {
-  tagIdSchema,
-  tagNameSchema,
-  tagNamesMatch,
-  toTagName,
-  uniqueNormalizedTagNames,
-} from "./tag-values";
+import { tagIdSchema, tagNameSchema } from "./tag-values";
 
 describe("tagIdSchema", () => {
   test("accepts positive integers", () => {
@@ -24,9 +21,9 @@ describe("tagIdSchema", () => {
   });
 });
 
-describe(toTagName, () => {
+describe(normalizeTagNameParts, () => {
   test("trims, keeps display case, and derives normalized", () => {
-    expect(toTagName("  TypeScript  ")).toStrictEqual({
+    expect(normalizeTagNameParts("  TypeScript  ")).toStrictEqual({
       display: "TypeScript",
       normalized: "typescript",
     });
@@ -35,12 +32,14 @@ describe(toTagName, () => {
   test("composes Unicode to NFC so decomposed kana match composed kana", () => {
     const decomposed = "ハ\u309A";
     const composed = "パ";
-    expect(toTagName(decomposed)).toStrictEqual(toTagName(composed));
+    expect(normalizeTagNameParts(decomposed)).toStrictEqual(
+      normalizeTagNameParts(composed)
+    );
   });
 
   test("does not treat fullwidth Latin as the same name", () => {
-    expect(toTagName("Ｒｅａｃｔ").normalized).not.toBe(
-      toTagName("React").normalized
+    expect(normalizeTagNameParts("Ｒｅａｃｔ").normalized).not.toBe(
+      normalizeTagNameParts("React").normalized
     );
   });
 });

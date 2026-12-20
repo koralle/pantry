@@ -12,6 +12,18 @@ const failureErrors: Record<UpdateBookmarkFailureCode, BookmarkEditorError> = {
   "bookmark-not-found": {
     form: { summary: "このブックマークは見つかりません" },
   },
+  "bookmark-version-conflict": {
+    form: {
+      summary:
+        "別の場所で更新されています。「最新を読み込む」を押すと、入力中の内容は失われます",
+    },
+  },
+  "duplicate-tag": {
+    form: {
+      fields: { tags: "同じタグが重複して指定されています" },
+      summary: "同じタグが重複して指定されています",
+    },
+  },
   "duplicate-url": {
     form: {
       fields: { url: "この URL は既に登録されています" },
