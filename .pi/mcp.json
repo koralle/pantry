@@ -40,6 +40,10 @@
     "context7": {
       "url": "https://mcp.context7.com/mcp",
       "exposure": "direct"
+    },
+    "ui-pocket": {
+      "url": "https://www.ui-pocket.com/api/mcp",
+      "description": "UI Pocket — UIデザインギャラリー（アプリUIの参考例の検索）"
     }
   }
 }
