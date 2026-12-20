@@ -2,8 +2,6 @@ import { css, cva } from "styled-system/css";
 
 export const listInner = css({
   inlineSize: "100%",
-  marginInline: "auto",
-  maxInlineSize: "[68rem]",
   paddingInline: { base: "3", md: "6" },
 });
 
@@ -12,8 +10,6 @@ export const listHead = css({
   columnGap: "3",
   display: "flex",
   inlineSize: "100%",
-  marginInline: "auto",
-  maxInlineSize: "[68rem]",
   paddingBlockEnd: { base: "2.5", md: "3" },
   paddingBlockStart: { base: "3.5", md: "5" },
   paddingInline: { base: "3", md: "6" },
@@ -143,8 +139,6 @@ export const hintBarInner = css({
   display: "flex",
   flexWrap: "wrap",
   inlineSize: "100%",
-  marginInline: "auto",
-  maxInlineSize: "[68rem]",
   paddingInline: "6",
   rowGap: "1.5",
 });
@@ -169,8 +163,6 @@ export const cardGrid = css({
   inlineSize: "100%",
   listStyle: "none",
   marginBlock: "0",
-  marginInline: "auto",
-  maxInlineSize: "[68rem]",
   paddingBlockEnd: "4",
   paddingBlockStart: "0.5",
   paddingInline: "6",
@@ -307,8 +299,6 @@ export const rowsMobileOnly = css({
 
 export const rowsWrap = css({
   inlineSize: "100%",
-  marginInline: "auto",
-  maxInlineSize: "[68rem]",
   paddingInline: { base: "3", md: "6" },
 });
 
@@ -349,12 +339,12 @@ export const rows = css({
 
 export const rowArticle = cva({
   base: {
-    alignItems: { base: "flex-start", md: "center" },
+    alignItems: "flex-start",
     color: "fg.default",
     columnGap: "3",
     display: "grid",
     gridTemplateColumns: "auto minmax(0, 1fr) auto",
-    paddingBlock: { base: "3", md: "2.5" },
+    paddingBlock: { base: "3", md: "3.5" },
     paddingInline: { base: "3.5", md: "4" },
     position: "relative",
     transitionDuration: "hover",
@@ -393,13 +383,29 @@ export const rowTile = css({
   paddingBlockStart: { base: "0.5", md: "0" },
 });
 
+/** タイトル → タグとメタ情報の2段。横並びに潰さずに各行を読ませる。 */
 export const rowContent = css({
-  alignItems: { base: "stretch", md: "center" },
-  columnGap: "3",
+  alignItems: "stretch",
   display: "flex",
-  flexDirection: { base: "column", md: "row" },
+  flexDirection: "column",
   minInlineSize: "0",
   rowGap: "1.5",
+});
+
+/** タグとメタ情報の段。md 以上では幅いっぱいに左右へ振り分ける。 */
+export const rowFoot = css({
+  alignItems: "flex-start",
+  columnGap: "3",
+  display: "flex",
+  flexDirection: "column",
+  minInlineSize: "0",
+  rowGap: "1.5",
+  md: {
+    alignItems: "center",
+    flexDirection: "row",
+    flexWrap: "wrap",
+    rowGap: "1",
+  },
 });
 
 export const rowTitleWrap = css({
@@ -417,12 +423,6 @@ export const rowPrimaryLink = css({
   lineClamp: 2,
   lineHeight: "1.4",
   textDecoration: "none",
-  md: {
-    display: "block",
-    overflow: "hidden",
-    textOverflow: "ellipsis",
-    whiteSpace: "nowrap",
-  },
   _after: {
     content: '""',
     inset: "0",
@@ -438,10 +438,6 @@ export const rowTags = css({
   columnGap: "1.5",
   display: "flex",
   flexWrap: "wrap",
-  md: {
-    flexShrink: "0",
-    order: "2",
-  },
   rowGap: "1",
 });
 
@@ -467,7 +463,7 @@ export const rowMetaLine = css({
   md: {
     flexShrink: "0",
     justifyContent: "flex-end",
-    order: "3",
+    marginInlineStart: "auto",
   },
 });
 
@@ -476,9 +472,6 @@ export const rowDomain = css({
   overflow: "hidden",
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
-  md: {
-    maxInlineSize: "[12rem]",
-  },
 });
 
 export const rowMetaSep = css({
@@ -681,7 +674,7 @@ export const skeletonRow = css({
   paddingBlock: "2.5",
   paddingInline: { base: "3.5", md: "4" },
   md: {
-    minBlockSize: "[3rem]",
+    minBlockSize: "[4rem]",
   },
 });
 

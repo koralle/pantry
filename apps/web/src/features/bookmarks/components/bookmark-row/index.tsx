@@ -10,6 +10,7 @@ import {
   rowContent,
   rowDate,
   rowDomain,
+  rowFoot,
   rowMetaLine,
   rowMetaSep,
   rowPrimaryLink,
@@ -78,23 +79,25 @@ export const BookmarkRow = ({
             {title}
           </Link>
         </div>
-        {visibleTags.length > 0 ? (
-          <div className={rowTags}>
-            {visibleTags.map((tag) => (
-              <TagChip key={tag.name} name={tag.name} />
-            ))}
-            {overflowCount > 0 ? (
-              <span className={rowTagOverflow}>+{overflowCount}</span>
-            ) : null}
+        <div className={rowFoot}>
+          {visibleTags.length > 0 ? (
+            <div className={rowTags}>
+              {visibleTags.map((tag) => (
+                <TagChip key={tag.name} name={tag.name} />
+              ))}
+              {overflowCount > 0 ? (
+                <span className={rowTagOverflow}>+{overflowCount}</span>
+              ) : null}
+            </div>
+          ) : null}
+          <div className={rowMetaLine}>
+            <span className={rowDomain}>{domain}</span>
+            <span aria-hidden className={rowMetaSep}>
+              ·
+            </span>
+            <span className={rowDate}>{dateLabel}</span>
+            {starred ? <StarMark /> : null}
           </div>
-        ) : null}
-        <div className={rowMetaLine}>
-          <span className={rowDomain}>{domain}</span>
-          <span aria-hidden className={rowMetaSep}>
-            ·
-          </span>
-          <span className={rowDate}>{dateLabel}</span>
-          {starred ? <StarMark /> : null}
         </div>
       </div>
       {url !== undefined && url !== "" ? (

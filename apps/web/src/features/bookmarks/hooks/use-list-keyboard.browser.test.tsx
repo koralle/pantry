@@ -98,6 +98,16 @@ describe("useListKeyboard (browser)", () => {
     await page.viewport(1280, 800);
     const screen = await render(<Harness cards />);
 
+    // 列数は画面幅とグリッドの指定で変わるため、実測した列数で期待値を作る。
+    const grid = document.querySelector<HTMLElement>("[data-card-grid]");
+    if (grid === null) {
+      throw new Error("カードグリッドが描画されていません");
+    }
+    const columns = window
+      .getComputedStyle(grid)
+      .gridTemplateColumns.split(/\s+/u).length;
+    expect(columns).toBeGreaterThan(1);
+
     await userEvent.keyboard("j");
     await expect
       .element(screen.getByTestId("selected"))
@@ -106,7 +116,7 @@ describe("useListKeyboard (browser)", () => {
     await userEvent.keyboard("j");
     await expect
       .element(screen.getByTestId("selected"))
-      .toHaveTextContent("id-3");
+      .toHaveTextContent(IDS[columns] ?? "none");
   });
 
   test("Escape で選択を解除する", async () => {
