@@ -3,6 +3,7 @@ import { formatDate } from "@pantry/utils/date";
 import { domainOf } from "@pantry/utils/url";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, Pencil } from "lucide-react";
+import { Fragment } from "react";
 
 import { CopyButton } from "../../../shared/components/copy-button";
 import { FaviconTile } from "../../../shared/components/favicon-tile";
@@ -11,14 +12,19 @@ import { TagChip } from "../../../shared/components/tag-chip";
 import {
   backlink,
   detailActs,
-  detailActsSpacer,
   detailBacklinkRow,
-  detailCard,
-  detailDates,
+  detailDanger,
+  detailDangerDescription,
+  detailDangerHeading,
+  detailDangerText,
+  detailDateValue,
   detailDomain,
+  detailMetaLabel,
+  detailMetaList,
+  detailMetaRow,
+  detailMetaValue,
   detailNote,
-  detailNoteHeading,
-  detailNoteSection,
+  detailNoteLink,
   detailPage,
   detailTags,
   detailTitle,
@@ -33,8 +39,42 @@ import {
   buildListBackSearch,
   detailSearchFromList,
 } from "../../navigation/lib/bookmark-search-builders";
+import { splitNoteLinks } from "../lib/note-links";
 import { BookmarkDeleteDialog } from "./bookmark-delete-dialog";
 import { BookmarkFavoriteToggle } from "./bookmark-favorite-toggle";
+
+const NoteBody = ({ note }: { readonly note: string }) => (
+  <p className={detailNote}>
+    {splitNoteLinks(note).map((part) =>
+      part.isUrl ? (
+        <a
+          className={detailNoteLink}
+          href={part.text}
+          key={part.key}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {part.text}
+        </a>
+      ) : (
+        <Fragment key={part.key}>{part.text}</Fragment>
+      )
+    )}
+  </p>
+);
+
+const MetaRow = ({
+  label,
+  children,
+}: {
+  readonly children: React.ReactNode;
+  readonly label: string;
+}) => (
+  <div className={detailMetaRow}>
+    <span className={detailMetaLabel}>{label}</span>
+    <div className={detailMetaValue}>{children}</div>
+  </div>
+);
 
 export const BookmarkDetailContent = ({
   bookmark,
@@ -54,7 +94,7 @@ export const BookmarkDetailContent = ({
       </div>
 
       <div className={detailWrap}>
-        <article className={detailCard}>
+        <article>
           <div className={detailTop}>
             <FaviconTile domain={domain} size="lg" />
             <span className={detailDomain}>{domain}</span>
@@ -65,49 +105,6 @@ export const BookmarkDetailContent = ({
           </div>
 
           <h1 className={detailTitle}>{bookmark.title}</h1>
-
-          <div className={detailUrlRow}>
-            <a
-              className={detailUrl}
-              href={bookmark.url}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <ArrowUpRight aria-hidden className={detailUrlIcon} size={14} />
-              <span>{bookmark.url}</span>
-            </a>
-            <CopyButton
-              announcement="URLをコピーしました"
-              label="URLをコピー"
-              value={bookmark.url}
-            />
-          </div>
-
-          {bookmark.tagNames.length > 0 ? (
-            <div className={detailTags}>
-              {bookmark.tagNames.map((name) => (
-                <Link
-                  key={name}
-                  search={buildListBackSearch([name], listSearch)}
-                  to="/bookmarks"
-                >
-                  <TagChip name={name} />
-                </Link>
-              ))}
-            </div>
-          ) : null}
-
-          {bookmark.note === null ? null : (
-            <section className={detailNoteSection}>
-              <h2 className={detailNoteHeading}>メモ</h2>
-              <p className={detailNote}>{bookmark.note}</p>
-            </section>
-          )}
-
-          <div className={detailDates}>
-            <span>作成 {formatDate(bookmark.createdAt)}</span>
-            <span>更新 {formatDate(bookmark.updatedAt)}</span>
-          </div>
 
           <div className={detailActs}>
             <a
@@ -126,7 +123,73 @@ export const BookmarkDetailContent = ({
             >
               <Pencil aria-hidden size={14} /> 編集
             </Link>
-            <span aria-hidden className={detailActsSpacer} />
+          </div>
+
+          <div className={detailMetaList}>
+            <MetaRow label="URL">
+              <div className={detailUrlRow}>
+                <a
+                  className={detailUrl}
+                  href={bookmark.url}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <ArrowUpRight
+                    aria-hidden
+                    className={detailUrlIcon}
+                    size={14}
+                  />
+                  <span>{bookmark.url}</span>
+                </a>
+                <CopyButton
+                  announcement="URLをコピーしました"
+                  label="URLをコピー"
+                  value={bookmark.url}
+                />
+              </div>
+            </MetaRow>
+
+            {bookmark.tagNames.length > 0 ? (
+              <MetaRow label="タグ">
+                <div className={detailTags}>
+                  {bookmark.tagNames.map((name) => (
+                    <Link
+                      key={name}
+                      search={buildListBackSearch([name], listSearch)}
+                      to="/bookmarks"
+                    >
+                      <TagChip name={name} />
+                    </Link>
+                  ))}
+                </div>
+              </MetaRow>
+            ) : null}
+
+            {bookmark.note === null ? null : (
+              <MetaRow label="メモ">
+                <NoteBody note={bookmark.note} />
+              </MetaRow>
+            )}
+
+            <MetaRow label="作成">
+              <span className={detailDateValue}>
+                {formatDate(bookmark.createdAt)}
+              </span>
+            </MetaRow>
+            <MetaRow label="更新">
+              <span className={detailDateValue}>
+                {formatDate(bookmark.updatedAt)}
+              </span>
+            </MetaRow>
+          </div>
+
+          <div className={detailDanger}>
+            <div className={detailDangerText}>
+              <h2 className={detailDangerHeading}>このブックマークを削除</h2>
+              <p className={detailDangerDescription}>
+                一覧から削除します。元に戻すことはできません。
+              </p>
+            </div>
             <BookmarkDeleteDialog bookmark={bookmark} listSearch={listSearch} />
           </div>
         </article>

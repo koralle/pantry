@@ -23,7 +23,7 @@ export const detailCenter = css({
 export const detailFlashRow = css({
   inlineSize: "100%",
   marginInline: "auto",
-  maxInlineSize: "[42rem]",
+  maxInlineSize: "[48rem]",
   paddingBlockStart: "3",
   paddingInline: { base: "4", md: "6" },
 });
@@ -31,7 +31,7 @@ export const detailFlashRow = css({
 export const detailBacklinkRow = css({
   inlineSize: "100%",
   marginInline: "auto",
-  maxInlineSize: "[42rem]",
+  maxInlineSize: "[48rem]",
   paddingBlockStart: { base: "3", md: "5" },
   paddingInline: { base: "4", md: "6" },
 });
@@ -64,20 +64,9 @@ export const backlink = css({
 export const detailWrap = css({
   inlineSize: "100%",
   marginInline: "auto",
-  maxInlineSize: "[42rem]",
+  maxInlineSize: "[48rem]",
   paddingBlock: { base: "3.5", md: "5" },
   paddingInline: { base: "4", md: "6" },
-});
-
-export const detailCard = css({
-  background: "bg.surface",
-  borderColor: "border.default",
-  borderRadius: "sheet",
-  borderStyle: "solid",
-  borderWidth: "thin",
-  boxShadow: "card",
-  inlineSize: "100%",
-  padding: { base: "5", md: "7" },
 });
 
 export const detailTop = css({
@@ -98,27 +87,62 @@ export const detailDomain = css({
 
 export const detailTitle = css({
   color: "fg.default",
-  fontSize: { base: "lg", md: "3xl" },
+  fontSize: { base: "xl", md: "3xl" },
   fontWeight: "bold",
   letterSpacing: "tight",
   lineHeight: "1.35",
-  marginBlockStart: "4",
+  marginBlockStart: "5",
   textWrap: "balance",
+});
+
+/** タイトル直下の主アクション（サイトを開く / 編集）。 */
+export const detailActs = css({
+  columnGap: "2.5",
+  display: "flex",
+  flexWrap: "wrap",
+  marginBlockStart: "5",
+  rowGap: "2.5",
+});
+
+/** URL / タグ / メモ / 作成 / 更新のラベル+値リスト。上の罫線で区切る。 */
+export const detailMetaList = css({
+  borderBlockStartColor: "border.default",
+  borderBlockStartStyle: "solid",
+  borderBlockStartWidth: "thin",
+  margin: "0",
+  marginBlockStart: "7",
+});
+
+export const detailMetaRow = css({
+  borderBlockEndColor: "border.default",
+  borderBlockEndStyle: "solid",
+  borderBlockEndWidth: "thin",
+  columnGap: "6",
+  display: "flex",
+  flexDirection: { base: "column", md: "row" },
+  paddingBlock: "3.5",
+  rowGap: "1.5",
+});
+
+export const detailMetaLabel = css({
+  color: "fg.muted",
+  flexShrink: "0",
+  fontSize: "sm",
+  fontWeight: "medium",
+  inlineSize: { md: "[6rem]" },
+  paddingBlockStart: { md: "0.5" },
+});
+
+export const detailMetaValue = css({
+  flex: "1",
+  margin: "0",
+  minInlineSize: "0",
 });
 
 export const detailUrlRow = css({
   alignItems: "flex-start",
-  background: "accent.hover",
-  borderColor: "border.accent",
-  borderRadius: "box",
-  borderStyle: "solid",
-  borderWidth: "thin",
   columnGap: "2",
   display: "flex",
-  justifyContent: "space-between",
-  marginBlockStart: "3.5",
-  paddingBlock: "2",
-  paddingInline: "3",
 });
 
 export const detailUrl = css({
@@ -133,24 +157,22 @@ export const detailUrl = css({
   display: "inline-flex",
   flex: "1",
   fontFamily: "mono",
-  fontSize: "xs",
+  fontSize: "sm",
   lineHeight: "body",
   minInlineSize: "0",
-  paddingBlock: "1",
   textDecoration: "none",
   wordBreak: "break-all",
 });
 
 export const detailUrlIcon = css({
   flexShrink: "0",
-  marginBlockStart: "0.5",
+  marginBlockStart: "1",
 });
 
 export const detailTags = css({
   columnGap: "1.5",
   display: "flex",
   flexWrap: "wrap",
-  marginBlockStart: "4",
   rowGap: "1.5",
   "& a": {
     display: "inline-flex",
@@ -158,72 +180,60 @@ export const detailTags = css({
   },
 });
 
-export const detailNoteSection = css({
-  marginBlockStart: "5",
-});
-
-export const detailNoteHeading = css({
-  color: "fg.muted",
-  fontSize: "2xs",
-  fontWeight: "semibold",
-  letterSpacing: "wide",
-  margin: "0",
-  marginBlockEnd: "1.5",
-});
-
 export const detailNote = css({
-  background: "surface.muted",
-  borderColor: "border.default",
-  borderRadius: "box",
-  borderStyle: "solid",
-  borderWidth: "thin",
   color: "fg.default",
-  fontSize: "sm",
+  fontSize: { base: "sm", md: "base" },
   lineHeight: "relaxed",
   margin: "0",
-  paddingBlock: "3",
-  paddingInline: "3.5",
   whiteSpace: "pre-wrap",
+  wordBreak: "break-word",
 });
 
-export const detailDates = css({
-  borderBlockStartColor: "border.default",
+export const detailNoteLink = css({
+  color: "accent.solid",
+  textDecoration: "underline",
+  textUnderlineOffset: "0.2em",
+  wordBreak: "break-all",
+});
+
+export const detailDateValue = css({
+  color: "fg.default",
+  fontFamily: "mono",
+  fontSize: "sm",
+});
+
+/** 削除を主アクションから分離する危険ゾーン。 */
+export const detailDanger = css({
+  alignItems: { base: "flex-start", md: "center" },
+  borderBlockStartColor: "border.danger",
   borderBlockStartStyle: "solid",
   borderBlockStartWidth: "thin",
-  color: "fg.muted",
   columnGap: "4",
   display: "flex",
-  flexWrap: "wrap",
-  fontFamily: "mono",
-  fontSize: "2xs",
-  marginBlockStart: "5",
-  paddingBlockStart: "3.5",
-  rowGap: "1",
+  flexDirection: { base: "column", md: "row" },
+  justifyContent: "space-between",
+  marginBlockStart: "8",
+  paddingBlockStart: "5",
+  rowGap: "3",
 });
 
-export const detailActs = css({
-  columnGap: "2.5",
-  display: "flex",
-  flexDirection: "column",
-  marginBlockStart: "5",
-  rowGap: "2.5",
-  md: {
-    flexDirection: "row",
-  },
-  "& > *": {
-    inlineSize: "100%",
-    md: {
-      inlineSize: "auto",
-    },
-  },
+export const detailDangerText = css({
+  minInlineSize: "0",
 });
 
-export const detailActsSpacer = css({
-  display: "none",
-  md: {
-    display: "block",
-    flex: "1",
-  },
+export const detailDangerHeading = css({
+  color: "danger.solid",
+  fontSize: "sm",
+  fontWeight: "semibold",
+  margin: "0",
+});
+
+export const detailDangerDescription = css({
+  color: "fg.muted",
+  fontSize: "xs",
+  lineHeight: "body",
+  margin: "0",
+  marginBlockStart: "1",
 });
 
 /** お気に入りトグル。オフは輪郭スター、オンは塗りの amber。 */

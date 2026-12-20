@@ -2,17 +2,13 @@ import { css } from "styled-system/css";
 import { visuallyHidden } from "styled-system/patterns";
 
 import {
-  detailCard,
+  detailMetaList,
+  detailMetaRow,
   detailPage,
+  detailTop,
   detailWrap,
 } from "../../../shared/styles/detail";
 import { skeletonBar } from "../../../shared/styles/feedback";
-
-const skeletonHead = css({
-  alignItems: "center",
-  columnGap: "3",
-  display: "flex",
-});
 
 const skeletonIcon = css({
   blockSize: "8",
@@ -27,50 +23,68 @@ const skeletonDomainBar = css({
 });
 
 const skeletonTitleBar1 = css({
-  blockSize: "5",
+  blockSize: "6",
   inlineSize: "85%",
-  marginBlockStart: "4",
+  marginBlockStart: "5",
 });
 
 const skeletonTitleBar2 = css({
-  blockSize: "5",
-  inlineSize: "55%",
-  marginBlockStart: "2",
-});
-
-const skeletonUrlBar = css({
-  blockSize: "9",
-  inlineSize: "100%",
-  marginBlockStart: "4",
-});
-
-const skeletonTagsRow = css({
-  columnGap: "2",
-  display: "flex",
-  marginBlockStart: "4",
-});
-
-const skeletonTagPill = css({
   blockSize: "6",
-  borderRadius: "full",
-  inlineSize: "16",
+  inlineSize: "55%",
+  marginBlockStart: "2.5",
+});
+
+const skeletonActsRow = css({
+  columnGap: "2.5",
+  display: "flex",
+  marginBlockStart: "5",
+});
+
+const skeletonActPill = css({
+  blockSize: "9",
+  borderRadius: "box",
+  inlineSize: "32",
+});
+
+const skeletonActPillSecondary = css({
+  blockSize: "9",
+  borderRadius: "box",
+  inlineSize: "24",
+});
+
+const skeletonMetaBar = css({
+  blockSize: "4",
+  inlineSize: "70%",
+});
+
+const skeletonMetaBarShort = css({
+  blockSize: "4",
+  inlineSize: "40%",
 });
 
 export const BookmarkDetailSkeleton = () => (
   <div aria-busy="true" className={detailPage}>
     <output className={visuallyHidden()}>ブックマークを読み込み中…</output>
     <div aria-hidden className={detailWrap}>
-      <div className={detailCard}>
-        <div className={skeletonHead}>
-          <span className={`${skeletonBar} ${skeletonIcon}`} />
-          <span className={`${skeletonBar} ${skeletonDomainBar}`} />
+      <div className={detailTop}>
+        <span className={`${skeletonBar} ${skeletonIcon}`} />
+        <span className={`${skeletonBar} ${skeletonDomainBar}`} />
+      </div>
+      <div className={`${skeletonBar} ${skeletonTitleBar1}`} />
+      <div className={`${skeletonBar} ${skeletonTitleBar2}`} />
+      <div className={skeletonActsRow}>
+        <span className={`${skeletonBar} ${skeletonActPill}`} />
+        <span className={`${skeletonBar} ${skeletonActPillSecondary}`} />
+      </div>
+      <div className={detailMetaList}>
+        <div className={detailMetaRow}>
+          <span className={`${skeletonBar} ${skeletonMetaBar}`} />
         </div>
-        <div className={`${skeletonBar} ${skeletonTitleBar1}`} />
-        <div className={`${skeletonBar} ${skeletonTitleBar2}`} />
-        <div className={`${skeletonBar} ${skeletonUrlBar}`} />
-        <div className={skeletonTagsRow}>
-          <span className={`${skeletonBar} ${skeletonTagPill}`} />
-          <span className={`${skeletonBar} ${skeletonTagPill}`} />
+        <div className={detailMetaRow}>
+          <span className={`${skeletonBar} ${skeletonMetaBarShort}`} />
+        </div>
+        <div className={detailMetaRow}>
+          <span className={`${skeletonBar} ${skeletonMetaBar}`} />
         </div>
       </div>
     </div>
