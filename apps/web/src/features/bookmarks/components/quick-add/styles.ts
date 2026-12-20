@@ -8,7 +8,7 @@ export const qaCard = css({
   alignSelf: "flex-start",
   background: "bg.surface",
   borderColor: "border.default",
-  borderRadius: "[1rem]",
+  borderRadius: "[1.25rem]",
   borderStyle: "solid",
   borderWidth: "thin",
   boxShadow: "card",

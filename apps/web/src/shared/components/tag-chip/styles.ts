@@ -2,7 +2,7 @@ import { cva } from "styled-system/css";
 
 export const tagChip = cva({
   base: {
-    background: "surface.muted",
+    background: "surface.tag",
     borderColor: "border.default",
     borderRadius: "full",
     borderStyle: "solid",
@@ -29,7 +29,7 @@ export const tagChip = cva({
         cursor: "default",
         display: "inline-flex",
         fontSize: "2xs",
-        fontWeight: "medium",
+        fontWeight: "semibold",
         lineHeight: "tight",
         minBlockSize: "0",
         paddingBlock: "1",

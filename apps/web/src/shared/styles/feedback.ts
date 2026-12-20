@@ -30,8 +30,10 @@ export const spinner = css({
 });
 
 export const stateBox = css({
+  background: "bg.surface",
   borderColor: "border.default",
-  borderRadius: "box",
+  borderRadius: "sheet",
+  boxShadow: "surface",
   borderStyle: "solid",
   borderWidth: "thin",
   paddingBlock: "6",

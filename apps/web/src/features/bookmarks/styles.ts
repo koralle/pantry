@@ -21,7 +21,7 @@ export const listHead = css({
 
 export const listTitle = css({
   color: "fg.default",
-  fontSize: { base: "md", md: "lg" },
+  fontSize: { base: "lg", md: "3xl" },
   fontWeight: "bold",
   letterSpacing: "-0.015em",
   lineHeight: "tight",
@@ -30,14 +30,14 @@ export const listTitle = css({
 
 export const listSub = css({
   alignItems: "center",
-  background: "surface.muted",
+  background: "accent.subtle",
   borderRadius: "full",
-  color: "fg.muted",
+  color: "accent.solid",
   display: "inline-flex",
   flexShrink: "0",
   fontFamily: "mono",
   fontSize: "2xs",
-  fontWeight: "medium",
+  fontWeight: "semibold",
   paddingBlock: "0.5",
   paddingInline: "2",
 });
@@ -73,8 +73,8 @@ export const stateFill = css({
 
 export const segControl = css({
   background: "bg.surface",
-  borderColor: "border.control",
-  borderRadius: "box",
+  borderColor: "border.default",
+  borderRadius: "full",
   borderStyle: "solid",
   borderWidth: "thin",
   display: { base: "none", md: "flex" },
@@ -86,7 +86,7 @@ export const segControl = css({
 export const segItem = cva({
   base: {
     alignItems: "center",
-    borderRadius: "[0.3125rem]",
+    borderRadius: "full",
     color: "fg.muted",
     columnGap: "1.5",
     display: "inline-flex",
@@ -112,12 +112,12 @@ export const segItem = cva({
     on: {
       false: {},
       true: {
-        background: "fg.default",
-        color: "bg.canvas",
+        background: "accent.solid",
+        color: "accent.fg",
         "@media (hover: hover) and (pointer: fine)": {
           _hover: {
-            background: "fg.default",
-            color: "bg.canvas",
+            background: "accent.solidHover",
+            color: "accent.fg",
           },
         },
       },
@@ -126,7 +126,7 @@ export const segItem = cva({
 });
 
 export const hintBar = css({
-  background: "bg.surface",
+  background: "bg.canvas",
   borderBlockStartColor: "border.default",
   borderBlockStartStyle: "solid",
   borderBlockStartWidth: "thin",
@@ -205,7 +205,7 @@ export const cardSurface = cva({
     },
     "@media (hover: hover) and (pointer: fine)": {
       _hover: {
-        borderColor: "border.control",
+        borderColor: "border.accent",
         boxShadow: "cardHover",
       },
     },
@@ -529,8 +529,8 @@ export const externalActionLink = css({
 
 export const quickAddStrip = css({
   alignItems: "center",
-  background: "bg.surface",
-  borderColor: "border.control",
+  background: "accent.hover",
+  borderColor: "border.accent",
   borderRadius: "sheet",
   borderStyle: "dashed",
   borderWidth: "thin",
@@ -614,9 +614,9 @@ export const inboxSub = css({
 
 export const inboxAction = css({
   alignItems: "center",
-  background: "fg.default",
+  background: "accent.solid",
   borderRadius: "full",
-  color: "bg.canvas",
+  color: "accent.fg",
   columnGap: "1.5",
   display: { base: "none", md: "flex" },
   flexShrink: "0",

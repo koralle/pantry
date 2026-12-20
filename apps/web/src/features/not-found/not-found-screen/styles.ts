@@ -26,7 +26,7 @@ export const stateCode = css({
 /** モックの `.ic` — 囲みアイコン。`tone` で mute/danger を切り替える。 */
 export const stateIcon = css({
   alignItems: "center",
-  borderRadius: "sheet",
+  borderRadius: "full",
   display: "inline-flex",
   blockSize: "[3.25rem]",
   inlineSize: "[3.25rem]",
@@ -35,12 +35,12 @@ export const stateIcon = css({
 });
 
 export const stateIconMute = css({
-  background: "bg.surface",
-  borderColor: "border.default",
+  background: "accent.subtle",
+  borderColor: "border.accent",
   borderStyle: "solid",
   borderWidth: "thin",
   boxShadow: "surface",
-  color: "fg.muted",
+  color: "accent.solid",
 });
 
 export const stateIconDanger = css({

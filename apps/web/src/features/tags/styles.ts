@@ -30,7 +30,7 @@ export const tagsHeadRow = css({
 
 export const tagsTitle = css({
   color: "fg.default",
-  fontSize: { base: "md", md: "lg" },
+  fontSize: { base: "lg", md: "3xl" },
   fontWeight: "bold",
   letterSpacing: "tight",
   margin: "0",
@@ -38,13 +38,13 @@ export const tagsTitle = css({
 
 export const tagsCount = css({
   alignItems: "center",
-  background: "surface.muted",
+  background: "accent.subtle",
   borderRadius: "full",
-  color: "fg.muted",
+  color: "accent.solid",
   display: "inline-flex",
   fontFamily: "mono",
   fontSize: "2xs",
-  fontWeight: "medium",
+  fontWeight: "semibold",
   paddingBlock: "0.5",
   paddingInline: "2",
 });
@@ -84,7 +84,7 @@ export const tagSearchBox = css({
   alignItems: "center",
   background: "bg.surface",
   borderColor: "border.control",
-  borderRadius: "box",
+  borderRadius: "full",
   borderStyle: "solid",
   borderWidth: "thin",
   columnGap: "2",

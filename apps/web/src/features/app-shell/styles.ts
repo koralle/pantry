@@ -7,7 +7,8 @@ import { css, cva } from "styled-system/css";
 
 export const topbar = css({
   alignItems: "center",
-  background: "bg.surface",
+  backdropFilter: "blur(12px)",
+  background: "bg.surfaceTranslucent",
   borderBlockEndColor: "border.default",
   borderBlockEndStyle: "solid",
   borderBlockEndWidth: "thin",
@@ -66,7 +67,7 @@ export const wordmarkBadge = css({
   background:
     "linear-gradient(150deg, token(colors.pantry.brandStart), token(colors.pantry.brandEnd))",
   blockSize: "[1.75rem]",
-  borderRadius: "box",
+  borderRadius: "full",
   color: "white",
   display: "inline-flex",
   flexShrink: "0",
@@ -93,7 +94,8 @@ export const workbenchScreen = css({
  */
 export const workbenchBar = css({
   alignItems: "center",
-  background: "bg.surface",
+  backdropFilter: "blur(12px)",
+  background: "bg.surfaceTranslucent",
   borderBlockEndColor: "border.default",
   borderBlockEndStyle: "solid",
   borderBlockEndWidth: "thin",
@@ -168,7 +170,7 @@ export const shellBody = css({
 });
 
 export const rail = css({
-  background: "bg.surface",
+  background: "surface.rail",
   borderInlineEndColor: "border.default",
   borderInlineEndStyle: "solid",
   borderInlineEndWidth: "thin",
@@ -195,7 +197,7 @@ export const railItem = cva({
       },
     },
     alignItems: "center",
-    borderRadius: "[0.5rem]",
+    borderRadius: "full",
     color: "fg.muted",
     columnGap: "2.5",
     display: "flex",
@@ -315,7 +317,8 @@ export const shellMain = css({
 
 export const bottomTabs = css({
   alignItems: "center",
-  background: "bg.surface",
+  backdropFilter: "blur(12px)",
+  background: "bg.surfaceTranslucent",
   borderBlockStartColor: "border.default",
   borderBlockStartStyle: "solid",
   borderBlockStartWidth: "thin",
@@ -363,6 +366,8 @@ export const tabItem = cva({
     active: {
       false: {},
       true: {
+        background: "accent.subtle",
+        borderRadius: "full",
         color: "accent.solid",
         fontWeight: "bold",
       },
@@ -379,7 +384,7 @@ export const fab = css({
   alignItems: "center",
   background: "accent.solid",
   blockSize: "[3rem]",
-  borderColor: "bg.surface",
+  borderColor: "bg.canvas",
   borderRadius: "full",
   borderStyle: "solid",
   borderWidth: "thick",
