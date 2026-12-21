@@ -45,6 +45,7 @@ export const TagPickerPanel = ({
   onRequestClose,
 }: TagPickerPanelProps) => {
   const listRef = useRef<HTMLDivElement | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const lastCompositionEndAtRef = useRef<number | null>(null);
   const selectedIds = new Set(selectedTags.map((tag) => tag.id));
@@ -55,10 +56,32 @@ export const TagPickerPanel = ({
     tagsReady,
   });
 
-  const isImeComposing = (event: KeyboardEvent<HTMLInputElement>): boolean =>
+  const isImeComposing = (event: KeyboardEvent): boolean =>
     event.nativeEvent.isComposing ||
     (lastCompositionEndAtRef.current !== null &&
       Math.abs(event.timeStamp - lastCompositionEndAtRef.current) < 50);
+
+  /**
+   * Escape の閉じる処理はパネルで 1 か所に持つ。候補リストや検索欄など
+   * フォーカスの位置によらず閉じる（WAI-ARIA のダイアログは Escape で閉じる）。
+   * RAC の SearchField / ListBox が入力側で stopPropagation するため、
+   * React の合成イベントではなくネイティブの capture フェーズで拾う。
+   */
+  useEffect(() => {
+    const node = panelRef.current;
+    const handleKeyDown = (event: globalThis.KeyboardEvent): void => {
+      // IME 変換中の Escape は変換の取り消しなので素通しする。
+      if (event.key !== "Escape" || event.isComposing) {
+        return;
+      }
+      event.preventDefault();
+      onRequestClose();
+    };
+    node?.addEventListener("keydown", handleKeyDown, true);
+    return () => {
+      node?.removeEventListener("keydown", handleKeyDown, true);
+    };
+  }, [onRequestClose]);
 
   // ダイアログを開いたら検索欄へフォーカスする。autoFocus 属性は
   // markuplint が許さず、RAC の FocusScope は最初の要素（完了ボタン）を
@@ -81,13 +104,13 @@ export const TagPickerPanel = ({
   };
 
   return (
-    <div className={panel}>
+    <div className={panel} ref={panelRef}>
       <SearchField
         value={query}
         onChange={onQueryChange}
         aria-label="タグを検索"
       >
-        {/* キー処理は SearchField ではなく input に置く。Escape は RAC の
+        {/* キー処理は SearchField ではなく input に置く。Enter / ArrowDown は RAC の
             SearchField が input 側で握って stopPropagation するため、
             SearchField の onKeyDown には届かない。 */}
         <StyledInput
@@ -107,11 +130,6 @@ export const TagPickerPanel = ({
               if (canCreate && !isCreatingTag) {
                 onCreateTag(query);
               }
-              return;
-            }
-            if (event.key === "Escape") {
-              event.preventDefault();
-              onRequestClose();
               return;
             }
             if (event.key === "ArrowDown") {

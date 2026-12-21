@@ -1,5 +1,7 @@
 import { css } from "styled-system/css";
 
+import { forcedColorsFocusRing } from "../../shared/styles/forced-colors";
+
 /** タグ管理画面全体。shell main の中で縦スクロールを持つ。 */
 export const tagsPage = css({
   display: "flex",
@@ -78,6 +80,7 @@ export const tagSearchBox = css({
     },
   },
   _focusWithin: {
+    ...forcedColorsFocusRing,
     borderColor: "accent.solid",
     boxShadow: "accentRing",
   },

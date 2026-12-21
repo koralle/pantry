@@ -26,6 +26,7 @@ import { refreshAfterBookmarkMutation } from "../../../../features/bookmarks/lib
 import { createTagFromPickerAction } from "../../../../features/bookmarks/lib/tag-picker/create-tag-from-picker-action";
 import { bookmarkDetailSearchSchema } from "../../../../features/navigation/lib/bookmark-search";
 import { listSearchFromDetail } from "../../../../features/navigation/lib/bookmark-search-builders";
+import { pageTitle } from "../../../../features/navigation/lib/page-title";
 import { orpc } from "../../../../rpc/client/query";
 import { getRpcClient } from "../../../../rpc/client/runtime-client";
 import { createErrorFallback } from "../../../../shared/components/error-fallback";
@@ -119,6 +120,7 @@ export const Route = createFileRoute("/_protected/bookmarks/$id/edit")({
 
     return { kind: "ok" as const };
   },
+  head: () => pageTitle("ブックマークを編集"),
   component: RouteComponent,
 });
 

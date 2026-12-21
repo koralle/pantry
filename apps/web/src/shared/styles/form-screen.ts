@@ -1,5 +1,7 @@
 import { css, cva } from "styled-system/css";
 
+import { forcedColorsFocusRing } from "./forced-colors";
+
 /** フォームを中央の狭いカラムに置くラッパー。 */
 export const formWrap = css({
   display: "flex",
@@ -86,6 +88,7 @@ export const inputBox = cva({
       },
     },
     _focusWithin: {
+      ...forcedColorsFocusRing,
       borderColor: "accent.solid",
       boxShadow: "accentRing",
     },
@@ -192,6 +195,7 @@ export const tagInputBox = cva({
       },
     },
     _focusWithin: {
+      ...forcedColorsFocusRing,
       borderColor: "accent.solid",
       boxShadow: "accentRing",
     },

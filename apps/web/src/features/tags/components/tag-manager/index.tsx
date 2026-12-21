@@ -167,6 +167,7 @@ export const TagManagerScreen = ({
           <input
             aria-label="タグを検索"
             className={tagSearchInput}
+            name="tag-search"
             onChange={(event) => {
               setQuery(event.target.value);
             }}

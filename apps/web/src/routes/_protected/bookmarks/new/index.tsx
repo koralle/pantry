@@ -22,6 +22,7 @@ import { refreshAfterBookmarkMutation } from "../../../../features/bookmarks/lib
 import { createTagFromPickerAction } from "../../../../features/bookmarks/lib/tag-picker/create-tag-from-picker-action";
 import { bookmarkDetailSearchSchema } from "../../../../features/navigation/lib/bookmark-search";
 import { listSearchFromDetail } from "../../../../features/navigation/lib/bookmark-search-builders";
+import { pageTitle } from "../../../../features/navigation/lib/page-title";
 import { orpc } from "../../../../rpc/client/query";
 import { button } from "../../../../shared/components/styled-button/styles";
 import { formWrap } from "../../../../shared/styles/form-screen";
@@ -30,6 +31,7 @@ const fetchTitleAction = bookmarkTitleFetchAction;
 
 export const Route = createFileRoute("/_protected/bookmarks/new/")({
   validateSearch: bookmarkDetailSearchSchema,
+  head: () => pageTitle("ブックマークを登録"),
   component: RouteComponent,
 });
 

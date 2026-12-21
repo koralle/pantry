@@ -19,7 +19,9 @@ import {
   accountSectionHeading,
   accountTitle,
 } from "../../../features/auth/styles";
+import { ListShortcutSetting } from "../../../features/bookmarks/components/list-shortcut-setting";
 import { defaultBookmarkSearch } from "../../../features/navigation/lib/bookmark-search";
+import { pageTitle } from "../../../features/navigation/lib/page-title";
 import { StyledButton } from "../../../shared/components/styled-button";
 import { StyledLink } from "../../../shared/components/styled-link";
 
@@ -27,6 +29,7 @@ export const Route = createFileRoute("/_protected/settings/")({
   loader: async ({ context }) => ({
     user: context.user,
   }),
+  head: () => pageTitle("アカウント"),
   component: RouteComponent,
 });
 
@@ -70,6 +73,13 @@ function RouteComponent() {
 
           <section className={accountSection}>
             <PasskeySettings />
+          </section>
+
+          <section className={accountSection}>
+            <h2 className={accountSectionHeading}>キーボード操作</h2>
+            <div className={accountSectionBody}>
+              <ListShortcutSetting />
+            </div>
           </section>
 
           <section className={accountSection}>

@@ -7,9 +7,11 @@ import { Layout } from "../../../app/layout";
 import { SideBar } from "../../../app/sidebar";
 import { BottomTabs } from "../../../features/app-shell/components/bottom-tabs";
 import { BookmarkList } from "../../../features/bookmarks/components/bookmark-list-screen";
+import { bookmarkListTitle } from "../../../features/bookmarks/lib/list/bookmark-list-title";
 import { bookmarkListQueryOptions } from "../../../features/bookmarks/lib/queries/bookmark-list-query-options";
 import { listColumn } from "../../../features/bookmarks/styles";
 import { validateBookmarkSearch } from "../../../features/navigation/lib/bookmark-search";
+import { pageTitle } from "../../../features/navigation/lib/page-title";
 import { PantryMotion } from "../../../shared/components/pantry-motion";
 
 export const Route = createFileRoute("/_protected/bookmarks/")({
@@ -20,6 +22,8 @@ export const Route = createFileRoute("/_protected/bookmarks/")({
       .infiniteQuery(bookmarkListQueryOptions(deps))
       .catch(noop);
   },
+  // 一覧は view とタグ絞り込みで中身が変わるので、絞り込み後の見出しを title にする。
+  head: ({ match }) => pageTitle(bookmarkListTitle(match.search)),
   component: RouteComponent,
   errorComponent: BookmarkPageFallbackComponent,
 });
