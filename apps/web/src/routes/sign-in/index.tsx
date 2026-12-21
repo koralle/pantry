@@ -9,6 +9,7 @@ import { SignInWithEmailAndPasswordForm } from "../../features/auth/components/s
 import { useEmailSignIn } from "../../features/auth/hooks/use-email-sign-in";
 import { usePasskeySignIn } from "../../features/auth/hooks/use-passkey-sign-in";
 import { isInternalPath } from "../../features/auth/lib/is-internal-path";
+import { pageTitle } from "../../features/navigation/lib/page-title";
 
 const internalRedirectSchema = v.pipe(v.string(), v.check(isInternalPath));
 
@@ -18,6 +19,7 @@ const searchSchema = v.object({
 
 export const Route = createFileRoute("/sign-in/")({
   validateSearch: (search) => v.parse(searchSchema, search),
+  head: () => pageTitle("ログイン"),
   component: RouteComponent,
 });
 

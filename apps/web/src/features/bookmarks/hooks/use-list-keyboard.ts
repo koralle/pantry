@@ -11,6 +11,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 import type { BookmarkDetailSearch } from "../../navigation/lib/bookmark-search";
+import { isListShortcutEnabled } from "../lib/list/shortcut-preference";
 
 const CARD_GRID_COLUMNS = 3;
 const DESKTOP_QUERY = "(min-width: 48em)";
@@ -84,6 +85,10 @@ export const useListKeyboard = ({
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) {
+        return;
+      }
+      // 文字キーのショートカットは設定で止められる（WCAG 2.1.4）。
+      if (!isListShortcutEnabled()) {
         return;
       }
       if (isEditableTarget(event.target) || isShortcutBlocked(event.target)) {

@@ -19,6 +19,7 @@ import { BookmarkDetailSkeleton } from "../../../../features/bookmarks/component
 import { bookmarkDetailQueryOptions } from "../../../../features/bookmarks/lib/queries/bookmark-detail-query-options";
 import { bookmarkDetailSearchSchema } from "../../../../features/navigation/lib/bookmark-search";
 import { listSearchFromDetail } from "../../../../features/navigation/lib/bookmark-search-builders";
+import { pageTitle } from "../../../../features/navigation/lib/page-title";
 import { StyledLink } from "../../../../shared/components/styled-link";
 import { UiEmpty } from "../../../../shared/components/ui-empty";
 import { UiError } from "../../../../shared/components/ui-error";
@@ -79,6 +80,7 @@ export const Route = createFileRoute("/_protected/bookmarks/$id/")({
 
     return {};
   },
+  head: () => pageTitle("ブックマーク"),
   component: RouteComponent,
 });
 

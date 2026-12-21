@@ -3,6 +3,8 @@ import { TanStackDevtools } from "@tanstack/react-devtools";
 import { HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
+import { RouteAnnouncer } from "./route-announcer";
+
 const tanstackDevtoolsConfig = {
   position: "bottom-right",
 } satisfies TanStackDevtoolsReactInit["config"];
@@ -26,12 +28,12 @@ export const RootDocument = ({
         name="viewport"
         content="width=device-width, initial-scale=1, viewport-fit=cover"
       />
-      <title>Pantry</title>
       <HeadContent />
       <meta name="color-scheme" content="light" />
     </head>
     <body>
       {children}
+      <RouteAnnouncer />
       {import.meta.env.DEV ? (
         <TanStackDevtools
           config={tanstackDevtoolsConfig}

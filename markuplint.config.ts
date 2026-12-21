@@ -32,6 +32,16 @@ export default {
   ],
   nodeRules: [
     {
+      // title は HeadContent（各ルートの head）が描画する。JSX の静的な子要素には
+      // 見えないので、head 直下の title 必須検査だけを外す。
+      // markuplint の選択子は祖先コンポーネントをたどれず、RootDocument に絞ると
+      // 一致しなくなるため、head 要素単位の指定のままにしている。
+      selector: "head",
+      rules: {
+        "permitted-contents": false,
+      },
+    },
+    {
       selector: "script[src*='react-scan/dist/auto.global.js']",
       rules: {
         "require-attr": {

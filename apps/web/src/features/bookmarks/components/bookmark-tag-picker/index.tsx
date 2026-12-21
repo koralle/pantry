@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useCallback, useId, useState } from "react";
 import {
   Button,
   Dialog,
@@ -66,10 +66,11 @@ export const BookmarkTagPicker = ({
   const creatingId = useId();
   const errorId = useId();
 
-  const closePicker = () => {
+  // パネルの Escape 購読が入力のたびに張り直されないよう、参照を固定する。
+  const closePicker = useCallback(() => {
     setPickerOpen(false);
     setQuery("");
-  };
+  }, []);
 
   const handleCreateTag = (name: string) => {
     closePicker();

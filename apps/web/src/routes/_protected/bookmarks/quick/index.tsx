@@ -23,11 +23,13 @@ import { refreshAfterBookmarkMutation } from "../../../../features/bookmarks/lib
 import { createTagFromPickerAction } from "../../../../features/bookmarks/lib/tag-picker/create-tag-from-picker-action";
 import { bookmarkQuickAddSearchSchema } from "../../../../features/navigation/lib/bookmark-search";
 import { listSearchFromDetail } from "../../../../features/navigation/lib/bookmark-search-builders";
+import { pageTitle } from "../../../../features/navigation/lib/page-title";
 import { orpc } from "../../../../rpc/client/query";
 import { formWrap } from "../../../../shared/styles/form-screen";
 
 export const Route = createFileRoute("/_protected/bookmarks/quick/")({
   validateSearch: bookmarkQuickAddSearchSchema,
+  head: () => pageTitle("クイック登録"),
   component: RouteComponent,
 });
 

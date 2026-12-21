@@ -10,11 +10,13 @@ import { buildNewBookmarkCommand } from "../../../../features/bookmarks/componen
 import { toImportRowResult } from "../../../../features/bookmarks/lib/errors/to-import-row-result";
 import { refreshAfterBookmarkMutation } from "../../../../features/bookmarks/lib/queries/refresh-after-bookmark-mutation";
 import { validateBookmarkSearch } from "../../../../features/navigation/lib/bookmark-search";
+import { pageTitle } from "../../../../features/navigation/lib/page-title";
 import { orpc } from "../../../../rpc/client/query";
 import { formWrap } from "../../../../shared/styles/form-screen";
 
 export const Route = createFileRoute("/_protected/bookmarks/import/")({
   validateSearch: validateBookmarkSearch,
+  head: () => pageTitle("URLをまとめて登録"),
   component: RouteComponent,
 });
 
