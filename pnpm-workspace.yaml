@@ -38,9 +38,9 @@ catalogs:
   date:
     "@internationalized/date": 3.12.4
   debug:
-    "@tanstack/devtools-vite": 0.8.7
-    "@tanstack/react-devtools": 0.10.15
-    "@tanstack/react-query-devtools": 5.108.7
+    "@tanstack/devtools-vite": 0.8.8
+    "@tanstack/react-devtools": 0.10.17
+    "@tanstack/react-query-devtools": 5.108.8
     "@tanstack/react-router-devtools": 1.167.5
   errors:
     "@praha/error-factory": 1.4.1
@@ -49,7 +49,7 @@ catalogs:
     "@conform-to/react": 1.21.5
     "@conform-to/valibot": 1.21.5
   framework:
-    "@tanstack/react-query": 5.108.7
+    "@tanstack/react-query": 5.108.8
     "@tanstack/react-router": 1.171.0
     "@tanstack/react-router-ssr-query": 1.167.3
     "@tanstack/react-start": 1.170.1
@@ -57,16 +57,16 @@ catalogs:
     lefthook: 2.3.3
   lint:
     # 0.2 以降は plugin のサブパス export を廃止しており、ultracite 8.3.2 の landmines プリセットが読めない
-    "@interfere/landmines": 0.1.1
+    "@interfere/landmines": 0.4.0
     "@markuplint/jsx-parser": 5.10.0
     "@markuplint/ml-config": 5.10.0
     "@markuplint/react-spec": 5.10.0
-    eslint-plugin-storybook: 10.6.10
+    eslint-plugin-storybook: 10.6.11
     knip: 6.56.2
     markuplint: 5.10.0
     oxlint-plugin-react-doctor: 0.9.23
     react-doctor: 0.9.23
-    tsrs: 7.1.0-beta.tsrs9
+    tsrs: 7.1.0-rc.5
     ultracite: 8.3.2
   react:
     "@types/react": 19.3.4
@@ -74,9 +74,9 @@ catalogs:
     react: 19.3.1
     react-dom: 19.3.1
   runtime:
-    "@types/node": 25.9.12
+    "@types/node": 25.9.13
   server:
-    hono: 4.13.23
+    hono: 4.13.27
   test:
     "@cloudflare/vitest-plugin": 1.12.1
     fast-check: 5.0.1
@@ -88,18 +88,18 @@ catalogs:
     "@tsconfig/strictest": 2.0.9
     typescript: 7.0.2
   storybook:
-    "@storybook/addon-docs": 10.6.10
-    "@storybook/builder-vite": 10.6.10
-    "@storybook/tanstack-react": 10.6.10
+    "@storybook/addon-docs": 10.6.11
+    "@storybook/builder-vite": 10.6.11
+    "@storybook/tanstack-react": 10.6.11
     storybook-device-viewports: 0.1.2
-    storybook: 10.6.10
+    storybook: 10.6.11
   ui:
     "@fontsource/noto-sans-jp": 5.3.2
     "@pandacss/dev": 2.7.0
     "@pandacss/mcp": 2.7.0
     "@pandacss/preset-base": 2.7.0
     "@pandacss/preset-panda": 2.7.0
-    lucide-react: 1.93.0
+    lucide-react: 1.94.0
     postcss: 8.5.35
     react-aria-components: 1.23.0
   uuid:
