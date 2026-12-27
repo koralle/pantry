@@ -17,17 +17,17 @@ catalogMode: strict
 catalogs:
   agents:
     "@tanstack/intent": 0.5.7
-    skills: 1.11.0
+    skills: 1.12.2
   authentication:
-    "@better-auth/drizzle-adapter": 1.7.30
-    "@better-auth/passkey": 1.7.30
-    better-auth: 1.7.30
+    "@better-auth/drizzle-adapter": 1.7.32
+    "@better-auth/passkey": 1.7.32
+    better-auth: 1.7.32
   build:
-    "@cloudflare/vite-plugin": 2.1.1
-    cf: 1.1.0
-    "@vitejs/plugin-react": 6.3.1
+    "@cloudflare/vite-plugin": 2.2.3
+    cf: 1.4.0
+    "@vitejs/plugin-react": 6.4.0
     "vite": npm:@voidzero-dev/vite-plus-core@8.4.4000
-    vite-plus: 1.11.0
+    vite-plus: 1.12.0
     "@vitest/browser-playwright": 5.1.2
   database:
     "@libsql/client": 0.18.0
@@ -38,10 +38,10 @@ catalogs:
   date:
     "@internationalized/date": 3.12.4
   debug:
-    "@tanstack/devtools-vite": 0.8.7
-    "@tanstack/react-devtools": 0.10.15
-    "@tanstack/react-query-devtools": 5.108.7
-    "@tanstack/react-router-devtools": 1.167.5
+    "@tanstack/devtools-vite": 0.8.8
+    "@tanstack/react-devtools": 0.10.17
+    "@tanstack/react-query-devtools": 5.108.9
+    "@tanstack/react-router-devtools": 1.167.7
   errors:
     "@praha/error-factory": 1.4.1
     "react-error-boundary": 6.1.7
@@ -49,57 +49,57 @@ catalogs:
     "@conform-to/react": 1.21.5
     "@conform-to/valibot": 1.21.5
   framework:
-    "@tanstack/react-query": 5.108.7
-    "@tanstack/react-router": 1.171.0
-    "@tanstack/react-router-ssr-query": 1.167.3
-    "@tanstack/react-start": 1.170.1
+    "@tanstack/react-query": 5.108.9
+    "@tanstack/react-router": 1.172.1
+    "@tanstack/react-router-ssr-query": 1.167.4
+    "@tanstack/react-start": 1.170.3
   githooks:
     lefthook: 2.3.3
   lint:
     # 0.2 以降は plugin のサブパス export を廃止しており、ultracite 8.3.2 の landmines プリセットが読めない
-    "@interfere/landmines": 0.1.1
-    "@markuplint/jsx-parser": 5.10.0
-    "@markuplint/ml-config": 5.10.0
-    "@markuplint/react-spec": 5.10.0
-    eslint-plugin-storybook: 10.6.10
-    knip: 6.56.2
-    markuplint: 5.10.0
+    "@interfere/landmines": 0.5.0
+    "@markuplint/jsx-parser": 5.11.0
+    "@markuplint/ml-config": 5.11.0
+    "@markuplint/react-spec": 5.11.0
+    eslint-plugin-storybook: 10.6.11
+    knip: 6.58.0
+    markuplint: 5.11.0
     oxlint-plugin-react-doctor: 0.9.23
     react-doctor: 0.9.23
-    tsrs: 7.1.0-beta.tsrs9
-    ultracite: 8.3.2
+    tsrs: 7.1.0
+    ultracite: 8.4.1
   react:
     "@types/react": 19.3.4
     "@types/react-dom": 19.3.0
     react: 19.3.1
     react-dom: 19.3.1
   runtime:
-    "@types/node": 25.9.12
+    "@types/node": 25.9.13
   server:
-    hono: 4.13.23
+    hono: 4.13.28
   test:
-    "@cloudflare/vitest-plugin": 1.12.1
+    "@cloudflare/vitest-plugin": 1.13.2
     fast-check: 5.0.1
-    playwright: 1.66.0
+    playwright: 1.66.1
     testcontainers: 12.2.3
     vitest: 5.1.2
     vitest-browser-react: 2.3.0
   typescript:
     "@tsconfig/strictest": 2.0.9
-    typescript: 7.0.2
+    typescript: 7.1.2
   storybook:
-    "@storybook/addon-docs": 10.6.10
-    "@storybook/builder-vite": 10.6.10
-    "@storybook/tanstack-react": 10.6.10
+    "@storybook/addon-docs": 10.6.11
+    "@storybook/builder-vite": 10.6.11
+    "@storybook/tanstack-react": 10.6.11
     storybook-device-viewports: 0.1.2
-    storybook: 10.6.10
+    storybook: 10.6.11
   ui:
     "@fontsource/noto-sans-jp": 5.3.2
-    "@pandacss/dev": 2.7.0
-    "@pandacss/mcp": 2.7.0
-    "@pandacss/preset-base": 2.7.0
-    "@pandacss/preset-panda": 2.7.0
-    lucide-react: 1.93.0
+    "@pandacss/dev": 2.8.0
+    "@pandacss/mcp": 2.8.0
+    "@pandacss/preset-base": 2.8.0
+    "@pandacss/preset-panda": 2.8.0
+    lucide-react: 1.96.0
     postcss: 8.5.35
     react-aria-components: 1.23.0
   uuid:
