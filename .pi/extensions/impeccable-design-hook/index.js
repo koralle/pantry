@@ -44,6 +44,9 @@ const SESSION_ENV = 'IMPECCABLE_PI_HOOK_SESSION';
 // other had continued the run, and would ask the engine for a second deep pass in it.
 const CONTINUES = (globalThis[Symbol.for('impeccable-design-hook.continues')] ??= new Map());
 const WINDOWS = process.platform === 'win32';
+// Upstream: pbakaus/impeccable @ 98b3a9d307d5e2477bac5fba66b557c8728bf3ad
+// Patched to resolve the launcher from .agents/skills/impeccable/ instead of
+// duplicating the skill under .pi/skills/. Keep this path when updating.
 const LAUNCHER = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '.agents', 'skills', 'impeccable', 'scripts',
   WINDOWS ? 'impeccable.cmd' : 'impeccable');
 // The spaces Pi's own tools fold to a plain one before they resolve a path.
@@ -74,7 +77,10 @@ function runHook(event, timeout, signal) {
         ? spawn(`"${LAUNCHER}" hook`, { ...options, shell: true })
         : spawn(LAUNCHER, ['hook'], options);
       let stdout = '';
+      let settled = false;
       const finish = () => {
+        if (settled) return;
+        settled = true;
         clearTimeout(deadline);
         // Nothing more is read. Letting go of the pipe and the process keeps a leftover
         // process, or a launcher that ignores the signal, from holding Pi open.

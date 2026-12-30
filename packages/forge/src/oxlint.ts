@@ -32,6 +32,7 @@ import type { OxlintConfig, OxlintOverride } from "vite-plus/lint";
 const ignorePatterns = [
   ...(core.ignorePatterns ?? []),
   "**/.agents/skills/**",
+  "**/.pi/extensions/**",
   "**/.pnpmfile.cjs",
   "**/tanstack-entry-stub.ts",
 ];

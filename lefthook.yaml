@@ -22,6 +22,7 @@ pre-commit:
         - "**/*.html"
       exclude:
         - ".agents/**"
+        - ".pi/extensions/**"
       run: |
         pnpm run fix -- {staged_files}
       stage_fixed: true

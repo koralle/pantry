@@ -7,6 +7,7 @@ export const oxfmtConfig = {
     ...(ultracite.ignorePatterns ?? []),
     // リポジトリ固有のパス
     "**/.agents/**",
+    "**/.pi/extensions/**",
     // apm が生成する lockfile
     "apm.lock.yaml",
   ],
