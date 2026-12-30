@@ -96,6 +96,14 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "impeccable": {
+      "commit": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad",
+      "computedHash": "d62a3e1c2444b2a21e23bb47384fe38b615616cecafe6026aea2fb78f0b8ed1a",
+      "ref": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
     "javascript-testing-expert": {
       "commit": "94dbd335589d5169f9153b5a9fccb35a985f228a",
       "computedHash": "d3a4ceea9cf1ae048bbf7ea3e1034439741727ee998529b755a518e526de8196",

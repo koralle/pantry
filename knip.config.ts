@@ -4,6 +4,8 @@ const config: KnipConfig = {
   tags: ["-lintignore"],
   // Do not parse lefthook.yaml / git hooks for entry scripts and binaries.
   lefthook: false,
+  // エージェント向けスキルと Pi 拡張はアプリから import されないため対象外にする。
+  ignore: [".agents/**", ".pi/extensions/**"],
   rules: {
     // Existing unused exports/types/catalog noise — ratchets later
     exports: "warn",
